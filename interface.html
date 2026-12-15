@@ -30,7 +30,7 @@
   .upload{background:var(--painel);border:1px solid var(--borda);border-radius:20px;padding:16px}
   .upload h2{font-size:14px;margin:0 0 4px;font-weight:650}
   .upload .desc{color:var(--mut);font-size:12.5px;margin:0 0 12px;line-height:1.45}
-  .drop{border:1.5px dashed #34344a;border-radius:18px;min-height:230px;display:flex;
+  .drop{position:relative;border:1.5px dashed #34344a;border-radius:18px;min-height:230px;display:flex;
         flex-direction:column;align-items:center;justify-content:center;gap:10px;
         text-align:center;cursor:pointer;padding:16px;transition:border-color .15s,background .15s}
   .drop:hover,.drop.arrastando{border-color:var(--acc);background:#23241E}
@@ -39,6 +39,11 @@
   .drop .dica b{color:var(--txt)}
   .drop video,.drop img{max-width:100%;max-height:300px;border-radius:14px}
   .info-arquivo{color:var(--mut);font-size:12.5px;margin:10px 2px 0;min-height:16px}
+  .remover-arquivo{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;
+    border-radius:50%;border:1px solid var(--borda);background:#101017dd;color:var(--acc2);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .remover-arquivo:hover{border-color:var(--err);color:var(--err)}
+  .remover-arquivo:focus-visible{outline:none;border-color:var(--acc2);box-shadow:0 0 0 3px #F1FA4455}
   .aviso-ref{color:#E6F0A3;font-size:12px;line-height:1.5;margin:10px 2px 0}
 
   .painel{background:var(--painel);border:1px solid var(--borda);border-radius:20px;padding:16px;margin-top:16px}
@@ -128,6 +133,9 @@
   .oculto{display:none !important}
   #job-msg{font-size:13.5px;line-height:1.55;margin:0;white-space:pre-wrap}
   #downloads{font-size:13.5px;margin:12px 0 0}
+  .novo-video{margin-top:16px;background:var(--acc);color:#111;border:0;border-radius:999px;
+    padding:10px 28px;font-family:inherit;font-size:13.5px;font-weight:650;line-height:1.2;cursor:pointer}
+  .novo-video:hover{background:var(--acc2)}
 </style>
 </head>
 <body>
@@ -152,6 +160,7 @@
         <video id="prev-video" class="oculto" controls muted playsinline></video>
         <svg id="icone-video" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F1FA44" stroke-width="1.6"><rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10.5 21.5 7v10l-5-3.5"/></svg>
         <p class="dica" id="dica-video"><b>Clique ou arraste</b> o vídeo aqui (mp4)</p>
+        <button type="button" class="remover-arquivo oculto" id="remover-video" aria-label="Remover vídeo" title="Remover vídeo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
       </div>
       <input type="file" id="video" accept="video/*" class="oculto">
       <p class="info-arquivo" id="video-info"></p>
@@ -164,6 +173,7 @@
         <img id="prev-ref" class="oculto" alt="Foto da personagem">
         <svg id="icone-ref" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F1FA44" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
         <p class="dica" id="dica-ref"><b>Clique ou arraste</b> a foto aqui (png/jpg)</p>
+        <button type="button" class="remover-arquivo oculto" id="remover-ref" aria-label="Remover foto" title="Remover foto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
       </div>
       <input type="file" id="referencia" accept="image/*" class="oculto">
       <p class="aviso-ref">⚠️ Rende muito melhor com a modelo já dentro do fundo original do vídeo (mesma cena, roupa e enquadramento). Fundo branco gera borda branca na silhueta.</p>
@@ -178,7 +188,7 @@
     </div>
     <p class="modo-desc" id="modo-desc">Troca a pessoa e mantém o fundo original do vídeo.</p>
 
-    <details class="avancado">
+    <details class="avancado" id="avancado">
       <summary>Avançado</summary>
       <label for="prompt">Prompt positivo (opcional — ex.: clean skin, no tattoos, bare wrists, natural fingers)</label>
       <textarea id="prompt" placeholder="Deixe vazio para manter o prompt do workflow"></textarea>
@@ -210,6 +220,7 @@
     <p id="job-msg"></p>
     <video class="resultado oculto" id="resultado" controls playsinline></video>
     <p id="downloads"></p>
+    <button type="button" class="novo-video oculto" id="novo-video">Gerar novo video</button>
   </section>
 </div>
 
@@ -241,6 +252,9 @@ let jobAtualId = null;          // job iniciado nesta sessao da pagina
 let slotsModo = 'nenhum';       // 'plano' (selecionavel) | 'job' (acompanhamento)
 let progressoAtual = null;      // ultimo bloco 'progresso' vindo do servidor
 let progressoRecebidoEm = 0;    // quando ele chegou (para o tick de 1s)
+let ultimoJobId = null;         // ultimo job visto no polling
+let jobIgnoradoId = null;       // job antigo que o polling nao deve ressuscitar
+let videoToken = 0;             // invalida metadata de video ja removido
 const AVISO_SEM_ANTERIOR = '⚠️ sem o segmento anterior: pode dar salto na emenda/identidade';
 
 function plano(d){
@@ -365,24 +379,29 @@ function mostrarPlano(reiniciarSelecao = true){
 }
 
 
-document.querySelectorAll('.modo-btn').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    modoReplace = btn.dataset.replace === 'true';
-    document.querySelectorAll('.modo-btn').forEach(b=>{
-      const ativo = b===btn;
-      b.classList.toggle('ativo', ativo);
-      b.setAttribute('aria-pressed', String(ativo));
-    });
-    $('modo-desc').textContent = modoReplace
-      ? 'Troca a pessoa e mantém o fundo original do vídeo.'
-      : 'A personagem performa o movimento num fundo novo.';
+function definirModo(replace){
+  modoReplace = replace;
+  document.querySelectorAll('.modo-btn').forEach(b=>{
+    const ativo = (b.dataset.replace === 'true') === replace;
+    b.classList.toggle('ativo', ativo);
+    b.setAttribute('aria-pressed', String(ativo));
   });
+  $('modo-desc').textContent = modoReplace
+    ? 'Troca a pessoa e mantém o fundo original do vídeo.'
+    : 'A personagem performa o movimento num fundo novo.';
+}
+document.querySelectorAll('.modo-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>definirModo(btn.dataset.replace === 'true'));
 });
 
 
 function ligarDrop(dropId, inputId, aoEscolher){
   const drop=$(dropId), input=$(inputId);
-  drop.addEventListener('click', e=>{ if(e.target.tagName!=='VIDEO') input.click(); });
+  drop.addEventListener('click', e=>{
+    if(e.target.tagName==='VIDEO') return;
+    if(e.target.closest && e.target.closest('.remover-arquivo')) return;
+    input.click();
+  });
   drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.classList.add('arrastando'); });
   drop.addEventListener('dragleave', ()=>drop.classList.remove('arrastando'));
   drop.addEventListener('drop', e=>{
@@ -393,9 +412,12 @@ function ligarDrop(dropId, inputId, aoEscolher){
   input.addEventListener('change', ()=>{ const f=input.files[0]; if(f) aoEscolher(f); });
 }
 ligarDrop('drop-video','video', f=>{
+  const token=++videoToken;
   const v=$('prev-video'); v.src=URL.createObjectURL(f); v.classList.remove('oculto');
   $('dica-video').classList.add('oculto'); $('icone-video').classList.add('oculto');
+  $('remover-video').classList.remove('oculto');
   v.onloadedmetadata=()=>{
+    if(token!==videoToken) return;
     duracao=v.duration;
     $('video-info').textContent=`${f.name} — ${duracao.toFixed(1)}s · ${v.videoWidth}×${v.videoHeight}`;
     mostrarPlano();
@@ -404,7 +426,65 @@ ligarDrop('drop-video','video', f=>{
 ligarDrop('drop-ref','referencia', f=>{
   const img=$('prev-ref'); img.src=URL.createObjectURL(f); img.classList.remove('oculto');
   $('dica-ref').classList.add('oculto'); $('icone-ref').classList.add('oculto');
+  $('remover-ref').classList.remove('oculto');
 });
+function limparInput(id){
+  const input=$(id);
+  try{ input.value=''; }catch(_){}
+  try{ input.files=[]; }catch(_){}
+}
+function removerVideo(){
+  videoToken++;
+  limparInput('video');
+  const v=$('prev-video');
+  if(v.pause) v.pause();
+  v.src=''; v.classList.add('oculto');
+  $('dica-video').classList.remove('oculto'); $('icone-video').classList.remove('oculto');
+  $('remover-video').classList.add('oculto');
+  $('video-info').textContent='';
+  duracao=0; selecionados=new Set(); slotsModo='plano';
+  $('slots').innerHTML=''; $('slots-card').classList.add('oculto');
+  atualizarBarra();
+}
+function removerRef(){
+  limparInput('referencia');
+  const img=$('prev-ref'); img.src=''; img.classList.add('oculto');
+  $('dica-ref').classList.remove('oculto'); $('icone-ref').classList.remove('oculto');
+  $('remover-ref').classList.add('oculto');
+}
+$('remover-video').addEventListener('click', e=>{
+  e.preventDefault(); if(e.stopPropagation) e.stopPropagation();
+  removerVideo();
+});
+$('remover-ref').addEventListener('click', e=>{
+  e.preventDefault(); if(e.stopPropagation) e.stopPropagation();
+  removerRef();
+});
+function limparResultado(){
+  $('resultado-card').classList.add('oculto');
+  $('job-msg').innerText=''; $('job-msg').className='';
+  const v=$('resultado');
+  if(v.pause) v.pause();
+  v.src=''; v.classList.add('oculto');
+  $('downloads').innerHTML='';
+  $('novo-video').classList.add('oculto');
+}
+function gerarNovoVideo(){
+  if(jobRodando) return;
+  jobIgnoradoId = ultimoJobId || jobAtualId;
+  jobAtualId = null; jobRodando = false;
+  removerVideo(); removerRef();
+  $('prompt').value=''; $('seed').value='1234';
+  definirModo(true);
+  const av=$('avancado'); if(av) av.open=false;
+  $('msg').innerHTML='';
+  limparResultado();
+  progressoAtual=null;
+  $('progresso').classList.add('oculto');
+  atualizarBarra();
+  if(typeof window!=='undefined' && window.scrollTo) window.scrollTo({top:0,behavior:'smooth'});
+}
+$('novo-video').addEventListener('click', gerarNovoVideo);
 
 
 function renderProgresso(job){
@@ -460,7 +540,9 @@ async function status(){
 }
 function mostrarJob(job){
   if(!job || !job.status){ jobRodando=false; atualizarBarra(); return; }
+  if(job.id) ultimoJobId = job.id;
   jobRodando = ['enviando','gerando','baixando','juntando'].includes(job.status);
+  if(job.id && job.id===jobIgnoradoId && !jobRodando){ atualizarBarra(); return; }
 
   if(job.slots && slotsModo!=='plano'){
     slotsModo='job';
@@ -491,6 +573,7 @@ function mostrarJob(job){
     $('downloads').innerHTML = job.segmentos.map((s,i)=>
       `<a class="dl" href="/${escapar(s)}" download>⬇ Baixar SEG${sel[i]||i+1}</a>`).join(' &nbsp;·&nbsp; ');
   }
+  $('novo-video').classList.toggle('oculto', jobRodando || !['pronto','erro'].includes(job.status));
   atualizarBarra();
 }
 

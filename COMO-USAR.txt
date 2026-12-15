@@ -48,6 +48,11 @@ COMO USAR
    longos, deixe o PC sem dormir durante a geracao.
 7. Quando terminar, assista e baixe o video final na propria tela.
    Os arquivos tambem ficam na pasta "saidas".
+8. Para trocar um arquivo escolhido, clique no icone de lixeira no
+   canto da previa (video ou foto): ele remove o arquivo e voce pode
+   subir outro na hora. Para comecar outra geracao do zero, aperte
+   "Gerar novo video" no resultado: limpa uploads, segmentos e
+   campos, pronto para subir tudo de novo.
 
 PROBLEMAS COMUNS
 ----------------
