@@ -1,7 +1,7 @@
 # @arijutsu - Character switch.
 
 <p align="center">
-  <img src="banner-readme-arijutsu.png" alt="@arijutsu" width="100%">
+  <img src="banner-readme-@arijutsu.png" alt="@arijutsu" width="100%">
 </p>
 
 O **@arijutsu** troca a pessoa de um vídeo pela sua personagem, usando o seu
