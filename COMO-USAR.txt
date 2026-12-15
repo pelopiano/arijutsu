@@ -1,0 +1,60 @@
+@ARIJUTSU - CHARACTER SWITCH.
+=============================
+
+O QUE E
+-------
+O @arijutsu troca a pessoa de um video pela sua personagem, usando o
+seu ComfyUI local. Voce escolhe o video original e a foto da
+personagem, clica nos segmentos que quer gerar e aperta
+"Gerar com arijutsu". Ele cuida do resto: manda gerar, acompanha o
+progresso, baixa os segmentos, junta tudo e entrega o video final.
+
+PRE-REQUISITOS
+--------------
+1. ComfyUI instalado e RODANDO (o programa aberto, na porta padrao
+   8188), com os nos customizados que voce ja usa para esse tipo de
+   geracao (VideoHelperSuite e afins) instalados.
+2. Os modelos abaixo instalados nas pastas correspondentes do seu
+   ComfyUI (diffusion_models / loras / text_encoders / vae /
+   clip_vision / checkpoints, conforme o tipo de cada um):
+   - Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors
+   - clip_vision_h.safetensors
+   - sam3.1_multiplex_fp16.safetensors
+   - umt5_xxl_fp8_e4m3fn_scaled.safetensors
+   - wan2.1_14B_SCAIL_2_fp8_scaled.safetensors
+   - wan_2.1_vae.safetensors
+3. Python instalado (https://www.python.org/downloads/, marcando
+   "Add python.exe to PATH"). Nenhum pacote extra e necessario.
+4. ffmpeg no PATH (usado para juntar os segmentos de videos longos).
+
+COMO USAR
+---------
+1. Abra o ComfyUI e deixe ele rodando. Nao precisa abrir nenhum
+   workflow na tela dele.
+2. De dois cliques em ABRIR-INTERFACE.bat. O navegador abre em
+   http://127.0.0.1:3010 com a interface do @arijutsu.
+3. Escolha o video original (o movimento que a personagem vai copiar)
+   e a foto da personagem. Dica: a foto funciona melhor quando a
+   personagem ja esta num fundo parecido com o do video; fundo branco
+   de estudio pode deixar uma bordinha clara ao redor dela.
+4. Os segmentos aparecem como cards. Clique num card para selecionar
+   ou ignorar o segmento - Card ignorado nao gera. Para um teste
+   rapido, use "So o primeiro (teste 5s)".
+5. Escolha o modo: Replacement (troca a pessoa e mantem o fundo
+   original) ou Animation (recria a cena com a personagem).
+6. Aperte "Gerar com arijutsu" e acompanhe a barra de progresso no
+   rodape. Cada segmento de ~5s leva em media ~22 min numa RTX 2060
+   SUPER; placas mais fortes geram bem mais rapido. Para videos
+   longos, deixe o PC sem dormir durante a geracao.
+7. Quando terminar, assista e baixe o video final na propria tela.
+   Os arquivos tambem ficam na pasta "saidas".
+
+PROBLEMAS COMUNS
+----------------
+- Bolinha vermelha em "ComfyUI" no topo: o ComfyUI nao esta aberto
+  ou nao esta na porta 8188. Abra o ComfyUI e recarregue a pagina.
+- Erro de modelo nao encontrado: confira se todos os modelos da
+  lista acima estao nas pastas certas do ComfyUI, com os nomes
+  exatamente iguais.
+- A geracao demora muito: e normal em placas de 8 GB. Teste primeiro
+  so o primeiro segmento antes de mandar o video inteiro.
