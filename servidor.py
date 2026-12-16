@@ -132,6 +132,8 @@ def _f3(job, now=None):
     estimativa_s = int((plano.get('estimativa_min') or len(selected) * MIN_POR_SEGMENTO) * 60)
     iniciado = job.get('iniciado_em')
     terminado = job.get('terminado_em')
+    if status not in ('pronto', 'erro') or (iniciado is not None and terminado is not None and terminado < iniciado):
+        terminado = None
     if iniciado is not None:
         elapsed = max(0.0, (terminado or now) - iniciado)
     else:
@@ -618,7 +620,7 @@ def _f33(job_id, video, ref, prompt, seed, replace, duration, selected=None):
         selected = plan['selected_segments']
         tpl = _f10()
         slots = _f1(plan, selected)
-        _f32(status='enviando', mensagem='Enviando vídeo e referência para o ComfyUI…', plano=plan, slots=slots, selected_segments=selected, iniciado_em=time.time())
+        _f32(status='enviando', mensagem='Enviando vídeo e referência para o ComfyUI…', plano=plan, slots=slots, selected_segments=selected, iniciado_em=time.time(), terminado_em=None, prompt_id=None)
         video_name = _f24(video[0], video[1], video[2])
         ref_name = _f24(ref[0], ref[1], ref[2])
         workflow = _f21(tpl, video_name=video_name, ref_name=ref_name, prompt=prompt, seed=seed, replace=replace, plan=plan, selected=selected)
@@ -830,7 +832,8 @@ class Handler(BaseHTTPRequestHandler):
             if not _f23()['online']:
                 return self._json({'erro': f'ComfyUI não respondeu em {COMFY}. Abra o ComfyUI primeiro e confira se ele está na porta 8188.'}, 503)
             job_id = time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]
-            _f32(id=job_id, status='enviando', mensagem='Preparando…', final=None, iniciado_em=time.time(), progresso_ws=None, segmentos=[], aviso=None, plano=plan, slots=_f1(plan, selected), selected_segments=selected)
+            _f32(id=job_id, status='enviando', mensagem='Preparando…', final=None, iniciado_em=time.time(), terminado_em=None, prompt_id=None,
+                    progresso_ws=None, segmentos=[], aviso=None, plano=plan, slots=_f1(plan, selected), selected_segments=selected)
             threading.Thread(target=_f33, daemon=True, args=(job_id, files['video'], files['referencia'], (fields.get('prompt') or '').strip(), seed, fields.get('replace', 'true') == 'true', duration, selected)).start()
             return self._json({'ok': True, 'job_id': job_id, 'plano': plan})
         return self._json({'erro': 'não encontrado'}, 404)
