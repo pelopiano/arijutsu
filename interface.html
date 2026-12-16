@@ -148,7 +148,6 @@
     </div>
     <div class="status-topo">
       <span id="comfy-status" title="Verificando o ComfyUI…"><span class="ponto" id="comfy-ponto"></span><span id="comfy-txt">ComfyUI</span></span>
-      <span id="workflow-item" title="Workflow embutido no projeto"><span class="ponto on" id="workflow-ponto"></span><span id="workflow-status">Workflow</span></span>
     </div>
   </header>
 
@@ -525,12 +524,6 @@ async function status(){
     $('comfy-txt').textContent = online ? 'ComfyUI' : 'ComfyUI offline';
     $('comfy-status').title = online ? 'ComfyUI online'
       : 'ComfyUI offline — abra o ComfyUI e deixe ele rodando';
-    const val = s.template && s.template.validacao;
-    const wfOk = !!(val && val.ok);
-    $('workflow-ponto').className = 'ponto ' + (wfOk?'on':'off');
-    $('workflow-status').textContent = 'Workflow';
-    $('workflow-item').title = wfOk ? 'Workflow embutido no projeto'
-      : 'Workflow embutido com problema';
     mostrarJob(s.job);
   }catch(e){
     $('comfy-ponto').className='ponto off';
