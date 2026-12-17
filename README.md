@@ -1,4 +1,4 @@
-# @arisfodeles - Character switch.
+# Arisfodeles - Character switch
 
 <p align="center">
   <img src="logo.png" alt="@arisfodeles" width="180">
@@ -11,6 +11,10 @@ guia e prompt para o Google Flow) e **Vídeo** (troca a pessoa de um
 vídeo pela sua personagem) — usando o seu ComfyUI local. Você escolhe
 os arquivos, aperta gerar e ele cuida do resto: manda gerar,
 acompanha o progresso e entrega o resultado pronto para baixar.
+
+Design atual: tema escuro com verde, menu Foto | Inpaint | Foto Flow | Vídeo
+quase colado nos uploads, blocos alinhados nos mesmos tamanhos, seed como
+checkbox "Seed fixa" e popup de pintura no Inpaint.
 
 ## Funcionalidades
 

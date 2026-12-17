@@ -1,124 +1,350 @@
-@ARISFODELES - CHARACTER SWITCH.
-================================
+ARISFODELES - CHARACTER SWITCH
+(interface local, com workflow embutido e slots dinâmicos)
+(rodando no seu PC, falando com o seu ComfyUI)
+========================================================================
 
-O QUE E
--------
-O @arisfodeles e uma telinha simples no navegador, com quatro abas:
-Foto (troca a pessoa ou o fundo de uma foto), Inpaint (pinte a area
-que deve mudar), Foto Flow (mascara, guia e prompt para o Google
-Flow) e Video (troca a pessoa de um video pela sua personagem).
-Tudo roda no seu ComfyUI local; a interface so conversa com ele.
+O QUE ELA FAZ
+-------------
+O @arisfodeles é uma telinha simples no navegador: você escolhe o vídeo original e a foto
+de referência, aperta "Gerar Vídeo", e ela manda tudo para o seu
+ComfyUI local, espera os segmentos ficarem prontos, baixa, junta (cortando a sobreposição
+de 5 frames) e te entrega o vídeo final para assistir e baixar.
+Ela NÃO substitui o ComfyUI: quem gera continua sendo o seu workflow
+SCAIL-2, na sua placa. A interface só conversa com ele pela API local
+(http://127.0.0.1:8188), igual ao OpenJutsu.
 
-PRE-REQUISITOS
+O seu workflow já vem EMBUTIDO no pacote (feito a partir do arquivo original) e NÃO precisa ficar aberto na
+tela do ComfyUI: o @arisfodeles manda o grafo direto pela API. Só o
+ComfyUI precisa estar rodando.
+
+SLOTS DINÂMICOS (qualquer duração de vídeo)
+-----------------------------------------------------------
+Você sobe o vídeo original UMA VEZ SÓ. Ao escolher o vídeo, a interface
+calcula quantos segmentos ele precisa (pedaços de até 81 frames a 16fps,
+avanço de 76, sobreposição de 5) e CRIA OS SLOTS automaticamente na tela:
+um card por segmento (SEG1, SEG2, SEG3...), com a faixa de frames, os
+segundos correspondentes e o status (aguardando / gerando / pronto).
+Você NÃO precisa subir nada por slot, e NINGUÉM precisa montar um
+workflow maior na mão: o workflow embutido é de UM segmento, e os
+segmentos que faltam são clonados dele e encadeados um no outro
+(previous_frames) pela própria interface, na hora de gerar. Os nós
+compartilhados (modelos, referência, prompt, REPLACE) entram uma vez
+só no grafo, não importa quantos segmentos sejam.
+
+Exemplos (a ~22 min por segmento na sua RTX 2060 SUPER):
+- Vídeo de 5s   -> 1 segmento  -> ~22 min
+- Vídeo de 18s  -> 4 segmentos -> ~1h28
+- Vídeo de 1min -> 13 segmentos (o último com 48 frames) -> ~4h46
+  Para vídeo longo assim, deixe o PC sem dormir durante a geração.
+Vídeo mais curto que o template usa só os segmentos necessários.
+
+ESCOLHER QUAIS SEGMENTOS GERAR (clicando nos cards)
+----------------------------------------------------
+Cada card de segmento é clicável. Card destacado = selecionado, vai
+gerar. Card apagado, escrito "ignorado (bypass)" = NÃO gera. Card ignorado
+não gera.
+O resumo no rodapé discreto (segmentos selecionados e tempo estimado)
+acompanha a seleção na hora.
+Tem dois atalhos em cima dos cards: "Todos" e "Só o primeiro
+(teste 5s)".
+
+Exemplo — testar só o começo de um vídeo de 18s (4 segmentos):
+clique em "Só o primeiro (teste 5s)" (ou clique nos cards SEG2, SEG3 e
+SEG4 para ignorar os três). Só o SEG1 gera: ~22 min em vez de ~1h28, e
+o vídeo entregue é esse primeiro pedaço de 81 frames. Perfeito para
+validar referência/identidade antes de mandar o vídeo inteiro.
+
+Um cuidado: cada segmento normalmente nasce ligado no anterior
+(previous_frames), que é o que segura a emenda e a identidade. Se você
+selecionar um segmento SEM o anterior dele (ex.: só o SEG3, ou SEG1 +
+SEG3), ele gera como início independente, sem essa ponte — o card
+mostra o aviso "sem o segmento anterior: pode dar salto na
+emenda/identidade". Não é erro, só saiba que aquele pedaço pode não
+colar perfeito no anterior quando você for juntar na mão. Selecionar
+só o SEG1 não tem esse problema (ele é o começo mesmo).
+
+Junção automática: ela só junta quando os selecionados formam um
+trecho contínuo (ex.: SEG2+SEG3 viram um vídeo só, cortando a
+sobreposição). Um segmento sozinho é entregue como vídeo final.
+Seleção com lacuna (ex.: SEG1+SEG3) entrega cada segmento separado,
+sem juntar, e avisa na tela — baixe pelo card de cada um.
+
+PRÉ-REQUISITOS
 --------------
-1. ComfyUI instalado e RODANDO (o programa aberto, na porta padrao
-   8188), com os nos customizados que voce ja usa instalados.
-2. Os modelos do video instalados nas pastas correspondentes do seu
-   ComfyUI (diffusion_models / loras / text_encoders / vae /
-   clip_vision / checkpoints, conforme o tipo de cada um):
-   - Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors
-   - clip_vision_h.safetensors
-   - sam3.1_multiplex_fp16.safetensors
-   - umt5_xxl_fp8_e4m3fn_scaled.safetensors
-   - wan2.1_14B_SCAIL_2_fp8_scaled.safetensors
-   - wan_2.1_vae.safetensors
-   Para a aba Foto, tambem:
-   - qwen-image-2.1-Q4_K_M.gguf
-   - qwen3vl_8b_w4a8.safetensors
-   - qwen_image_2.1_vae_bf16.safetensors
-   Para as abas Inpaint e Foto Flow, os modelos e nos proprios de
-   cada uma: se faltar algum, a tela nomeia exatamente o que falta,
-   sem bloquear as outras abas.
-3. Python instalado (https://www.python.org/downloads/, marcando
-   "Add python.exe to PATH"). Nenhum pacote extra e necessario.
-4. ffmpeg no PATH (usado para juntar os segmentos de videos longos
-   e para colar o audio original automaticamente no final).
+1. ComfyUI RODANDO (o programa aberto), com os modelos e nós do seu
+   workflow SCAIL-2 instalados, como já estão. O workflow em si NÃO
+   precisa ficar aberto/carregado na tela: ele já está embutido no
+   @arisfodeles e é enviado pela API a cada geração.
+   A interface espera o ComfyUI em 127.0.0.1:8188, endereço padrão.
+2. Python instalado (você já tem). Não precisa instalar nada além disso:
+   a interface usa só a biblioteca padrão do Python.
+3. ffmpeg no PATH (opcional, só para juntar os segmentos num vídeo só
+   e para colar o áudio original). Sem ffmpeg, ela entrega os
+   segmentos separados e avisa na tela.
 
-COMO USAR
----------
-1. Abra o ComfyUI e deixe ele rodando. Nao precisa abrir nenhum
-   workflow na tela dele.
-2. De dois cliques em ABRIR-INTERFACE.bat. O navegador abre em
-   http://127.0.0.1:3010 com a interface do @arisfodeles.
-3. No topo, abaixo do logo, o menu Foto | Inpaint | Foto Flow |
-   Video (a aba aberta fica amarela); abaixo dele, as quatro abas
-   ficam dentro de um bloco unico de conteudo. A tela abre na aba
-   Foto; trocar de aba nao perde nada, e a barra de progresso e o
-   Parar geracao ficam no rodape em todas as abas.
-   Uma coisa por vez: as geracoes nao rodam juntas.
+WORKFLOW EMBUTIDO
+-----------------
+O workflow já está dentro do projeto: é só usar, sem nenhum passo extra. O grafo que a interface monta a cada geração
+segue a rota que já funcionou no seu vídeo de 18s: cada segmento sai a
+16fps direto do VAEDecode, SEM RIFE e sem áudio, porque é assim que os
+segmentos juntam limpo cortando a sobreposição de 5 frames. RIFE e
+upscale ficam para DEPOIS da junção, no vídeo final, como você já faz.
+Os previews de máscara também não entram no grafo enviado. A
+normalização acontece só no grafo que a interface envia, nunca no
+seu arquivo original.
 
-ABA FOTO (TROCAR PESSOA OU FUNDO)
----------------------------------
-1. Chave Pessoa/Fundo. Pessoa: 3 slots — cena (frame original),
-   identidade da modelo e foto de corpo dela (opcional); troca a
-   mulher da cena inteira pela modelo, mantendo pose, roupa, fundo
-   e luz. Fundo: so 2 slots — cena original + novo fundo
-   (opcional); mantem a mulher e troca so o fundo.
-2. Prompt: campo vazio usa o prompt padrao escondido do modo;
-   preenchendo, vale o seu texto. Chave e Resolucao ficam lado a
-   lado (512 / 640 / 768, padrao 640).
-3. Seed vazia = aleatoria; a seed usada aparece no resultado.
-4. Com a foto pronta, "Usar como foto da modelo" coloca ela direto
-   no campo Personagem do Video.
 
-ABA INPAINT (PINTAR A AREA QUE MUDA)
-------------------------------------
-1. Suba a foto base. Ela aparece com um editor de pintura por cima.
-2. Pinte SO a area que deve ser refeita, passando um pouco alem
-   dela. Ferramentas: Pincel, Borracha, tamanho, Desfazer e
-   Limpar pintura. A pintura amarela e a mascara: pintado = muda,
-   resto = fica como esta.
-3. Prompt e prompt negativo vazios usam os padroes escondidos;
-   preenchidos, valem os seus textos. Seed vazia = aleatoria.
-4. "Gerar inpaint" gera 4 opcoes na tela, todas para baixar
-   (tambem ficam na pasta saidas). Clique numa opcao para
-   selecionar e use "Usar como cena na aba Foto" ou "Usar como
-   foto da modelo no Video".
+USO NO DIA A DIA
+---------------------------
+1. Abra o ComfyUI e deixe ele rodando (não precisa abrir workflow
+   nenhum nele).
+2. Dê dois cliques em ABRIR-INTERFACE.bat. O navegador abre em
+   http://127.0.0.1:3010; no topo, "● ComfyUI" tem
+   que estar com o pontinho verde. Se aparecer "ComfyUI offline"
+   em vermelho, abra o ComfyUI e deixe ele rodando.
+3. No topo, abaixo do logo, o menu Foto | Inpaint | Foto Flow | Vídeo
+   (a aba aberta fica verde); abaixo dele, as quatro abas ficam
+   dentro de um bloco único de conteúdo.
+   A tela abre
+   na aba Foto (o começo do ciclo: gerar a foto da modelo na cena);
+   clique em Vídeo para o fluxo do vídeo. Trocar de aba não perde
+   nada: uploads, prompts e seleções continuam onde estavam, e a
+   barra de progresso e o Parar geração ficam no rodapé nas quatro.
+   Na aba Vídeo, no mesmo bloco, escolha o vídeo original
+   (qualquer duração) e a foto da personagem — clique ou arraste.
+   Os cards de segmento aparecem na hora. Clique nos cards para
+   escolher quais segmentos gerar (todos vêm selecionados; "Só o
+   primeiro" é o teste rápido de 5s). A Resolução fica dentro do
+   card Vídeo original, abaixo do upload, e o Modo
+   (Replacement/Animation) dentro do card Personagem, abaixo do
+   upload. Prompt fica visível no bloco abaixo dos uploads,
+   sem seção "Avançado". Acima do prompt fica o checkbox
+   "Seed fixa": desmarcado = aleatória a cada geração; marcado, a
+   seed fica travada internamente (sem campo nenhum) a partir da
+   primeira geração, até desmarcar.
+4. (Opcional, recomendado) Antes de gerar, aperte "Check mask" (no
+   bloco da aba Vídeo, abaixo do prompt, ao lado do botão
+   "Gerar Vídeo"): ele roda só o rastreamento SAM3 do vídeo
+   inteiro, sem gerar nada (leva bem menos que gerar). O resultado é
+   o painel "Conferir a máscara", com dois vídeos lado a lado: à
+   esquerda, o original com a área regenerada em ciano translúcido;
+   à direita, a máscara colorida que o SCAIL-2 segue. Use a barrinha
+   para ir frame a frame (botões ◀ Play/Pause ▶ e o contador mostram
+   frame, tempo e segmento). Se aparecer uma segunda figura na
+   máscara, a geração pode duplicar a modelo — confira antes de
+   gastar a geração. A margem da máscara pode ser Apertada (encolhe
+   20px, mantém mais fundo), Normal (como está) ou Folgada (cresce
+   20px, mais espaço para uma personagem maior): trocar a margem
+   mostra "Conferir de novo" para ver o efeito, e a margem escolhida
+   vale de verdade na geração. O check rastreia o vídeo inteiro de
+   uma vez e a geração rastreia por segmento, então os dois podem
+   diferir um pouco. "Ficou bom, gerar" dispara a geração normal;
+   "Voltar" fecha o painel. O botão "Parar geração" também para um
+   Check mask em andamento, sem fechar o ComfyUI.
+5. Aperte o botão "Gerar Vídeo" dentro do bloco da aba Vídeo,
+   abaixo do prompt (o resumo no rodapé discreto mostra quantos
+   segmentos vão gerar e o tempo estimado) e espere. Durante a geração, o rodapé mostra a BARRA DE PROGRESSO: percentual, etapa
+   (ex.: "gerando segmento 1 de 3"), tempo decorrido andando de
+   segundo em segundo, tempo que falta e a estimativa total. O
+   percentual vem dos steps reais do KSampler, ouvidos pelo websocket
+   do ComfyUI; se o websocket não responder, a barra usa a estimativa
+   por tempo (~22 min por segmento) e nunca mostra 100% antes de os
+   arquivos estarem baixados e juntados. Pode
+   fechar/recarregar a página: o estado fica salvo e ela retoma o
+   acompanhamento. No fim, o vídeo final aparece na tela com botão de
+   baixar (cada segmento também fica salvo na pasta saidas/ e pode ser
+   baixado pelo card do slot).
+6. O áudio original é mantido automaticamente, sem precisar
+   marcar nada: no fim, ele é colado no vídeo final com ffmpeg,
+   recortado ao trecho gerado (leva só segundos a mais). Só
+   funciona em seleção contínua (ex.: SEG2+SEG3); com lacuna, sem
+   ffmpeg ou vídeo sem áudio, o vídeo sai sem áudio e a tela
+   avisa — nunca falha a geração.
+7. Para trocar um arquivo já escolhido, clique no ícone de lixeira
+   no canto da prévia (vídeo ou foto): remove o arquivo, os cards de
+   segmento somem (no caso do vídeo) e dá para subir outro na hora.
+   Ao terminar uma geração, o botão "Gerar novo video" no resultado
+   limpa tudo (uploads, cards, prompt/seed/modo e resultado) e volta
+   para a aba Foto, para começar outro ciclo do zero.
 
-ABA FOTO FLOW (PREPARAR IMAGEM PARA O GOOGLE FLOW)
---------------------------------------------------
-1. Suba o frame original.
-2. Chave Explicito: ligado, a mulher e vestida localmente com
-   cropped preto opaco e short de lycra de academia antes de
-   montar mascara, guia e prompt; desligado, o frame vai direto.
-3. Resultados para baixar: imagem coberta (ou frame usado),
-   mascara, guia composta e prompt-flow.txt (ver, copiar e
-   baixar). Confira se cobriu tudo antes de enviar qualquer
-   imagem para a nuvem.
-4. No Google Flow: cena vestida = guia composta + referencias da
-   modelo; cena explicita coberta = mascara sozinha se a guia
-   composta censurar. Cole o prompt-flow.txt inteiro.
-5. "Usar imagem coberta como cena na aba Foto" coloca a imagem
-   coberta direto no slot Cena da aba Foto.
+TROCAR PESSOA NA FOTO (QWEN-IMAGE 2.1)
+--------------------------------------
+Na aba Foto (a que abre primeiro) tem o bloco "Trocar pessoa na
+foto": ele gera a foto da modelo JA DENTRO da cena, para usar como
+referencia do video sem sair da interface (e a dica da referencia
+abaixo, resolvida num clique).
+1. Chave Pessoa/Fundo, igual ao seu workflow. Pessoa (desligada):
+   3 slots — cena (frame original), identidade da modelo (foto 01) e
+   corpo dela (foto 02, opcional); troca a mulher da cena inteira
+   pela modelo, mantendo pose, roupa, fundo e luz. Fundo (ligada):
+   so 2 slots — cena original + novo fundo (opcional); mantem a
+   mulher e troca so o fundo. Com imagem de novo fundo, ela e a
+   referencia do cenario; sem imagem, o prompt descreve o fundo.
+   Identidade/corpo nao aparecem nem sao enviados no modo Fundo
+   (e alternar a chave nao apaga os uploads de nenhum modo).
 
-ABA VIDEO (TROCAR A PESSOA DO VIDEO)
-------------------------------------
-1. Escolha o video original (o movimento que a personagem vai
-   copiar) e a foto da personagem. Dica: a foto funciona melhor
-   com a personagem ja num fundo parecido com o do video.
-2. Os segmentos aparecem como cards. Clique num card para
-   selecionar ou ignorar o segmento; "So o primeiro (teste 5s)"
-   e o teste rapido. Resolucao: 352p valida rapido, 512p e o
-   padrao, 640p tem mais detalhe e demora mais.
-3. Modo Replacement troca a pessoa e mantem o fundo; Animation
-   recria a cena com a personagem.
-4. (Opcional) "Check mask" rastreia o video inteiro sem gerar,
-   para conferir a mascara frame a frame e a margem
-   (Apertada/Normal/Folgada) antes de gastar a geracao.
-5. "Gerar com arisfodeles" e acompanhe a barra de progresso.
-   Cada segmento de ~5s leva em media ~22 min numa RTX 2060
-   SUPER. O audio original e mantido automaticamente.
-6. Para comecar outra geracao do zero, "Gerar novo video" limpa
-   tudo e volta para a aba Foto.
+   Sem ControlNet: a pose e o corpo da cena sao preservados
+   pelo proprio Qwen ao trocar a identidade. Atencao: em close
+   bem fechado (so o rosto no quadro) ele pode manter a mulher
+   original em vez de trocar — hipotese em teste; frame com
+   ombros/corpo aparecendo troca melhor.
+2. O prompt funciona como no video: o campo abre vazio e o padrao
+   fica escondido — deixando vazio, entra o prompt padrao do modo
+   (Pessoa ou Fundo); preenchendo, vale o seu texto, e trocar a
+   chave nao apaga o que voce escreveu. Sem a foto de corpo, o
+   padrao se ajusta sozinho para nao citar a imagem 3.
+3. Chave e Resolucao ficam lado a lado. Resolucao da foto
+   (512 / 640 / 768, padrao 640): 512 valida rapido, 640 e o
+   equilibrio, 768 tem mais detalhe e demora mais.
+4. Checkbox "Seed fixa" acima do prompt: desmarcado = aleatoria;
+   marcado, a seed trava internamente sem campo nenhum.
+   "Gerar foto" manda para o ComfyUI (CFG 1) e a barra do rodape
+   acompanha o progresso; "Parar geracao" tambem para.
+5. Com a foto pronta, "Usar como foto da modelo" joga ela direto no
+   campo Personagem do video e ja troca para a aba Vídeo, com a foto
+   no lugar. Ai e so escolher o video e gerar.
+Pre-requisitos da foto: nos UnetLoaderGGUF, QwenImage21Cache e
+TextEncodeQwenImage21 instalados e os modelos
+qwen-image-2.1-Q4_K_M.gguf, qwen3vl_8b_w4a8.safetensors e
+qwen_image_2.1_vae_bf16.safetensors nas pastas de sempre. Nao
+precisa de nenhum modelo de ControlNet. Se faltar algum, a tela
+nomeia exatamente o que falta em vez de erro generico.
+O workflow da foto tambem vem embutido (workflow-qwen.json, do seu
+QWEN-IMAGE-21-PESSOA-OU-FUNDO.json); nao precisa abrir no ComfyUI.
+Uma coisa por vez: foto, Inpaint, Foto Flow, Check mask e video nao rodam juntos.
 
-PROBLEMAS COMUNS
-----------------
-- Bolinha vermelha em "ComfyUI" no topo: o ComfyUI nao esta aberto
-  ou nao esta na porta 8188. Abra o ComfyUI e recarregue a pagina.
-- Erro de modelo nao encontrado: confira os modelos nas pastas
-  certas do ComfyUI, com os nomes exatamente iguais. Nas abas
-  Inpaint e Foto Flow, a tela nomeia o que falta.
-- A geracao demora muito: e normal em placas de 8 GB. Teste
-  primeiro so o primeiro segmento.
-- Parar geracao: o botao no rodape interrompe o ComfyUI sem
-  fecha-lo; depois e so gerar de novo.
+INPAINT (PINTAR A AREA QUE MUDA)
+--------------------------------
+Na aba "Inpaint" esta o workflow de inpainting (v7 corrigido): voce
+pinta a area que deve ser refeita e o resto da foto fica como esta.
+1. Suba a foto base (clique ou arraste) no bloco da esquerda.
+   Depois clique na foto (ou no botao "Pintar area", sobreposto
+   na parte de baixo da caixa): abre um popup grande com a foto
+   para pintar.
+2. No popup, pinte SO a area que deve mudar, passando um pouco
+   alem dela sobre a pele ao redor. Ferramentas: Pincel, Borracha,
+   tamanho do pincel, Desfazer e Limpar pintura. A pintura verde e
+   a mascara: pintado = muda, resto = fica. Clique em "Salvar":
+   o popup fecha e a foto pintada aparece no bloco da direita.
+   "Cancelar" (ou Esc, ou clicar fora) fecha sem mudar nada.
+   Para repintar, clique de novo na foto da esquerda. Sem pintura
+   salva, o "Gerar inpaint" avisa para pintar primeiro.
+3. Prompt e prompt negativo abrem vazios e usam os padroes do
+   workflow (escopo limitado a area pintada); preenchidos, valem os
+   seus textos, como escritos, lado a lado na mesma linha.
+   Checkbox "Seed fixa" acima do prompt positivo: desmarcado =
+   aleatoria; marcado, a seed trava internamente. A tela ja abre
+   em dois blocos: upload a esquerda e, a direita, o bloco vazio
+   aguardando (primeiro a foto pintada, depois o resultado).
+4. "Gerar inpaint" manda para o ComfyUI; a barra do rodape acompanha
+   e "Parar geracao" para, como nas outras abas. A foto pintada
+   fica a direita durante a geracao e o resultado troca ela pelas
+   4 opcoes, todas para baixar (tambem em saidas/inpaint-<data>/).
+5. Clique numa opcao para selecionar e use "Usar como cena na aba
+   Foto" ou "Usar como foto da modelo no Video" para seguir o ciclo
+   sem baixar e subir de novo. Trocar de aba nao perde a pintura.
+Pre-requisitos do Inpaint (so ele depende disto; as outras abas
+seguem livres se faltar algo): checkpoint
+lustifySDXLNSFW_apexINPAINTING.safetensors em models/checkpoints e
+os nos do workflow, incluindo ColorMatchV2 (KJNodes) e
+GrowMask/FeatherMask. Se faltar algum, a tela nomeia exatamente o
+que falta. O workflow vem embutido (workflow-inpaint.json, do
+lara-nsfw-v7-lustify-inpainting corrigido: FeatherMask 8, GrowMask
+16, CFG 4.5). Se a roupa voltar como fantasma, pinte um pouco mais
+alem dela; o ajuste fino continua sendo no workflow solto.
+
+FOTO FLOW (MASCARA + GUIA + PROMPT PARA O FLOW)
+----------------------------------------------
+Na aba "Foto Flow" esta o workflow v9 que veste a mulher
+(cropped preto + short de lycra) e monta o pacote para o Google Flow,
+sem precisar abrir o workflow no ComfyUI.
+1. Suba o frame original (clique ou arraste).
+2. Chave "Explícito": LIGADO (padrao) cobre primeiro com cropped
+   preto opaco + short de lycra preto, e mascara/guia/prompt sao
+   montados sobre a imagem coberta. DESLIGADO usa o frame direto,
+   sem cobertura (cena ja vestida). Checkbox "Seed fixa" acima
+   do bloco Explicito: desmarcado = aleatoria; marcado, a seed
+   trava internamente. A tela ja abre em dois blocos: frame a
+   esquerda e, a direita, o bloco vazio "O resultado aparece
+   aqui", onde o resultado entra.
+3. "Gerar Foto Flow" manda para o ComfyUI; a barra do rodape
+   acompanha e "Parar geracao" para, como nas outras abas.
+4. Resultados na tela, todos para baixar: imagem coberta (ou o
+   frame usado, com Explícito desligado), mascara, guia composta e
+   prompt-flow.txt (visualizar, copiar com um clique e baixar).
+   Tambem ficam salvos em saidas/flow-<data>/.
+   Como usar no Flow: cena vestida = guia composta. Cena explicita
+   coberta = mascara sozinha se a composta censurar. Junto vao a
+   identidade (01), um corpo (02 ou 02b) e o texto do prompt-flow.txt.
+5. "Usar imagem coberta como cena na aba Foto" joga a imagem
+   coberta direto no slot Cena da aba Foto (Qwen), sem baixar e
+   subir de novo. Trocar de aba nao perde nada: frame, chave,
+   resultados e prompt continuam onde estavam.
+Pre-requisitos da Foto Flow (so ela depende disto; Foto e Video
+seguem livres se faltar algo): nos JoyCaption GGUF (JC_GGUF_adv),
+DWPose (DWPreprocessor) e YOLO/Impact (UltralyticsDetectorProvider,
+SegmDetectorCombined_v2); modelos JoyCaption GGUF + mmproj em
+models/LLM/GGUF, checkpoint juggernautXL_ragnarok.safetensors,
+ControlNet controlnet-canny-sdxl-xinsir.safetensors, detector
+segm/person_yolov8m-seg.pt e detectores DWPose yolox_l.onnx e
+dw-ll_ucoco_384_bs5.torchscript.pt. Se faltar algum, a tela nomeia
+exatamente o que falta. O workflow vem embutido
+(workflow-foto-flow.json, do MASCARA-E-PROMPT-FLOW v9); o
+prompt-flow.txt e montado pelo servidor a partir do historico do
+ComfyUI, sem salvar em pasta fixa.
+
+DICA IMPORTANTE DA REFERÊNCIA
+-----------------------------
+A referência funciona muito melhor quando a modelo JÁ ESTÁ dentro do
+fundo original do vídeo (mesma cena, roupa e enquadramento). Foto com
+fundo branco gera borda branca em volta da silhueta — você já viu isso
+acontecer. A interface mostra esse aviso na tela também.
+
+LIMITES DESTA VERSÃO
+-------------------------
+- Qualquer duração de vídeo: os slots são criados e clonados
+  automaticamente. O limite prático é o tempo: ~22 min por segmento
+  na sua placa (1min ≈ 4h46). Deixe o PC sem dormir em geração longa.
+- O prompt negativo não é mexido (no seu workflow o CFG é 1, então ele
+  nem atua). O campo de prompt da interface é o positivo. Deixando o
+  campo vazio, entra o prompt padrão de uma pessoa só na cena (foi o
+  que resolveu a modelo duplicada no vídeo do sofá em 2026-12-16);
+  preenchendo, o seu texto substitui o padrão.
+- Pessoa única: o rastreamento é limitado a 1 objeto (a maior pessoa
+  da cena), para um corpo parcialmente ocluído não virar dois tracks
+  e duplicar a modelo. Vídeo com duas pessoas troca só a maior.
+- Parar geração: durante a geração aparece o botão "Parar geração"
+  no rodapé discreto. Ele interrompe o ComfyUI sem fechá-lo e sem
+  limpar outros trabalhos da fila; depois é só gerar de novo.
+- Resolução (dentro do card Vídeo original, abaixo do upload): 352p para teste
+  rápido (~12 min/segmento), 512p padrão de produção (~22 min) e
+  640p para mais qualidade (~34 min; em placa de 8 GB pode faltar
+  memória). A legenda abaixo dos botões explica cada uma e a
+  estimativa da barra acompanha a escolha. Para validar
+  referência/identidade, gere o primeiro segmento em 352p e só
+  depois mande a versão final em 512p ou 640p.
+- Uma geração por vez. A barra de progresso do rodapé acompanha os
+  steps do KSampler pelo websocket do ComfyUI (com estimativa por
+  tempo de reserva); os cards dos slots viram "pronto" quando os
+  arquivos de cada segmento chegam.
+- Áudio original sempre mantido automaticamente (mux com
+  ffmpeg no fim, recortado ao trecho contínuo selecionado;
+  com lacuna/sem ffmpeg/sem faixa de áudio, sai sem áudio
+  com aviso na tela).
+- Testado aqui só contra um ComfyUI SIMULADO (servidor de mentira que
+  imita a API), mas já usando o SEU workflow real embutido como base:
+  grafos conferidos nó a nó para 5s só SEG1, 18s com 4 segmentos, 60s
+  com 13 segmentos clonados, as seleções de card (só SEG3, SEG2+SEG3,
+  SEG1+SEG3) e o mux de áudio sempre ligado. NÃO foi testado contra o seu ComfyUI/SCAIL-2 de verdade.
+  A primeira geração real é o teste de verdade: faça com um vídeo
+  curto (5s, só o SEG1 selecionado) primeiro, depois um de 18s, e só
+  então um de 1 minuto.
+
+SE DER ERRO
+-----------
+Me manda (pro Muse) exatamente isto:
+1. O texto do erro que apareceu na tela (copia e cola, ou print).
+2. Print da tela do @arisfodeles mostrando o status no topo e os slots.
+3. Diz em que momento deu erro: ao apertar "Gerar Vídeo", durante
+   a geração ou na hora de juntar/baixar.
+Com isso eu corrijo sem você precisar adivinhar nada.

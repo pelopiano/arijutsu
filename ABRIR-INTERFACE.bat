@@ -1,27 +1,18 @@
 @echo off
-chcp 65001 >nul
-title @arisfodeles - interface local do SCAIL-2
+title Arisfodeles - Character switch
 cd /d "%~dp0"
-
-where python >nul 2>nul
-if errorlevel 1 (
-  echo.
-  echo [ERRO] Python nao foi encontrado neste computador.
-  echo Instale o Python em https://www.python.org/downloads/
-  echo marcando a opcao "Add python.exe to PATH", depois abra este arquivo de novo.
-  echo.
+set "PY="
+where py >nul 2>nul && set "PY=py -3"
+if not defined PY where python >nul 2>nul && set "PY=python"
+if not defined PY if exist "C:\IAS LOCAL\Comfyui Portable\ComfyUI_windows_portable\python_embeded\python.exe" set PY="C:\IAS LOCAL\Comfyui Portable\ComfyUI_windows_portable\python_embeded\python.exe"
+if not defined PY (
+  echo [ERRO] Python nao encontrado. Instale de https://www.python.org/downloads/ marcando "Add python.exe to PATH".
   pause
   exit /b 1
 )
-
-echo Iniciando o @arisfodeles em http://127.0.0.1:3010
+echo Arisfodeles - Character switch em http://127.0.0.1:3010
 echo Lembre de abrir o ComfyUI antes de gerar (porta 8188).
 echo Deixe esta janela aberta enquanto usa. Para encerrar: Ctrl+C ou feche a janela.
-echo.
-
 start "" http://127.0.0.1:3010
-python servidor.py
-
-echo.
-echo O @arisfodeles foi encerrado.
+%PY% servidor.py
 pause
