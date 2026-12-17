@@ -1,20 +1,19 @@
-@ARIJUTSU - CHARACTER SWITCH.
-=============================
+@ARISFODELES - CHARACTER SWITCH.
+================================
 
 O QUE E
 -------
-O @arijutsu troca a pessoa de um video pela sua personagem, usando o
-seu ComfyUI local. Voce escolhe o video original e a foto da
-personagem, clica nos segmentos que quer gerar e aperta
-"Gerar com arijutsu". Ele cuida do resto: manda gerar, acompanha o
-progresso, baixa os segmentos, junta tudo e entrega o video final.
+O @arisfodeles e uma telinha simples no navegador, com quatro abas:
+Foto (troca a pessoa ou o fundo de uma foto), Inpaint (pinte a area
+que deve mudar), Foto Flow (mascara, guia e prompt para o Google
+Flow) e Video (troca a pessoa de um video pela sua personagem).
+Tudo roda no seu ComfyUI local; a interface so conversa com ele.
 
 PRE-REQUISITOS
 --------------
 1. ComfyUI instalado e RODANDO (o programa aberto, na porta padrao
-   8188), com os nos customizados que voce ja usa para esse tipo de
-   geracao (VideoHelperSuite e afins) instalados.
-2. Os modelos abaixo instalados nas pastas correspondentes do seu
+   8188), com os nos customizados que voce ja usa instalados.
+2. Os modelos do video instalados nas pastas correspondentes do seu
    ComfyUI (diffusion_models / loras / text_encoders / vae /
    clip_vision / checkpoints, conforme o tipo de cada um):
    - Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors
@@ -23,43 +22,103 @@ PRE-REQUISITOS
    - umt5_xxl_fp8_e4m3fn_scaled.safetensors
    - wan2.1_14B_SCAIL_2_fp8_scaled.safetensors
    - wan_2.1_vae.safetensors
+   Para a aba Foto, tambem:
+   - qwen-image-2.1-Q4_K_M.gguf
+   - qwen3vl_8b_w4a8.safetensors
+   - qwen_image_2.1_vae_bf16.safetensors
+   Para as abas Inpaint e Foto Flow, os modelos e nos proprios de
+   cada uma: se faltar algum, a tela nomeia exatamente o que falta,
+   sem bloquear as outras abas.
 3. Python instalado (https://www.python.org/downloads/, marcando
    "Add python.exe to PATH"). Nenhum pacote extra e necessario.
-4. ffmpeg no PATH (usado para juntar os segmentos de videos longos).
+4. ffmpeg no PATH (usado para juntar os segmentos de videos longos
+   e para colar o audio original automaticamente no final).
 
 COMO USAR
 ---------
 1. Abra o ComfyUI e deixe ele rodando. Nao precisa abrir nenhum
    workflow na tela dele.
 2. De dois cliques em ABRIR-INTERFACE.bat. O navegador abre em
-   http://127.0.0.1:3010 com a interface do @arijutsu.
-3. Escolha o video original (o movimento que a personagem vai copiar)
-   e a foto da personagem. Dica: a foto funciona melhor quando a
-   personagem ja esta num fundo parecido com o do video; fundo branco
-   de estudio pode deixar uma bordinha clara ao redor dela.
-4. Os segmentos aparecem como cards. Clique num card para selecionar
-   ou ignorar o segmento - Card ignorado nao gera. Para um teste
-   rapido, use "So o primeiro (teste 5s)".
-5. Escolha o modo: Replacement (troca a pessoa e mantem o fundo
-   original) ou Animation (recria a cena com a personagem).
-6. Aperte "Gerar com arijutsu" e acompanhe a barra de progresso no
-   rodape. Cada segmento de ~5s leva em media ~22 min numa RTX 2060
-   SUPER; placas mais fortes geram bem mais rapido. Para videos
-   longos, deixe o PC sem dormir durante a geracao.
-7. Quando terminar, assista e baixe o video final na propria tela.
-   Os arquivos tambem ficam na pasta "saidas".
-8. Para trocar um arquivo escolhido, clique no icone de lixeira no
-   canto da previa (video ou foto): ele remove o arquivo e voce pode
-   subir outro na hora. Para comecar outra geracao do zero, aperte
-   "Gerar novo video" no resultado: limpa uploads, segmentos e
-   campos, pronto para subir tudo de novo.
+   http://127.0.0.1:3010 com a interface do @arisfodeles.
+3. No topo, abaixo do logo, o menu Foto | Inpaint | Foto Flow |
+   Video (a aba aberta fica amarela); abaixo dele, as quatro abas
+   ficam dentro de um bloco unico de conteudo. A tela abre na aba
+   Foto; trocar de aba nao perde nada, e a barra de progresso e o
+   Parar geracao ficam no rodape em todas as abas.
+   Uma coisa por vez: as geracoes nao rodam juntas.
+
+ABA FOTO (TROCAR PESSOA OU FUNDO)
+---------------------------------
+1. Chave Pessoa/Fundo. Pessoa: 3 slots — cena (frame original),
+   identidade da modelo e foto de corpo dela (opcional); troca a
+   mulher da cena inteira pela modelo, mantendo pose, roupa, fundo
+   e luz. Fundo: so 2 slots — cena original + novo fundo
+   (opcional); mantem a mulher e troca so o fundo.
+2. Prompt: campo vazio usa o prompt padrao escondido do modo;
+   preenchendo, vale o seu texto. Chave e Resolucao ficam lado a
+   lado (512 / 640 / 768, padrao 640).
+3. Seed vazia = aleatoria; a seed usada aparece no resultado.
+4. Com a foto pronta, "Usar como foto da modelo" coloca ela direto
+   no campo Personagem do Video.
+
+ABA INPAINT (PINTAR A AREA QUE MUDA)
+------------------------------------
+1. Suba a foto base. Ela aparece com um editor de pintura por cima.
+2. Pinte SO a area que deve ser refeita, passando um pouco alem
+   dela. Ferramentas: Pincel, Borracha, tamanho, Desfazer e
+   Limpar pintura. A pintura amarela e a mascara: pintado = muda,
+   resto = fica como esta.
+3. Prompt e prompt negativo vazios usam os padroes escondidos;
+   preenchidos, valem os seus textos. Seed vazia = aleatoria.
+4. "Gerar inpaint" gera 4 opcoes na tela, todas para baixar
+   (tambem ficam na pasta saidas). Clique numa opcao para
+   selecionar e use "Usar como cena na aba Foto" ou "Usar como
+   foto da modelo no Video".
+
+ABA FOTO FLOW (PREPARAR IMAGEM PARA O GOOGLE FLOW)
+--------------------------------------------------
+1. Suba o frame original.
+2. Chave Explicito: ligado, a mulher e vestida localmente com
+   cropped preto opaco e short de lycra de academia antes de
+   montar mascara, guia e prompt; desligado, o frame vai direto.
+3. Resultados para baixar: imagem coberta (ou frame usado),
+   mascara, guia composta e prompt-flow.txt (ver, copiar e
+   baixar). Confira se cobriu tudo antes de enviar qualquer
+   imagem para a nuvem.
+4. No Google Flow: cena vestida = guia composta + referencias da
+   modelo; cena explicita coberta = mascara sozinha se a guia
+   composta censurar. Cole o prompt-flow.txt inteiro.
+5. "Usar imagem coberta como cena na aba Foto" coloca a imagem
+   coberta direto no slot Cena da aba Foto.
+
+ABA VIDEO (TROCAR A PESSOA DO VIDEO)
+------------------------------------
+1. Escolha o video original (o movimento que a personagem vai
+   copiar) e a foto da personagem. Dica: a foto funciona melhor
+   com a personagem ja num fundo parecido com o do video.
+2. Os segmentos aparecem como cards. Clique num card para
+   selecionar ou ignorar o segmento; "So o primeiro (teste 5s)"
+   e o teste rapido. Resolucao: 352p valida rapido, 512p e o
+   padrao, 640p tem mais detalhe e demora mais.
+3. Modo Replacement troca a pessoa e mantem o fundo; Animation
+   recria a cena com a personagem.
+4. (Opcional) "Check mask" rastreia o video inteiro sem gerar,
+   para conferir a mascara frame a frame e a margem
+   (Apertada/Normal/Folgada) antes de gastar a geracao.
+5. "Gerar com arisfodeles" e acompanhe a barra de progresso.
+   Cada segmento de ~5s leva em media ~22 min numa RTX 2060
+   SUPER. O audio original e mantido automaticamente.
+6. Para comecar outra geracao do zero, "Gerar novo video" limpa
+   tudo e volta para a aba Foto.
 
 PROBLEMAS COMUNS
 ----------------
 - Bolinha vermelha em "ComfyUI" no topo: o ComfyUI nao esta aberto
   ou nao esta na porta 8188. Abra o ComfyUI e recarregue a pagina.
-- Erro de modelo nao encontrado: confira se todos os modelos da
-  lista acima estao nas pastas certas do ComfyUI, com os nomes
-  exatamente iguais.
-- A geracao demora muito: e normal em placas de 8 GB. Teste primeiro
-  so o primeiro segmento antes de mandar o video inteiro.
+- Erro de modelo nao encontrado: confira os modelos nas pastas
+  certas do ComfyUI, com os nomes exatamente iguais. Nas abas
+  Inpaint e Foto Flow, a tela nomeia o que falta.
+- A geracao demora muito: e normal em placas de 8 GB. Teste
+  primeiro so o primeiro segmento.
+- Parar geracao: o botao no rodape interrompe o ComfyUI sem
+  fecha-lo; depois e so gerar de novo.

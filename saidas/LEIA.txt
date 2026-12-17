@@ -1,1 +1,1 @@
-Os videos gerados pelo @arijutsu aparecem nesta pasta.
+Os resultados gerados ficam aqui, numa pasta por geracao.

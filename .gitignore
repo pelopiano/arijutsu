@@ -1,11 +1,4 @@
-# Saídas de geração (mantém só o LEIA.txt)
+__pycache__/
+estado.json
 saidas/*
 !saidas/LEIA.txt
-
-# Estado e uploads da interface
-estado.json
-uploads/
-
-# Python
-__pycache__/
-*.pyc
