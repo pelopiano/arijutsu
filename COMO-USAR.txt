@@ -223,7 +223,9 @@ pinta a area que deve ser refeita e o resto da foto fica como esta.
    para pintar.
 2. No popup, pinte SO a area que deve mudar, passando um pouco
    alem dela sobre a pele ao redor. Ferramentas: Pincel, Borracha,
-   tamanho do pincel, Desfazer e Limpar pintura. A pintura verde e
+   tamanho do pincel, Desfazer e Limpar pintura. O cursor e um
+   circulo do tamanho exato do pincel/borracha, para ver a area
+   que sera afetada. A pintura verde e
    a mascara: pintado = muda, resto = fica. Clique em "Salvar":
    o popup fecha e a foto pintada aparece no bloco da direita.
    "Cancelar" (ou Esc, ou clicar fora) fecha sem mudar nada.
@@ -252,6 +254,12 @@ que falta. O workflow vem embutido (workflow-inpaint.json, do
 lara-nsfw-v7-lustify-inpainting corrigido: FeatherMask 8, GrowMask
 16, CFG 4.5). Se a roupa voltar como fantasma, pinte um pouco mais
 alem dela; o ajuste fino continua sendo no workflow solto.
+Para adicionar roupa, escreva a peca no prompt positivo: o sistema
+usa modelo neutro e forca uma peca unica continua, opaca, cobrindo
+toda a area pintada incluindo o centro, sem abertura nem pele no
+meio. A pintura verde e so a marcacao da mascara na tela; ela nao
+vai como pixel verde para o modelo, pois a area pintada vai
+transparente no canal alpha da foto enviada.
 
 FOTO FLOW (MASCARA + GUIA + PROMPT PARA O FLOW)
 ----------------------------------------------
@@ -339,6 +347,16 @@ LIMITES DESTA VERSÃO
   A primeira geração real é o teste de verdade: faça com um vídeo
   curto (5s, só o SEG1 selecionado) primeiro, depois um de 18s, e só
   então um de 1 minuto.
+
+APAGAR RESULTADO / GERAR NOVA IMAGEM (Foto, Inpaint e Foto Flow)
+----------------------------------------------------------------
+No resultado, "Apagar resultado" (lixeira) apaga so o resultado
+da aba e volta ao bloco vazio (no Inpaint, volta a foto pintada);
+uploads, pintura, prompts e seed ficam. Ao lado do botao Gerar,
+"Gerar nova imagem" limpa a aba inteira (uploads, pintura,
+resultado, prompts e Seed fixa desmarcada) para comecar do zero.
+A aba Inpaint esta desativada por enquanto: aparece cinza no menu
+e nao e clicavel; Foto, Foto Flow e Video funcionam normalmente.
 
 SE DER ERRO
 -----------

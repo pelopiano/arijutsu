@@ -6,7 +6,7 @@
 
 O **@arisfodeles** é uma interface local simples, no navegador, com
 quatro abas — **Foto** (troca a pessoa ou o fundo de uma foto),
-**Inpaint** (pinte a área que deve mudar), **Foto Flow** (máscara,
+**Inpaint** (pinte a área que deve mudar; desativado por enquanto, cinza no menu), **Foto Flow** (máscara,
 guia e prompt para o Google Flow) e **Vídeo** (troca a pessoa de um
 vídeo pela sua personagem) — usando o seu ComfyUI local. Você escolhe
 os arquivos, aperta gerar e ele cuida do resto: manda gerar,
@@ -21,7 +21,7 @@ checkbox "Seed fixa" e popup de pintura no Inpaint.
 - **Foto** — troca a mulher da cena pela modelo (ou só o fundo),
   mantendo pose, roupa e luz; a foto gerada vira a foto da modelo do
   vídeo num clique.
-- **Inpaint** — editor de máscara no navegador (pincel, borracha,
+- **Inpaint** (desativado por enquanto) — editor de máscara no navegador (pincel, borracha,
   tamanho, desfazer, limpar); gera 4 opções da área pintada, com o
   resto da foto intacto.
 - **Foto Flow** — veste a mulher localmente (cropped + short de
