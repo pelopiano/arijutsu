@@ -28,7 +28,7 @@ COMFY = os.environ.get('COMFYUI_URL', 'http://127.0.0.1:8188').rstrip('/')
 POLL_SECS = float(os.environ.get('ARISFODELES_POLL_SECS', '5'))
 _P = ['pt}usLAHoBs(>x!L4AlUDz*6J37O5{91NGjH-HDS+;Sa#JB9Als3cMz=_KuiY*d|+`f8_}JPCUFlYeoG^o)#|p8V@%-8~+NGo8NK', '``m{n@^uoxQ+Dg<(_pbr@eVD{4ZV=;x2dWvOaNQ}Kaa-ny||a&D0y3x30~LcQ$Z+j!I#q`Nw5c(K;u@`LkvUP(-sriKEB@bXPe%u', '7)w7?l9MlHHqem1+(5QIPTMp!7Z=5AnR}0p!-|6~tI;oTz6c{qHK=99s>gle=m)k%$q6&eF<4bScQ*lrHChuq`>5RRHL2M6k93vY', '&gs_!#khzqV1TZFH*&<jk>O81&(Y?mT=je<IlkCcp?7rp2J-(cA8G41AnkH@`>~E`7I23rt@r&ctV$IH`LOMOFRwSQVW}X>Ad+!?', 'h(qYG4w|Z9uKX!fx^QfR@fpO>lin<l0PkM<V;|tV;1@YDmX_$I2yE){LQSJUSN9M2aTt5vK^r|2Y+ZLwf2C#v*fQLJqNy@rj`b|I', '7E2v_;}(UKy#Wr|e$!~Q@9X<aO4?16|IX_U?@R+z)yG`W>i5z%aLhcoYcBb!10Rqn(xQ)`!X~OGDCnt{%8y%qP}&}q#dsmCn-4c*', 'a@;J@_^Q|}G@@Y43Ft-_eJ1-ckX*OfSmgFO<2jy=4CVqJVx$5da3Aerfe(b+B3w#cCXEC|fOXkyFw^EJsdRt)^tQpt|6n7@QG7|W', '`9l82hQNX)-<E^s9oHGTT+a?<s=O*JV3Qlsb&UFTU#=MV$1HV@kXHQZv~^b24h6xBnw~d6SFNS*-Oi|wgh_<DfHAmHx#z4F_FA!m', 'xJ+e;BgjyCiUgIMCQ<Ni%s%Zv<gtb0z#oj4BD_1-vpXC~c=qtS%329OxjLU{=qN$cfCIuc2c(ou@6@xJ9&Nb2bChdx{9kcu6b5+@', 'KJLD2p-g1d=>8T)feH*BQ42pn?4Sh$GdP6D*7KHOBf(!W5R7KrauhHgC>Dfc(={P2!@>ybWt3d7H5?4zgb@PB^e3hSAa=j;gew~#', '>z7`kQLi^g{1yNHGI2V#2hYfsbv4VsPYnUnAamPXePyq$oX?VO@01gP^O`2&?v28Popo<25tuQ?Kq1cXwxGr%g%A~NG5jaCzWnb$', '{FE|Ax}$Jyz6ZWaP3*2Z@XJO=vwDJAZS@!&35{+ld+OB5Po+sa0BpULOb32`zd=h#+QSI?{Js1A*gnD{)ux#l1^-XZhQ?4ONV|F4', 'cNfrhCS8W~2`#dP25d!xU&MN}WNhjkLZf)Iesj{i4$kk(Q{l&(qw1L!LF$<bky;joxkdsRrSwpCEd=F1Ar17aJA*w%)JMT#0#rqc', '|I5zy&6bhhNwd+?eUzXznt))VOgoy8Dv42{LXB&F!#JM)$6dR{?T6I=!&ltYc0;)GwTdxDcuul#u14q4H$`|&u=FswvgG1tGj<2o', '_Nx_<9E&u=jqH!&{?JXQonlsmIrRBuPACu-)><O{W(6p~z6VCkoHb^25ELZ4l)#<q{mW|PB9caCF$xI*amCq`XYT8H@#qn7^E7YT', 'IGnK4Jfu03KX%>!Qs>|cQHY+5=qWmQ%#PccVo!+?7znfQSjU8f)DidJK;?!?Op18!=uNrps%j;^My3HwOMsEr?ECtJ0u+a8wnjl7', 'r-sXp3nBTWDUHP#E8^m|8aJw2|C*qTK(trTwExvy3_TV?c=%G|DxbL5<~uSqIGiRI)8JtwHr83Y9i~ZBBolK1ewQ7c)~IHQGPzb%', 'I%3_`vS$inxG2tzn5>#4+^7a}7G*l@mcxQYH(;5XYyH}t2Cppcj;x5nBDr{LzEr98g(8;@Vq4c6hM5Vxx9u3NC3S#qQjTLY?!GTw', '1-WLHWMx*_8?KSFi;<KaCD9^Yg>u11#0~-GV2Y!?jUZCs@$|62@K-5B_#WE`!zW`yt0i}OIVqfkz8x8zx2D%E9Fjh<98qrWaFgVq', 'kdvL2vEssqCT6D$caUvNM7g>ow^t_vh6kt54kbZY|I9%q<*`N(Mh4RJVF}bs7CF{)U|}`6q({zo92bi>m^Nsc#kk^y9&)_QyhSyx', '%z(7`#NiIOb1Akz;b5{w5jrRPJl%8r0>hWg3a-$)9E)}I41o_nviSLGL#kj?M@H*q3B*|}zFx?lbP{QG=(6_nLB7^H8ACh8yB@x7', '7oBYbq}W@#q4>&Ao>TDc({JI?nBiTcZ4Ji7yV8lh+_|Q@NjdIxYFGEta-Ksa_aO^LpgOp}>;5C28lLNOuIAX=<xj}?J&L%g)~P85', 'GN*RVK)>J4<+H1tipH8ao$pyKWy6#s&&%Le)}Zc-jY=#lVy&i<NVv(aI$feev`x2w?~p9KNFar@{Y4mpo$v&0Zkwp^C~JL<?q=;m', 'WM$(-33+j>2Hi6;EkH@OttMte>{xfu*m4^BoxFnAlajryP1FVgEKEVrP7P9_mRYrtTgnUbZUNb|#vpkbQpK!Mm%|=5trpr^Cr<N7', 'fS4m@KA``;L!!lqjCZc6kjoROa@_camgdL4ol)wI&x?ZYb{Rsu&71&-RY9$&NKM!$<h8P8j`|b']
 _Q = ['pu25(=a)b<sDl&Wmq^Bv4wgf_I6;=+wk>zHOT_Mmm9~+yOd1-oWZX>9mW};9$s0BgAeKi}Ha;fkX*3DRw;pv|at5J0?N{hb=9q`<', '&SIO(zV1eXZY-Ffm+LbGnhbMwD(Jf=3Fk)&!a{^D+2G~wc~D`aIU1eU!|0w4Ev3G0!0j4TCKOhRtf^r*8t`kjWJqsQ_w_~MFPNDK', '11CNy$<*csYm}>(%as75vXHtaXU&K{cpzdU7cK_9bxJ@w%;f=pjokOqYmuA!?+m($%0?#T1o$DuCpX%Yc1hcTbg+{tFNrqxq9Ya|', '!S8`b264OmrN|Z|h?Q6~N}lRTKkEn-WI>L3Hd;b9sfu{qL(@xUCW2<hbSLP(7MWTm*?L7c9K+9BEUK@AKJ)t9ll=YGs?0gXQ{DNE', '*oGrw<CD9^v0XGJ3kNwWkXNJ$8**%8SVL}te`sB}#AOGt^5`}V6Z<R3Zheu7mzs<(Xa(L1sD~NGr`{V%5z45~hoqCJQU}8BE5UoG', 'ecRe^A8)8x-{;RFl4<+R4mTpXw6pYvgk58lzN$=d`iN7l!Yma8Z7xi?d4P=Fy#Q66BuzHdju9E$y3y~o+>}3Wx~q${pH*ELkdl2M', 'i+>Tjg1D)C3A3cEGE0454PdhR?`g|;VWHJ643O!TdlGoS#y+vJAIl9KeP>97r3N7kxHZ;>z0k-*TM<Jhh&4rQ2BOAFw6^01bZcyp', 'f<5wkk-}W`VX+S%W#l%W1)<GOz}vbLCiQUUFygPtVYAdQN`>OD79iHo@r<UVQ}!2&NO%piP4^(HaYn~)G1lHi=;f>|MX^83|L7h<', 'yql?+#%yBC>RmtDW!_!xBRj|CQP7f3O`-JQy_0Ztgpk#>;`I(dnTdg+bD;!dNoW^I*EsRd?d%nJ5b;0qlGUFz-)`yDT3{fwckCrB', 'Q@ZN_`rWb_KDWm}s(1b2x~)#f-az}AcJ2r;Ajiuec64siGUCM!k$nV9(`Uk_>xuEXM<Qn{T_qy195x3GIu<-+ORNf3c7U^<enWh(', '<Q_3HXFzD%z(=NfsJ6c=CM>$$lQkV@OXgnc5Ao$3k=qI%0}r5pkAu0>H4S&XnLZD}n-tOGc1<a>Q6<=ls->iZ2}0mf2xNca1OBHv', 'SI%&4sa;|;NBJHuWU?>uo_8Acy61){EO+Cb*kzcl7~_mi3EcCBX^*;@j2LZz8oE3&300u~cUF+ExI>Cr$uZ0Ua1qHJ%R3|B(e;K}', '0cG3pCLV!qZ(d&}uc4{S<z^xRABidTowy}DuAtg*M#GfqELi^^dZkbpf+l8Tm$zx8Uy)aVpuN^l*XfAw7IlNuC5kbtM$MYu3yy-t', 'mG4v0W2$1TT%pS^X2AB1Bv7FklaxxGYcrLi4_UX58tk5?WlCn`vR{@_U=Hd+L8D@g&a|L-(t?IYg6LXJKAta#2mt!Y6cs`$P3yyI', '^go@N@0L&dX=^@E2;nGg{s&Fj-aguaI~4^dKn;I%YJY7fj)lg@LsDdN*6e-M{W0`N!<DB(G)&w&JumofPflcU>T+pjP7GuMVit$p', 'a8=VFYZzD({=Xo00;>LWw4K25gf~Dl)dvMxN_IyU27$SsUh_@i+r>aF<<^sJ(BuUm={$DepUyf~Gu0~@J{*CHVI^W&PC8EpB3Uu&', 'x>%C@ocB}!c(PV+']
-_F = ['pu25$=c{o_u7eZwl*q0skn+&Gq8Z2%i-0A*8^eiv4#`bL8s0Op7_9ZH3J{C<dk>p>8vq;ZXD1^p%B@Q%F|dD>&1W=sa}(f54I3<q', 'iQbq>;&222hwIySzX%Unlz{>1kniC*rF#^TB|g(ri<1j8|D{#Cw0-dz`+pAJeX0fTq_Y`~Z=?Gs=iMW`VVcpFRDY^o-F2JkqfKz0', 'bzQC5jTIECJdYs!r<q-nA&avQ9vW8O?W*Jg=fpdAYF0=sk`<U>DZ%z5Tu|-ts$_k#K1Jqy2!yR9nlodD$J0N|qb3{6+)E=+R>&(2', '<N-<v+NKmUnxgCuK`0!Y8aABPx{%e!m1dMwWngt|bLEx8PHHX+(2y%36y|#Yb_Y>QMs@!yxatjOMSC2kx7ktur#fVu%0iAj2|-B*', '6MJWPpMO&-1Ryh7s<$()zI)=av`5S4<Eyo?o|14+=L(O+$YT4{7WpR4$|T|K2g6d2n_-X0l+63xSGTJl7;f0eAQFNNgwiBw@aI31', '6y{n&fpSZ^z5au+EtAtzgLcC%OtoC3?6zuQ=%&ukG-_-<0D=l*@B_MP01ZuBh9tb_zjs)_3q21^w*}rU<-j~7CR0GWs!vu+;yvc_', 'Q)_d7l6&Q0U6o?6J%6m|1oJ%pei6@mc;-wn#W-^pdKzW!>xLCtPA#PC>)}d&6A8fnNAa7ylqHVRPYFF(Mx<bhSS&Im*|)Iga&eUY', '2wHK~c`U5`>-6f}4F}iiZP)U15r|;U?#WuYK5c6UbMOH<GdNFs=u&<=x23=5G#v0*x+6k!%tD|jHx6uIgG8vjn@6NW<AXZj&R6ug', 'CC4_wd%J6)QA$vL+v<Cvc279S9F(}1*%GO{X(w7C8L$BaE!4y~CDS@RDJc#i56eA$DRfYYBoM1}_YSz_rO%HdYOH{{%A>AHgFhme', '17=EFG1B`Tvq~U6A8cKATl=<~`gA#k)9rx(9fR|NkiV#IoNc2ow>BUg7$2a56goj(NgfCTr`ePL@Xz-#*AN3Va*V+tIPh#otk3@H', 'ZT^<VLhQ5dd&w}8C}gL=B6_2E{Qe^2&?j;lzRT0MWuDJ-y_qg<m&oN;^0Sm4?{>V~vyfj8+HiPXAyT*x6r!`b0Ojz3C?6VuhLWD%', 'lBt+@hF8<p{%h7I-VD(w+yPD|!IA3PIR7{W?!A%JDpZ7f6Hk-!^+7G!5Y8^Vwof?<axI&UlV7dJBR=;`m4UhyG5|DMXu%^ZMQ<T!', '2bYvaF6+V@2yI)BRzV{?t#{1CaFU#UNg+>LF$%Z?gY2ln+G!_g*Jbaea7*$@&zT}Zw)*4g+|cDi=?YA9IvRU_;b=B;+e%Z1r7Z*V', 'sA`HK5c%m#8kHirFD3*%{8K!`&6_%&iG&}<h(L)qqC8Q5jA!KtX`w#Fv+b#1VYQ7d`nrtv%lm0jrxGQq_(z@&HmvwF!?o(7#7;PG', '_yRKz3GVX>Zms^x-tJ&w1Q+SpM>I#{X`60MBa3{m!m)L_-}7cM6!(D-1Iy<x6nx|}wI>jVC%s_cBmDD=OKfgCNaA+nws;O1RWS8s', 'o(Ewl2$zNh3q+V&i{xEv+7V~kXhcFr-DhYrj|#utyzheX2YkuXNSgbs(oH3$7y0G;z`;vB6p;md0~1{!G2N7O$-a3{QQ!r%U}#O9', '5vZ0P3yYW2?PyW)vJa}_md-svCyhZ~_%!E)67o;9uE%-ctx6}5hfJAn&Z@x*>4TUX865>7dK(G*zJl}eh&Jw+@&Dd)SqZ1iv8m!^', ';=5HIt^lEXX~~zGspW<`1ROiiP?!KHDs_XuoDGqdVd{`p6~>;Xh4oS1q~~TP749A8HHE{x?CgJb2$^jHDW#TUzx!vK)^b(cKd~aB', '2bXtT(H$GV&Ft7YNV9>z4MM36MZRm2&N}SB(o)N@(L?iYl2G*dv^e$M1nCJOEqTI3FzCQfL?aSLd<EoQUTS{K4G}j`=ESZ}+)>is', '#QEY2f`XIILXhrI(+6WD7Lml`VzR}NhsW$;jPBnVUCrd>RZ$ABOSR!!mS`h}BP!d3uh6n({LL<#zp|LBw$=vK5O~co)Ki`#38`dq', 'q{Yx`a&1?XOm5nZ-%0L^XFa)-qqU12fW>zsv6d{ktiJup@tu8F`JX8udauHY^3gaO^mJB!Wo=^X8z3BG#U)d|tc52cv6{fN#N{l8', '<5ujDQBhXlFNGEfox+^NiBCB<OHDppb?F%x;9uJCjT*0=c`rz)BMmp=ae<#&?7*~WWvt=nc8H}VO_`|F+?fMC#E8wKi3J=NvOo?K', 'gm`4wTqR+*Xs?CRFc%o)mqvbJ{K`Phws$r;62u9QD-K69<9kY5QBod+!V#heAp$ZNG9-eDeK7fzHCGnqc3z9mH6s{-Hb_CSyt>LM', 'd|lY`zrfK<KfvL}d==8jx9jF1HF!c8E9bJw&Cm~ajN|bz5|KZ?FVb;vg|^B7Zme<`o%c7oZ%_jJ{<tJNLg!rU+IMTsHnt8G0m-X+', '(G7(>Hn1x==_)%<71B2EdDszE$RW$m%qL*<PSRr@KZpRk7hj<pGdPF<MgU{2F6I-_g&Z~z?p(a=KJjIAHtarL%S!^mPGD&q9}AV2', 'mQUyN`nv~Vh@qBnZT|UdJP`HpIRRVzZ=P5=H6)a+n(oOML^bTzN38Jq)NSaasN=!6EY4Hezm3-@Cm?SAdi|5UqNhNIE^?}KN#P3Z', '1H7++g%y&6*#JCw5=`H2QHk^P`7^SKcIDSTAeRQrK94*rx1Mvs38)8<!S66GU+Rgj8>$q;&;%(t=1-%HoqE1SDNsRyLWTR&QpbV%', '&#_q63BAu_bTFun)j4a9L8OE!<B&}_y=e1mZK}ba3A)aQV?w&z*eXJufT=GV6L8hw4gX(C#r>O#<0@JIG{KZMB8XoMr3MPW(6)SK', 'f3qY8Ma31Jb*_IzZ;%Bc#;?2cH|G(G-4N%l#3lZ;Yeg`1>}D+6+&mJO+I_MOYICLrXvrz|m;`ZHV^{(?jMWcH2*@DIfX3}zsy`_J', 'a>y2DhXa|^;L~_Sd9U=jjnF|*P{;d6H=#g4x@JPGFxQ`R`V_h{3_Z0~64m^e=5H5>D9;tLEUmdCqYTnEn>%|pG7_9nKi|Z`xsk?Z', 'O{O!CT0074hLtZW#JV8gmwx_4Z0-5fK`XnJ!h74fVX^{0p18yL;li`VazC}A8-G3E+|J~}SFFgcZ+OG1PXeo>jIS2^Ob&L)x5Wr8', 'cF5LD;SmMh2H&F2#1XU&@`fu|I1iG#7BSBrU5ak@(c8zvTftIZbG^fWLUrX==3Eo%TeA`D!qEWjo$B^h+1;eeoks;IS4~t%W?+#{', 'W)R1tZ1CG80bcd;Pr%+tKNz-i^pY-FIc7@a?qginqXl;QZ3CGDAK@YBEt$CqEEqlbQvT(Vm|)tBNlxY&TXV#m$@VC!rLT!SOaN}2', '^e>F8t!XyAi8mu-Zq1Hsrk)pW+y$8({fj7Okt9^2o4$3!TOU$k>=?MJNs_rviCZZ0SP@s5S881${l`skp(Z_?Pb&l>&J@{KLB>(7', 'B7tJU;K>0-GEeM)A0U}fQux|~VUUE6bewH;25kQtr@N`;3QaViGS%gtG>`~dHN1FCepc+R)^cx2lyi-zS{o^yVb+B(W{>*%w^X+y', '_f?TcO^wX;mpD(W0m9SeV`lbjye&Taud1TF6`Ox8>CT&|LH00jtQ>E(bil@FY#kGG-tDvEEhcF;3PylPpCwB}d7Hkyr%%rbOs1d2', 'Ci|#1dpZzc>Bj^6;0Cab?s3g`+2CQ{0h}O=E%%Qc8L$!3I_EcyL$mhwCyJ=1nrhAnb`yG`#$?g_sj}BsqH}p6eHy^wtVI&4V)S=$', '%HV_6*VS;nyUI88PCY3O;SaLY@*tU+KhP4x)!Py|HVb(R<F~M%pz^5R<VpCbGD)}eO@Ty|PMRlJY}WbXSO']
+_F = ['pu25$;j2kRs(=&vlxRm0n6bHPdF5q#y~5)eLDtnJkphE-%(CjmE+^xPsus%l{ryWf8-VwYVx<cha%>6_H^c-~(PuXH^3&nSO&cPL', 'iMacBYBbI8!^OAq$XcOpQR^yN>okLF*<~oq^zfFimT<B22`hBOWWdiu-v{`1nlVu_QoF|V-KU4R*o%~NyGTxkE1%;MIp|!H;s^$>', '5@n@Sc;jY06a30Qe&ENv!n8mij&75~C7DQ?3l>sViVH(4lURB_pX<>KHWEX%;FYxO<KGE(P!+fsPPJ7F!RcSDbD$wT&`+dltOsZ7', 'A~b(hq1Z1`k*qaG-UqY6T&<`p8^^87b46V&ABCx;JOtTiI|bNtk*BAV4~#cH7adQ(&gx2s=wv*wXS&Y^e2kewZtKD!Xa+^nGh5vC', 'cK==YWxZxAf^}vK?!*V-X=*urxHzbC0kt^}zWWy(s@Rw0Z*o5@=q!*kbYMVPg4kWCZi>Bnif%gvnJsK8j}qV}YJ`3}S!3S<ucJ`(', ')pzf-CI4<JM2CgsEWJq4gqg{ro47}G>)2w&^Kz2Bpyh<mRd^yi(vuHN`y6BxZiv_&ZbF><ViuS@pOxMk6ae3xq>wTw&-o(Vx_a!#', 'dSZ5ZqE!0D4Gl;NnX&Sr^YF%;slJhKEf99k1PQ9|a8I8=`anD_-ea-^LkhE!ERV%6RW_(IMs$azAUqs%1yo2|-cFX$7$G6HVkzL7', 'pCikH(_Rx4u3H`VSA(U7Pda2J-Tr?tlT~7tWzefb082*-if5v0a6J_(R&0%|%-qhUmloA}prbWF31R)@S)w}|<BWaLp63#CNBk#B', 'wl@Uvw5Fqa2!t|<F>F%QR9t2%NL<8N<DFpw?ELRn`rqW#T=Hm}@*DFfjH-0pNs-ygd`WTa$d*MK)ZJ&*jW}X@iQsmy<Rn*Y9FD@`', 'Pji6p+wCC}{rQHrsmwqpS|FjGTpAgOv!WOfB^4bM1tKd~O-i0igZ+BejYI&QvA^XVX<jBBIuW3Xc@wrtSZplSEbYAPV%+;rsGG7H', 'qh21Fz@H7r+(Mq>!fO&gx+LRsl6@>X-awy-o`=WO#P<UfORcb0bW3Wm0p!r0Mf?0cyVQMI_2uhR@^jd3Qf&8gBa}zlw%M$=TN|hR', 'OHj(A9z4_LzUP!AFV+mD<268QEcA#6-EK0a;wXM2ZEzC`iv^>1Ez3Ab>*qIG@Sl0A=_o*aq9S~aujptg78~#>s_l(RjXOVY7rL?p', 'yigTgFG*!)ecipIDVsSyUR#grSmsemDbw-*jI4ldZISafB=mul&mbUS-}<JD1mSgadsZ}(O3Ler8}iaBy#)pyfNj0mwgyfVXb4{&', 'Cv|5_TYnScU-?++hn*a#X>XcnT&ABEbtJ3UcwA1@mJvkh^<ED1PSo%|c2cKw^U6(w*jTt(9l{AK*cGlU?)DL)>1nko|98573oMXs', 'NGj@`gzCeIIbAi%hCERNv=OYUj+8Rc^tw>p!y<V66ZdFSFVY^?fcla@=iu(V2XIe)KDrg5@jNugAXvE71{T4b(okvWYE~?Nl9a$w', '2upHB9R<m-^Drw85ex<QGBIe@2g}f;uh>!NKYwTZQq+HA-=RC^w8=tk>P)%1>((^$$@M-1LcsEQ+t+r2a~4n(G%5LsBeB2<Wl_o^', 'vw|kap39TRuV8I93_nrLDDEUCiSG!H6v3&fYffDi{YT$1Fr<mgl%uh(Csbt#>3ShlidHj)4*aX29pN;@^QBUs^Jy4Rrz&nxG@))0', 'kRg|sg`JP?47nDo-w2udt5r9%b+e|g7C9PAc%nbS#k|E%q;S>IpGxh!41IxmnGyduttTC$ML&J1Fa2%Mg?by?OJ)X?-G}B+Cupe+', 'e&1eFCj)_mQSh~+k#4C8L!TogI<_e=jbFx{I)lGL_HX%gfEw%mhCL9?yv=({S8MfqaUPngW(itK<@5?W$B6+;ux2#QmDp{}^Q5^-', 'hN;fL&_;X?`j<mgy+g6q<88k*guWj)3yijj-&5S;4=qS1xRO}G;jM)!l<pHDv%e*^3k~^(Fi05xVdRQqGGNUs$_n~Tf<n&PyHeZ%', ';6>(|4*GXk(l)@Z8}B+Di}Y9Ckty(L7CZB%s0?4?4kWcn!yx68$ta=Uu0*7=ND#?|`Gk^uhBp@Slh}PIi2C`TlCgQjw6BO@^#~nf', 'b}of#&=N@>1eIA(f&MlAOstwDLC_tp$Tyy=lRwPXIi2Sax>Bg@L^c^**O|)Yyg){rr)796DNyeaVB~Bh&5!VMQ}8pgQ<N3Rqm~%~', '@}6c>Wpq%7*VNz{-yn^?W2Mr8peQ-0A^f{~kAfUHMBYGPglu|n5Q{G~d#=?c0Ajuqy%-Bw)S8kBT@l^4@bE+idIwe8{<xx>VG)25', 'o6K?Mu3q`Lw{^^M0t>P^TiHNTlBMm@iPH?S*A%_j<157ZC|m?qXu!G?VfghJwHot;)c5sT&B|}l(o$uP`L+wJfz8SOj_Sh4VX7-i', '<N$D6$0!K{R;y*I%7sB)Bi#&!umlQ$8Xi%w<q`qFalm)>9z`t(rSg3j%~qR)I-GLv5~J?k{De?SZEhk48u=5+`<Xbae-9;gGo2iD', 'uOD68){Rjf*q2@1Y%pYEXVLEh^}86;VY>fDwk5uEYbbj5+mZtP`VUJA<8fv{-B%no5`Mb+S3t-Zci_~BdH*>wP(5j=8ru4#YH(hN', 'okX|s_iMz=wNWF7n!Ho~(Ybi?@lm*ZOP^C)GZ&aF2o#eF%`lpvWFli)&?L@+PRbmi=3Ce4cS);6hXr;54L&j*S-|dAqjCO7&DjYu', 'n@+k{B-1kxw1V=bw7L_)d+x-`xD@FyYiy9?j8tIpL4M*LX#xm;<J~6pFA{BQHG8D=_@vWDGwDB{u;}QL3wfP(Y0C0j6%<T#6>SkM', '?s}5m#pc|)!n>a+ym2)4x^p{3Fu@Y}R+k(BKbZb~+LXS>z&-_q<sNyBTFU2DirD8_6}A1e)5rFmCMj@-!g&(qpnh?M`)h7~-qxh;', 'N+|wh?sZT1lWOWz{z!@Cv&YkX;QukO@b!HHrRHt<^=wym#W%6>SU8z;*+S;W<O-#NWOiRoM`se#i)RB9)^kG7<UTdMq360nwY7&K', 'I&%VKpK408RQRWgP7c7PYM<(qz>X0-5%e^&`{A2p6Y-N<m$?uzNb-<i*5|s@#5t-J#(g=0+KQKHGNF4<e9EkmMFW4}9K~}c^8kqp', 'LmCVLcOYe(jo3k3a|lD+LS5@rK{$z|=HYIH<M0cSe~tG`-=+{tkK;t4!Ghj!GnNKwPjaNeXM;pjqe+nHuZWAcgyJ;pZVDge5zY44', '3#zHWI9hvOp|U1i_566|@#I6i)v+EV4*s`<DB4uv#KslMIgt0vWTJ-1(n1(!PwYU<J*HB`gA09T+B9|dZ-S3vGIxQxQ-{k&sb)3b', 'Buz%WAmD?yV&*7ESD_bDcE>%4h+@<yGDIpE12`AG8Xxu|7wfRJBKE7C;FkoTf&$m=?P^F8%F?^*b|`s}!RDy2!Xd0`oSa9n4?Mnv', '0=)9+bQ@?*&<o36r1?y|k_{%c8D7b%)3PciUBjDw(>!<md5R31<d3`Gg}-%_IR(iFP6+X#0VsZ3gHhrFzq%7-p*ax>ENFVrX$po6', 'rx-m~s95Y8;fSW%P`b}a4EO`!<Tw<jX&^h>Rhe|D>y14`%9qURZy+XdhkH10;)aHfg7Tr;tMh)Zn7(V7y^3xyQ9s0(r{2_Yb|08^', 'ZO}vq#VeQU8T?5es9F&vb%~I>6DM-oK+9|*^8yMSGuw2HBm+vegV6W=jSnps*w)~UzF;_jDmDaC87q#qt<Z;Si?fqQR}4}g<^mZC', 'G#uNvwLD>b{>DlMjq#A^Q-QU@%^I2*e4O8Iw-V5u56x#6%e7A*8iS-`%P30mBP31fF#$cOGWsIYvTd#$dy4k}+B_qp5z}yT_-tWd', '-2W=k&FEJ5;w;->mo0<{Hk?kU5Mo}3DU7h3diY}*)pHHkXJ8!dt>IO;4Tt-f$o;)ST@A*%{s;*G1Wf(t=?v%5+yE5NV&hNjOFKtj', 'TFd!8o3+qJS2m}<O`@R?+j?bZnhaWwT0RaW4zeba56hrzvp6_SW-o@)HCplfXV~A<PqTs']
 _I = ['pu0tRRjYA2tb=cpR?pKTm*85p0T1`tk}&bx#wjm>RF}Q~s*|-#vfQOxg^f)r69khaB5Q9g4hj(EJsap~F;eE8Wkv6ETWdz}VrJX=', 'HF}WT3zjfj^mJgtCYHBly*hEESYuJh8jUk*nUH2J9i@La?6=xuB`g5GdP8lfRsacKw#OyyGhp{4eW3a5x*eA4Qps4tuHHbQwldA9', '!&*k-4X@O()K9==G}TjZDSE@3$-e=l`6j}@`rxs3M2H6M9!;kRC5+yWTZ6I5-SCTMw76AABmVt(jR|(Z%j(|Owb?rZC%6>Fxq=fT', 'DpUIHTJ#7pKrtZgmrRNB$NrCRWomW3L{+A&#3?9!mkQr~R>sT5qgr^bp%{Zy*qzf4kfbt3U#8hJS3XmDw7<sx;^N*44KYU;Mrn{s', '#g)@jviZ+Q*kh`U=pSnLPxy1=3t}>$omM^y8c`LFBRl0Gbx{rOn&al-hR~tVyIX~Y@^mKL+|Dh6)44P(N@87~T|8w$Dbpbe95#v|', ')AP1RITZVy1LQ%#tb_sj<St{};c@)Ve51E5#;z%yYp3qwmiWJx264p3Qv%x}VC4&a^RCGIi_{!&1`(2}J6^9|_C=VPfJbO`S6Hzn', 'lLA1wk2Di3Z&*R4w>PkGo4Y-Ctx8qSS*lgCx-(OC{i8<S@3PrLCjE4w(^bt-cu%zRQFL)}e4?#OkZ4UOAmLSX$^XtrRiT!q?y{=<', 'G*OOcSl_k`A%*&XMntpP6M`#p&e#WO<$Vs7{}#9*?JVXPDi-W(J&1Fm0X%9Hl)8+qCXC#TFMnF|^r#|!id61gso4i-Eu*fdYu1E{', '-N5R`xO{W)0ax1RA#;`o0YmW&R@pxbQDtF`##D=xf^nEz09=D%T|oc*NJbmX6?u9|rsHkdcd<aB#$EU|_03#$OYGH}aHJeLXPqO!', 'xS|~F5wd^<1gf`d3fXRPKgeUl7XxA5DX-hxES<*kO$*}-$8?i=!+uNYzvEB$lYdba?xeyiX>*|gSX~B=I)7z2lICFx-fr)dgHu-w', 'ZFRQ=u>TKA!(nF%G%;`tWpUF8_LyuBf%Z=+gwi9bve6i?7@^A};jRM#uCQ?~3#GnS!=)84C(0jN{HmLk1`Sztc<h&f;hs8y{eE&>', 'I5M>G@=!iiDZc>lyHuBa$k?-o!CfKYM(aby85Gyr3W4?-S`B!)xN=KSnW(%WeTv%RxP0XK>+4RWod^kaZXwQYhwT^G|4h?K${;ll', 'qKG^-g*FHsbO`0;#M{n4X2GSwKeoAx9+9k)t@1uP8?gU=*)<PqO(&FJ!NNC>ABuh|XxO{b$LBZZosqBt$3IV0;hvGRw2$X&#}T9-', 'CJ0TQ0uoF%hc|%)`*7GBaS!O0%y2mLi|O)^o7?GEL!b8st^CH>T)lGQcGicjn4ZUDyGCVNfRz6vGkTHTg3xvKXf9wG^*aDH#gjA0', 'me8$KFn2H&6W55br~DF<(jv%VyCjHjfK&oijw0lB(J7Ics3BTA!PQwx{mN9&3sBd?wGd)C=R@n0`o^0%!_%a}!bBmc+{r?_^=5+P', 'sUT7?jB)c3IN0_)(plhHHtwZo-2;vEq;OW^A+Z~-)|E@ep-4DEi7A-88MtYU(CK&e5cU?qyC3pI1EI#ha4svKO=3vP70#rZCugrl', 'vt+HuZo~d(XrAQ=mS94ZV|jF$ZjPrGz`cURXBYsKFyMQ)yl&F{^U1Y4&*m{vN<I*BGxfD5CPYAd*dEd>nk&m7UwT+10x6hcgU}25', 'oV1nv*A6N8p%Bi_8W~7V9Y0C%PPzn{&6xZMrH8P8=SSWl%9$xk_V%p)TBz0-1RS>};9hca%o;c2QxV``*gY<=5l+g*zfL};?%$~N', 'IjOwznkSn_esT|f8KA7BQBjgyHrqf~z~Sa5']
 def _k():
     return hashlib.sha256(b'arisfodeles-publico-v1').digest()
@@ -58,6 +58,10 @@ OVERLAP = SEG_FRAMES - ADVANCE
 MIN_POR_SEGMENTO = 22
 RESOLUCOES = {'baixa': (0.25, 12), 'media': (0.5, 22), 'alta': (0.75, 34)}
 MARGENS = {'apertada': -20, 'normal': 0, 'folgada': 20}
+FECHAMENTO_MASCARA = 12
+REPARO_PRETO_GERADO = 0.03
+REPARO_CLARO_ORIGINAL = 0.2
+REPARO_NUCLEO = 3
 QWEN_MODELOS = {_d('jY+**#<$95*$;o<KRf'): ('unet_name', _d('sZhN^r?JLk+ZYv<L`%(9v~BGM*J9W(&X)')), _d('n`@DO#<$95*$)'): ('clip_name', _d('sZhN^xvs}ugdb<nUK`jc^Hab)?kUkE)Ps%')), _d('j%J-><+;yi&H'): ('vae_name', _d('sZhN^)v?B7+Zbn+L`%PM;aB-P{C$ae$dH?E?xTCfw^ge'))}
 QWEN_NOS = [_d('jY+**#<$95*$;o<KRf'), _d('iBP>k!?ns~*-r`N3mJ%F'), _d('j6$GW&$h^I*cfTh4-~0t;Z?(Hs{')]
 PROMPT_FOTO_PESSOA = _d('ibAME>$}b($Q50O9Tkmc?h?;8x^UJy+Lo9)q~>DZtWWq`;=PM?(-2w7N)wJJyj#mS{V9!UmC?3t|F$*4utNAs^0~-%oDNya4_c6D^H+*_{65|~(w~|qx}|j6y;Zpn>$c2p*-;q81{IWV>0H5ex-Q-{(3X#6@2GK__)D=!;;h1K+g(}74qA|J??%aa?kUG3&V!gM^`JG1u}Zl}@9C8+oGDPkN)&}~phd|v`y!t@&Vq?6@~30d_*1Y-s=mr$*-;qJ3lownpj6a6`6tsd$kCi-{^obtyk7WU__y0_&IwV-1PQ=s<`U8||7^%O){v7c^Qbk7u}Zl}@9LEz-4k4gRuhe8=U0_yv~2A%)}D)Qx~F^3_*1=C{`kajoC;af4+xEB@>zyI=p)j1&zYDj^Q&~xy$SeX<@n!Y$O%`-8CJk)?-I^D`#Q#V*`0`Z^6E9%xl^rO>$Hn;*A!NZN(zW*^j*|E`ykdN&zPPo>8o_atXHr=<h_e>)Dld{Mp~_A^ij@v?j+iG-ie%O?&fCQu}Sz_@1Wmz&KMMj4G4j5?h?m0{%p)Y+JlW{|Fve8w?X(5<F(3V*-Qq93mKAV^Ff9!@+qGn)1HxTx}<v2p$D-+>9pQv)e~Qb9ukEo=2OKywrt5h$e5pJ|K@wwtWv5@=J?xf&KOIJN(q5#<r392`##Gj)1H%Vy0(4UtVsAl<+0djkX=^DN*IM^^+w-${3X*P-h<IA^r<!1u~oWV|Et4i*j-oEN(zi-^G44)x<AxD)!+A7|Eqeyy$88L^Z4Im$O%`-8Cr&Q?_Y*3@+qG<$(WjA^rv~2uSm5{<oL*K(G66>9v_T;tP;gF|1HsX&YzHK=&f+l_*An-<oMic$Q2mL1zMD5^hU`x>0qBZ)X|h>@#;0$w+FgF?xBlg&IuUC1Ou0E<v_!E^&+1?-h<s~^`dN;')
@@ -819,12 +823,20 @@ def _f35(tpl, mask_link, prefixo):
     tpl[inv] = {'class_type': _d('kx8yf_^jq*&lU'), 'inputs': {'mask': [tomask, 0]}, '_meta': {'title': 'Margem: pessoa = 1'}}
     return [inv, 0]
 
-def _f36(tpl, mask_link, expand, prefixo):
-    binaria = _f35(tpl, mask_link, prefixo)
-    if not expand:
-        return (list(mask_link), binaria)
-    grow = _f34(tpl, prefixo + 'grow')
-    tpl[grow] = {'class_type': _d('pH;V5$GO;P'), 'inputs': {'mask': binaria, 'expand': int(expand), 'tapered_corners': True}, '_meta': {'title': f'Margem da mascara ({expand:+d}px)'}}
+def _f36(tpl, binaria, prefixo):
+    fecha = _f34(tpl, prefixo + 'fecha')
+    tpl[fecha] = {'class_type': _d('pH;V5$GO;P'), 'inputs': {'mask': binaria, 'expand': FECHAMENTO_MASCARA, 'tapered_corners': True}, '_meta': {'title': f'Limpeza da mascara: fechar buracos (+{FECHAMENTO_MASCARA}px)'}}
+    volta = _f34(tpl, prefixo + 'volta')
+    tpl[volta] = {'class_type': _d('pH;V5$GO;P'), 'inputs': {'mask': [fecha, 0], 'expand': -FECHAMENTO_MASCARA, 'tapered_corners': True}, '_meta': {'title': f'Limpeza da mascara: voltar ao tamanho (-{FECHAMENTO_MASCARA}px)'}}
+    return [volta, 0]
+
+def _f37(tpl, mask_link, expand, prefixo):
+    binaria = _f36(tpl, _f35(tpl, mask_link, prefixo), prefixo)
+    limpa = binaria
+    if expand:
+        grow = _f34(tpl, prefixo + 'grow')
+        tpl[grow] = {'class_type': _d('pH;V5$GO;P'), 'inputs': {'mask': binaria, 'expand': int(expand), 'tapered_corners': True}, '_meta': {'title': f'Margem da mascara ({expand:+d}px)'}}
+        binaria = [grow, 0]
     size = _f34(tpl, prefixo + 'size')
     tpl[size] = {'class_type': _d('pF*r==ef*h?-WA9'), 'inputs': {'image': list(mask_link)}, '_meta': {'title': 'Margem: tamanho da mascara'}}
     branco = _f34(tpl, prefixo + 'branco')
@@ -832,11 +844,86 @@ def _f36(tpl, mask_link, expand, prefixo):
     azul = _f34(tpl, prefixo + 'azul')
     tpl[azul] = {'class_type': _d('ol2-%^O445+ZX'), 'inputs': {'width': [size, 0], 'height': [size, 1], 'batch_size': [size, 2], 'color': 255}, '_meta': {'title': 'Margem: pessoa azul'}}
     comp = _f34(tpl, prefixo + 'comp')
-    tpl[comp] = {'class_type': _d('kxIEp@0-ML%o0n^9v`h{^I5|^'), 'inputs': {'destination': [branco, 0], 'source': [azul, 0], 'x': 0, 'y': 0, 'resize_source': False, 'mask': [grow, 0]}, '_meta': {'title': 'Mascara colorida com margem'}}
-    return ([comp, 0], [grow, 0])
+    tpl[comp] = {'class_type': _d('kxIEp@0-ML%o0n^9v`h{^I5|^'), 'inputs': {'destination': [branco, 0], 'source': [azul, 0], 'x': 0, 'y': 0, 'resize_source': False, 'mask': binaria}, '_meta': {'title': 'Mascara colorida limpa (com margem)'}}
+    return ([comp, 0], binaria, limpa)
 
-def _f37(tpl, *, video_name, ref_name, replace, margem='normal'):
-    expand = MARGENS.get(margem, 0)
+def _f38(tpl, imagem, canal, prefixo, titulo):
+    nid = _f34(tpl, prefixo)
+    tpl[nid] = {'class_type': _d('kxIEp?~KGx-40U'), 'inputs': {'image': list(imagem), 'channel': canal}, '_meta': {'title': titulo}}
+    return [nid, 0]
+
+def _f39(tpl, mascara, valor, prefixo, titulo):
+    nid = _f34(tpl, prefixo)
+    tpl[nid] = {'class_type': 'ThresholdMask', 'inputs': {'mask': list(mascara), 'value': valor}, '_meta': {'title': titulo}}
+    return [nid, 0]
+
+def _f40(tpl, mascara, prefixo, titulo):
+    nid = _f34(tpl, prefixo)
+    tpl[nid] = {'class_type': _d('kx8yf_^jq*&lU'), 'inputs': {'mask': list(mascara)}, '_meta': {'title': titulo}}
+    return [nid, 0]
+
+def _f41(tpl, destino, fonte, operacao, prefixo, titulo):
+    nid = _f34(tpl, prefixo)
+    tpl[nid] = {'class_type': 'MaskComposite', 'inputs': {'destination': list(destino), 'source': list(fonte), 'x': 0, 'y': 0, 'operation': operacao}, '_meta': {'title': titulo}}
+    return [nid, 0]
+
+def _f42(tpl, mascara, expand, prefixo, titulo):
+    nid = _f34(tpl, prefixo)
+    tpl[nid] = {'class_type': _d('pH;V5$GO;P'), 'inputs': {'mask': list(mascara), 'expand': int(expand), 'tapered_corners': True}, '_meta': {'title': titulo}}
+    return [nid, 0]
+
+def _f43(tpl, *, gerado, original, mascara_pessoa, prefixo):
+    p = prefixo + 'rep'
+    escuro = None
+    for canal in ('red', 'green', 'blue'):
+        m = _f38(tpl, gerado, canal, p + 'g' + canal[0], f'Reparo: gerado canal {canal}')
+        m = _f39(tpl, m, REPARO_PRETO_GERADO, p + 'gt' + canal[0], 'Reparo: gerado claro (acima do preto)')
+        m = _f40(tpl, m, p + 'gi' + canal[0], 'Reparo: gerado quase preto neste canal')
+        escuro = m if escuro is None else _f41(tpl, escuro, m, 'multiply', p + 'gm', 'Reparo: gerado quase preto (3 canais)')
+    claro = None
+    for canal in ('red', 'green', 'blue'):
+        m = _f38(tpl, original, canal, p + 'o' + canal[0], f'Reparo: original canal {canal}')
+        m = _f39(tpl, m, REPARO_CLARO_ORIGINAL, p + 'ot' + canal[0], 'Reparo: original claro neste canal')
+        claro = m if claro is None else _f41(tpl, claro, m, 'add', p + 'om', 'Reparo: original claro (algum canal)')
+    pessoa = _f39(tpl, mascara_pessoa, 0.5, p + 'pessoa', 'Reparo: dentro da pessoa')
+    reparo = _f41(tpl, escuro, claro, 'multiply', p + 'ec', 'Reparo: preto novo sobre claro')
+    reparo = _f41(tpl, reparo, pessoa, 'multiply', p + 'ecp', 'Reparo: fragmento dentro da pessoa')
+    nucleo = _f42(tpl, reparo, -REPARO_NUCLEO, p + 'encolhe', 'Reparo: nucleo solido (encolhe)')
+    nucleo = _f42(tpl, nucleo, REPARO_NUCLEO, p + 'volta', 'Reparo: nucleo solido (volta)')
+    nucleo = _f42(tpl, nucleo, 16, p + 'alcance', 'Reparo: alcance da mancha')
+    mancha = _f42(tpl, reparo, 2, p + 'borda', 'Reparo: mancha com borda')
+    reparo = _f41(tpl, nucleo, mancha, 'multiply', p + 'mancha', 'Reparo: mancha solida inteira')
+    reparo = _f42(tpl, reparo, 6, p + 'fecha', 'Reparo: fechar bolinhas (+6px)')
+    reparo = _f42(tpl, reparo, -6, p + 'desfecha', 'Reparo: fechar bolinhas (-6px)')
+    feather = _f34(tpl, p + 'feather')
+    tpl[feather] = {'class_type': _d('o<g}>;=S2V-40U'), 'inputs': {'mask': reparo, 'left': 3, 'top': 3, 'right': 3, 'bottom': 3}, '_meta': {'title': 'Reparo: borda suave 3'}}
+    return [feather, 0]
+
+def _f44(tpl, *, gerado, original, mascara, prefixo, replace=True):
+    size = _f34(tpl, prefixo + 'fsize')
+    tpl[size] = {'class_type': _d('pF*r==ef*h?-WA9'), 'inputs': {'image': list(gerado)}, '_meta': {'title': 'Final: tamanho do gerado'}}
+    orig = _f34(tpl, prefixo + 'forig')
+    tpl[orig] = {'class_type': 'ImageScale', 'inputs': {'image': list(original), 'upscale_method': 'lanczos', 'width': [size, 0], 'height': [size, 1], 'crop': 'disabled'}, '_meta': {'title': 'Final: frames originais no tamanho'}}
+    mimg = _f34(tpl, prefixo + 'fmimg')
+    tpl[mimg] = {'class_type': _d('l}4*X-nZg!-5Om'), 'inputs': {'mask': list(mascara)}, '_meta': {'title': 'Final: mascara -> imagem'}}
+    mscale = _f34(tpl, prefixo + 'fmscale')
+    tpl[mscale] = {'class_type': 'ImageScale', 'inputs': {'image': [mimg, 0], 'upscale_method': 'bilinear', 'width': [size, 0], 'height': [size, 1], 'crop': 'disabled'}, '_meta': {'title': 'Final: mascara no tamanho'}}
+    mbin = _f34(tpl, prefixo + 'fmbin')
+    tpl[mbin] = {'class_type': _d('kxIEp?~KGx-40U'), 'inputs': {'image': [mscale, 0], 'channel': 'red'}, '_meta': {'title': 'Final: mascara binaria'}}
+    base = list(gerado)
+    if replace:
+        feather = _f34(tpl, prefixo + 'ffeather')
+        tpl[feather] = {'class_type': _d('o<g}>;=S2V-40U'), 'inputs': {'mask': [mbin, 0], 'left': 6, 'top': 6, 'right': 6, 'bottom': 6}, '_meta': {'title': 'Final: borda suave 6'}}
+        comp = _f34(tpl, prefixo + 'fcomp')
+        tpl[comp] = {'class_type': _d('kxIEp@0-ML%o0n^9v`h{^I5|^'), 'inputs': {'destination': [orig, 0], 'source': list(gerado), 'x': 0, 'y': 0, 'resize_source': False, 'mask': [feather, 0]}, '_meta': {'title': 'Final: gerado sobre o original (sem preto da margem)'}}
+        base = [comp, 0]
+    reparo = _f43(tpl, gerado=base, original=[orig, 0], mascara_pessoa=[mbin, 0], prefixo=prefixo)
+    final = _f34(tpl, prefixo + 'freparo')
+    tpl[final] = {'class_type': _d('kxIEp@0-ML%o0n^9v`h{^I5|^'), 'inputs': {'destination': base, 'source': [orig, 0], 'x': 0, 'y': 0, 'resize_source': False, 'mask': reparo}, '_meta': {'title': 'Final: reparar fragmentos pretos dentro da pessoa'}}
+    return [final, 0]
+
+def _f45(tpl, *, video_name, ref_name, replace, margem='folgada'):
+    expand = MARGENS.get(margem, MARGENS['folgada'])
     tpl = copy.deepcopy(tpl)
     coloridas = [nid for nid, n in tpl.items() if n.get('class_type') == _d('i)5K*#_H&8&=N|*4mW{x>i')]
     if not coloridas:
@@ -859,7 +946,7 @@ def _f37(tpl, *, video_name, ref_name, replace, margem='normal'):
     if load_video is None:
         raise ValueError('Template sem VHS_LoadVideo.')
     load_id = next((nid for nid, n in tpl.items() if n is load_video))
-    mascara_final, binaria = _f36(tpl, [colorida, 0], expand, 'check_')
+    mascara_final, binaria, _limpa = _f37(tpl, [colorida, 0], expand, 'check_')
     size = _f34(tpl, 'check_size')
     tpl[size] = {'class_type': _d('pF*r==ef*h?-WA9'), 'inputs': {'image': [colorida, 0]}, '_meta': {'title': 'Check mask: tamanho'}}
     ciano = _f34(tpl, 'check_ciano')
@@ -875,7 +962,7 @@ def _f37(tpl, *, video_name, ref_name, replace, margem='normal'):
     keep = _f28(tpl, combine)
     return {nid: n for nid, n in tpl.items() if nid in keep}
 
-def _f38(tpl, *, video_name, ref_name, prompt, seed, replace, plan, selected=None, resolucao='media', margem='normal'):
+def _f46(tpl, *, video_name, ref_name, prompt, seed, replace, plan, selected=None, resolucao='media', margem='folgada'):
     if selected is None:
         selected = plan.get('selected_segments') or list(range(1, len(plan['segments']) + 1))
     selected = sorted(set((int(n) for n in selected)))
@@ -926,16 +1013,41 @@ def _f38(tpl, *, video_name, ref_name, prompt, seed, replace, plan, selected=Non
         for n in selected:
             keep |= _f28(tpl, blocks[n - 1]['combine'])
         tpl = {nid: node for nid, node in tpl.items() if nid in keep}
-    expand = MARGENS.get(margem, 0)
-    if expand and blocks:
+    expand = MARGENS.get(margem, MARGENS['folgada'])
+    if blocks:
+        composites = {}
         for n in selected:
+            wan = combine = None
             for nid in blocks[n - 1]['nodes']:
                 node = tpl.get(nid)
-                if node and node.get('class_type') == _d('k4Cn9$(iC#=n`(u4j+#'):
-                    link = node.get('inputs', {}).get('pose_video_mask')
-                    if _f25(link):
-                        novo, _bin = _f36(tpl, link, expand, f'margem{n}_')
-                        node['inputs']['pose_video_mask'] = novo
+                if not node:
+                    continue
+                if node.get('class_type') == _d('k4Cn9$(iC#=n`(u4j+#'):
+                    wan = node
+                elif node.get('class_type') == _d('j&F-_+_BGR(>_<q2osKC'):
+                    combine = node
+            if wan is None:
+                continue
+            link = wan.get('inputs', {}).get('pose_video_mask')
+            if not _f25(link):
+                continue
+            novo, binaria, limpa = _f37(tpl, link, expand, f'margem{n}_')
+            wan['inputs']['pose_video_mask'] = novo
+            if combine is not None:
+                gerado = combine.get('inputs', {}).get('images')
+                original = wan.get('inputs', {}).get('pose_video')
+                if _f25(gerado) and _f25(original):
+                    mascara = limpa if expand > 0 else binaria
+                    final = _f44(tpl, gerado=gerado, original=original, mascara=mascara, prefixo=f'margem{n}_', replace=bool(replace))
+                    combine['inputs']['images'] = final
+                    composites[gerado[0]] = final
+        if composites:
+            for node in tpl.values():
+                if node.get('class_type') != _d('k4Cn9$(iC#=n`(u4j+#'):
+                    continue
+                prev = node.get('inputs', {}).get('previous_frames')
+                if _f25(prev) and prev[0] in composites:
+                    node['inputs']['previous_frames'] = composites[prev[0]]
     for node in tpl.values():
         if not isinstance(node, dict):
             continue
@@ -955,23 +1067,23 @@ def _f38(tpl, *, video_name, ref_name, prompt, seed, replace, plan, selected=Non
             inputs['resize_type.megapixels'] = RESOLUCOES.get(resolucao, RESOLUCOES['media'])[0]
     return tpl
 
-def _f39():
+def _f47():
     return _blob_qwen()
 
-def _f40(fundo, tem_corpo, tem_novo_fundo=False):
+def _f48(fundo, tem_corpo, tem_novo_fundo=False):
     if fundo:
         return PROMPT_FOTO_FUNDO_COM_IMAGEM if tem_novo_fundo else PROMPT_FOTO_FUNDO
     return PROMPT_FOTO_PESSOA if tem_corpo else PROMPT_FOTO_PESSOA_SEM_CORPO
 
-def _f41(prompt, fundo, tem_corpo, tem_novo_fundo=False):
-    texto = (prompt or '').strip() or _f40(fundo, tem_corpo, tem_novo_fundo)
+def _f49(prompt, fundo, tem_corpo, tem_novo_fundo=False):
+    texto = (prompt or '').strip() or _f48(fundo, tem_corpo, tem_novo_fundo)
     if not fundo and (not tem_corpo) and ('<image3>' in texto):
         texto = texto.replace(', using the body proportions from <image3>', '')
         texto = texto.replace(' and <image3>', '')
         texto = texto.replace('<image3>', '<image2>')
     return texto
 
-def _f42(tpl, *, cena_name, identidade_name=None, corpo_name=None, fundo=False, novo_fundo_name=None, prompt='', seed=42, resolucao=FOTO_RESOLUCAO_PADRAO, steps=FOTO_STEPS_PADRAO, **_legado):
+def _f50(tpl, *, cena_name, identidade_name=None, corpo_name=None, fundo=False, novo_fundo_name=None, prompt='', seed=42, resolucao=FOTO_RESOLUCAO_PADRAO, steps=FOTO_STEPS_PADRAO, **_legado):
     tpl = copy.deepcopy(tpl)
     por_titulo = {}
     for nid, node in tpl.items():
@@ -996,7 +1108,7 @@ def _f42(tpl, *, cena_name, identidade_name=None, corpo_name=None, fundo=False, 
         tpl[por_titulo[chave]]['inputs']['resolution'] = _f0(resolucao)
     encode_id = por_titulo['encode_fundo' if fundo else 'encode_pessoa']
     encode = tpl[encode_id]
-    encode['inputs']['prompt'] = _f41(prompt, fundo, bool(corpo_name), bool(novo_fundo_name))
+    encode['inputs']['prompt'] = _f49(prompt, fundo, bool(corpo_name), bool(novo_fundo_name))
     if fundo:
         encode['inputs'].pop('images.image_3', None)
         if novo_fundo_name:
@@ -1028,7 +1140,7 @@ def _f42(tpl, *, cena_name, identidade_name=None, corpo_name=None, fundo=False, 
     keep = _f28(tpl, saves[0])
     return {nid: n for nid, n in tpl.items() if nid in keep}
 
-def _f43(object_info, **_legado):
+def _f51(object_info, **_legado):
     if not isinstance(object_info, dict) or not object_info:
         return []
     faltando = []
@@ -1046,7 +1158,7 @@ def _f43(object_info, **_legado):
             faltando.append(f'modelo {modelo}')
     return faltando
 FLOW_NOS_BASE = [_d('lt{Tt!?ns~*#'), _d('jZ3Uu>$K8#)gDXZ4-SQ7^j*{m=p)HK-;|F'), _d('i$cFb&b{Af-w9XMDHV-n>0HA-#X5}'), _d('o<g}>;=S2V-40U'), _d('l}4*X-nZg!-5Om'), _d('i$<<W!?ns~*#'), _d('oN$O;@2J^r-xy2O1qc'), _d('l4OTy&5i9{-5E{'), _d('h*iB=<GtKN(gX'), _d('kxIEp@0!PF(is'), _d('h*hyd<E+AT*)B}g0~Ci!^<L62_9f9W'), _d('i&Lsb<iF@`(jHmU4-|oO<p')]
-FLOW_NOS_EXPLICITO = [_d('n@_z=;i$xG(g}3P3m%1a(_70a_9*'), _d('n`@DO-o4Xy`4d~n4j%'), _d('j%J-|<h#UX**jO&BNUKk>0Ht'), _d('n?|-l^8'), _d('n@F}>__xPQ*$H&W3m%1a'), _d('n@F}>__xPQ*$H{q8Wx#G<V43e`6=4'), _d('lXSU4`n1k)'), _d('j%J-}@4Lii*#'), _d('h*hyd<E+AT**{mv1|NZG'), _d('n@F`u^NZYT$R1GX1s;U')]
+FLOW_NOS_EXPLICITO = [_d('n@_z=;i$xG(g}3P3m%1a(_70a_9*'), _d('n`@DO-o4Xy`4d~n4j%'), _d('j%J-|<h#UX**jO&BNUKk>0Ht'), _d('n?|-l^8'), _d('n@F}>__xPQ*$H&W3m%1a'), _d('n@F}>__xPQ*$H{q8Wx#G<V43e`6=4'), _d('lXSU4`n1k)'), _d('j%J-}@4Lii*#'), _d('h*hyd<E+AT**{mv1|NZG'), _d('n@F`u^NZYT$R1GX1s;U'), _d('kxIEp@0-ML%o0n^9v`h{^I5|^')]
 FLOW_MODELOS = {_d('jZ3Uu>$K8#)gDXZ4-SQ7^j*{m=p)HK-;|F'): ('model_name', _d('t3tm*rKrwu&k|Pn6BUeT_6o~%=_%NG%Y^')), _d('n@_z=;i$xG(g}3P3m%1a(_70a_9*'): ('ckpt_name', _d('vQocD@2bUP$q8WVH3)%V?o-q@@nXz2-IR%L^tF1#s{')), _d('n@F}>__xPQ*$H&W3m%1a'): ('control_net_name', _d('yGXWM__xPw*$EZI3lxritwF*e_F>09)q<3Hw6%25y;HqG`M23|'))}
 FLOW_DETECTORES = {'bbox_detector': _d('p-8kq@`uMP(-T(T'), 'pose_estimator': _d('yioN+=7-*4(;ip&SwhrU;z5&l?jy}K(}JFP^R{7_s8a')}
 FLOW_JOYCAPTION_MODELO = _d('l1QO!>!{yr(-Row4-SDR&s@WKvIXvA<f*PA')
@@ -1054,10 +1166,10 @@ FLOW_JOYCAPTION_GGUF = _d('v`e`{>-E8H#U5GL9utpgtx&@)`(e;I-rSXKx2k#9u15A|+wAmO?^9
 FLOW_JOYCAPTION_MMPROJ = _d('v`e`{>-E8H#U5GL9utpgtx&@)`(e;I-rSLA`>=GIwMwX6<+6rv(-~dMM;y^Hu2sP-`~')
 FLOW_SAIDAS = {'7': 'mascara', '18': 'guia', '32': 'frame'}
 
-def _f44():
+def _f52():
     return _blob_flow()
 
-def _f45(tpl, *, frame_name, explicito=True, seed=42):
+def _f53(tpl, *, frame_name, explicito=True, seed=42):
     tpl = copy.deepcopy(tpl)
     for nid in ('2', '7', '9', '12', '13', '18', '32', '35'):
         if nid not in tpl:
@@ -1071,7 +1183,7 @@ def _f45(tpl, *, frame_name, explicito=True, seed=42):
             for campo, valor in list(node.get('inputs', {}).items()):
                 if isinstance(valor, list) and valor and (str(valor[0]) == '35'):
                     node['inputs'][campo] = ['2', 0]
-        for nid in [str(n) for n in range(22, 32)] + ['34', '35']:
+        for nid in [str(n) for n in range(22, 32)] + ['34', '35', '36']:
             tpl.pop(nid, None)
     keep = set()
     for nid in ('7', '13', '18', '32'):
@@ -1083,7 +1195,7 @@ def _f45(tpl, *, frame_name, explicito=True, seed=42):
                 raise ValueError(f'Workflow Foto Flow com ligação quebrada no nó {nid}.')
     return grafo
 
-def _f46(object_info, cls, campo):
+def _f54(object_info, cls, campo):
     info = object_info.get(cls)
     if not isinstance(info, dict):
         return None
@@ -1094,7 +1206,7 @@ def _f46(object_info, cls, campo):
             return opcoes[0]
     return None
 
-def _f47(object_info, explicito=True):
+def _f55(object_info, explicito=True):
     if not isinstance(object_info, dict) or not object_info:
         return []
     faltando = []
@@ -1112,26 +1224,26 @@ def _f47(object_info, explicito=True):
     for cls, (campo, modelo) in FLOW_MODELOS.items():
         if cls in (_d('n@_z=;i$xG(g}3P3m%1a(_70a_9*'), _d('n@F}>__xPQ*$H&W3m%1a')) and (not explicito):
             continue
-        lista = _f46(object_info, cls, campo)
+        lista = _f54(object_info, cls, campo)
         if isinstance(lista, list) and modelo not in lista:
             faltando.append(f'modelo {modelo}')
     if _d('oN$O;@2J^r-xy2O1qc') in object_info:
         for campo, modelo in FLOW_DETECTORES.items():
-            lista = _f46(object_info, _d('oN$O;@2J^r-xy2O1qc'), campo)
+            lista = _f54(object_info, _d('oN$O;@2J^r-xy2O1qc'), campo)
             if isinstance(lista, list) and modelo not in lista:
                 faltando.append(_d('yh5x>>8!+XoH=jz1qp>G') + modelo)
     if _d('l4OTy&5i9{-5E{') in object_info:
-        lista = _f46(object_info, _d('l4OTy&5i9{-5E{'), 'model')
+        lista = _f54(object_info, _d('l4OTy&5i9{-5E{'), 'model')
         if isinstance(lista, list) and FLOW_JOYCAPTION_MODELO not in lista:
             faltando.append(_d('wMe{5=C_MT(*%3Q8V-qQ?h*') + FLOW_JOYCAPTION_GGUF + _d('_z$RE@2k#soB') + FLOW_JOYCAPTION_MODELO + ')')
             faltando.append(_d('wMe{5=C_MT(*%3Q8V-qQ?h?y1>ORmtn*') + FLOW_JOYCAPTION_MMPROJ)
         for campo in ('mmproj', 'mmproj_name', 'clip_mmproj'):
-            lista_mm = _f46(object_info, _d('l4OTy&5i9{-5E{'), campo)
+            lista_mm = _f54(object_info, _d('l4OTy&5i9{-5E{'), campo)
             if isinstance(lista_mm, list) and FLOW_JOYCAPTION_MMPROJ not in lista_mm:
                 faltando.append(_d('wMe{5=C_MT(*%3Q8V-qQ?h?y1>ORmtn*') + FLOW_JOYCAPTION_MMPROJ)
     return list(dict.fromkeys(faltando))
 
-def _f48(history_entry):
+def _f56(history_entry):
     outputs = history_entry.get('outputs') or {}
     imagens = {}
     for nid, chave in FLOW_SAIDAS.items():
@@ -1139,25 +1251,25 @@ def _f48(history_entry):
             if isinstance(item, dict) and item.get('filename'):
                 imagens[chave] = item
                 break
-    texto = _f49(outputs.get('13') or {})
+    texto = _f57(outputs.get('13') or {})
     if not texto:
         for node_out in outputs.values():
-            texto = _f49(node_out or {})
+            texto = _f57(node_out or {})
             if texto:
                 break
     return (imagens, texto)
 
-def _f49(node_out):
+def _f57(node_out):
     if isinstance(node_out, str):
         return node_out.strip()
     if isinstance(node_out, (list, tuple)):
-        partes = [_f49(v) for v in node_out]
+        partes = [_f57(v) for v in node_out]
         return '\n'.join((p for p in partes if p)).strip()
     if not isinstance(node_out, dict):
         return ''
     for chave in ('text', 'string', 'value', 'caption'):
         if chave in node_out:
-            texto = _f49(node_out[chave])
+            texto = _f57(node_out[chave])
             if texto:
                 return texto
     return ''
@@ -1166,7 +1278,7 @@ PROMPT_INPAINT_NEGATIVO_PADRAO = _d('@I|pi<F>*$jZ+PdMq0>p_gl*<?<LD^ir>j1w&p$6v`D
 PROMPT_INPAINT_NEGATIVO_ROUPA = '(transparent clothing:1.5), (see-through fabric:1.5), (sheer fabric:1.4), ghost clothing, faded fabric, naked, nude, bare skin where the garment should be, (gap in the garment:1.5), (uncovered center:1.5), (two separate pieces:1.5), (skin in the middle:1.5), split garment, opening in the middle, exposed center, censored, skin folds, wrinkles, melted skin, distorted anatomy, extra limbs, deformed hands, cartoon, illustration, CGI, plastic skin, blurry, watermark, text, color mismatch, visible patch, seam, halo'
 _TERMOS_ROUPA = ('roupa', 'vestido', 'camiseta', 'camisa', 'blusa', 'calca', 'calça', 'short', 'saia', 'biquini', 'biquíni', 'sutia', 'sutiã', 'calcinha', 'lingerie', 'cropped', 'top ', 'tecido', 'vestir', 'vestida', 'clothing', 'clothes', 'dress', 'shirt', 'blouse', 'pants', 'skirt', 'bikini', 'bra ', 'panties', 'fabric', 'garment', 'wearing', 'outfit', 'jeans', 'moletom', 'jaqueta', 'casaco', 'pijama', 'uniforme')
 
-def _f50(texto):
+def _f58(texto):
     t = ' ' + texto.lower() + ' '
     return any((termo in t for termo in _TERMOS_ROUPA))
 INPAINT_NOS = [_d('n@_z=;i$xG(g}3P3m%1a(_70a_9*'), _d('lt{Tt!?ns~*#'), _d('pH;V5$GO;P'), _d('o<g}>;=S2V-40U'), _d('n`@DO-o4Xy`4d~n4j%'), _d('kx8gd<F?;V(-~dMDHV=m=|;~s^d-?S'), _d('j%J-|<h#UX**jO&BNUKk>0Ht'), _d('ibAML>#XNv$QV}BC>xYy=l'), _d('lXSU4`n1k)'), _d('j%J-}@4Lii*#'), _d('n@F@k_?60b-xY3^'), _d('kxIEp@0-ML%o0n^9v`h{^I5|^'), _d('i$<<W!?ns~*#')]
@@ -1174,22 +1286,22 @@ INPAINT_CHECKPOINT = _d('v{I{E<G#{S_$74dIXt&m;X=b9(*o}n^1rD<)PXz2xk0^K@3z=&&JF')
 INPAINT_CHECKPOINT_ROUPA = _d('vQocD@2bUP$q8WVH3)%V?o-q@@nXz2-IR%L^tF1#s{')
 INPAINT_PASSOS = 30
 
-def _f51():
+def _f59():
     return _blob_inpaint()
 
-def _f52(tpl, *, imagem_name, prompt='', negativo='', seed=42):
+def _f60(tpl, *, imagem_name, prompt='', negativo='', seed=42):
     tpl = copy.deepcopy(tpl)
     for nid in ('1', '3', '6', '7', '10', '11', '12', '13', '14', '15', '17', '18', '19'):
         if nid not in tpl:
             raise ValueError(f'Workflow Inpaint incompleto: falta o nó {nid}.')
     tpl['3']['inputs']['image'] = imagem_name
     texto = (prompt or '').strip()
-    if texto and _f50(texto):
+    if texto and _f58(texto):
         texto = texto + ', (one single continuous opaque solid fabric garment:1.5) fully covering the entire masked area including the center, unbroken fabric across the middle with no opening and no skin showing in the center, thick real fabric with visible weave texture, folds and seams, worn naturally on the body, correct anatomy, same lighting and color temperature as the photo, seamless blend, photorealistic, ultra detailed'
         negativo_padrao = PROMPT_INPAINT_NEGATIVO_ROUPA
     else:
         negativo_padrao = PROMPT_INPAINT_NEGATIVO_PADRAO
-    vestir = bool(texto and _f50(texto))
+    vestir = bool(texto and _f58(texto))
     if vestir and (negativo or '').strip():
         negativo = (negativo or '').strip() + ', (gap in the garment:1.5), (uncovered center:1.5), (two separate pieces:1.5), (skin in the middle:1.5), split garment, opening in the middle, exposed center'
     if vestir:
@@ -1210,7 +1322,7 @@ def _f52(tpl, *, imagem_name, prompt='', negativo='', seed=42):
                 raise ValueError(f'Workflow Inpaint com ligação quebrada no nó {nid}.')
     return tpl
 
-def _f53(object_info, prompt=''):
+def _f61(object_info, prompt=''):
     if not isinstance(object_info, dict) or not object_info:
         return []
     faltando = []
@@ -1222,15 +1334,15 @@ def _f53(object_info, prompt=''):
                 faltando.append(f'nó {cls} (Impact Pack não instalado?)')
             else:
                 faltando.append(f'nó {cls}')
-    lista = _f46(object_info, _d('n@_z=;i$xG(g}3P3m%1a(_70a_9*'), 'ckpt_name')
+    lista = _f54(object_info, _d('n@_z=;i$xG(g}3P3m%1a(_70a_9*'), 'ckpt_name')
     if isinstance(lista, list):
         if INPAINT_CHECKPOINT not in lista:
             faltando.append(f'modelo {INPAINT_CHECKPOINT}')
-        if _f50(prompt or '') and INPAINT_CHECKPOINT_ROUPA not in lista:
+        if _f58(prompt or '') and INPAINT_CHECKPOINT_ROUPA not in lista:
             faltando.append(f'modelo {INPAINT_CHECKPOINT_ROUPA} (necessario para vestir no Inpaint)')
     return list(dict.fromkeys(faltando))
 
-def _f54(history_entry):
+def _f62(history_entry):
     outputs = history_entry.get('outputs') or {}
     imagens = []
     for item in (outputs.get('15') or {}).get('images') or []:
@@ -1238,7 +1350,7 @@ def _f54(history_entry):
             imagens.append(item)
     return imagens
 
-def _f55(plan, selected):
+def _f63(plan, selected):
     selected = sorted(set((int(n) for n in selected)))
     if not selected or selected != list(range(selected[0], selected[0] + len(selected))):
         return None
@@ -1246,7 +1358,7 @@ def _f55(plan, selected):
     inicio = plan['segments'][selected[0] - 1]['skip'] / FPS
     return (inicio, frames / FPS, frames)
 
-def _f56(video_path, original_path, inicio_s, duracao_s, dest):
+def _f64(video_path, original_path, inicio_s, duracao_s, dest):
     ffmpeg = shutil.which('ffmpeg')
     if not ffmpeg:
         return (None, 'Não mantive o áudio original: ffmpeg não encontrado no PATH. O vídeo foi entregue sem áudio.')
@@ -1259,18 +1371,18 @@ def _f56(video_path, original_path, inicio_s, duracao_s, dest):
         return (None, 'Não mantive o áudio original (o vídeo original pode não ter faixa de áudio). Vídeo entregue sem áudio.')
     return (dest, None)
 
-def _f57(path, timeout=10):
+def _f65(path, timeout=10):
     with urllib.request.urlopen(COMFY + path, timeout=timeout) as r:
         return r.read()
 
-def _f58():
+def _f66():
     try:
-        data = json.loads(_f57('/system_stats', timeout=4))
+        data = json.loads(_f65('/system_stats', timeout=4))
         return {'online': True, 'detalhe': data.get('system', {})}
     except Exception as e:
         return {'online': False, 'erro': str(e)}
 
-def _f59(filename, content, content_type='application/octet-stream'):
+def _f67(filename, content, content_type='application/octet-stream'):
     boundary = '----scail2' + uuid.uuid4().hex
     body = b''
 
@@ -1294,7 +1406,7 @@ def _f59(filename, content, content_type='application/octet-stream'):
     sub = data.get('subfolder') or ''
     return f'{sub}/{name}' if sub else name
 
-def _f60(workflow, client_id):
+def _f68(workflow, client_id):
     payload = json.dumps({'prompt': workflow, 'client_id': client_id}).encode()
     req = urllib.request.Request(COMFY + '/prompt', data=payload, method='POST', headers={'Content-Type': 'application/json'})
     try:
@@ -1304,22 +1416,22 @@ def _f60(workflow, client_id):
         detalhe = e.read().decode('utf-8', 'replace')[:2000]
         raise RuntimeError(f'O ComfyUI recusou o workflow (HTTP {e.code}). Detalhe: {detalhe}')
 
-def _f61(path, obj=None, timeout=15):
+def _f69(path, obj=None, timeout=15):
     payload = json.dumps(obj or {}).encode()
     req = urllib.request.Request(COMFY + path, data=payload, method='POST', headers={'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         raw = r.read()
     return json.loads(raw) if raw else {}
 
-def _f62(prompt_id):
+def _f70(prompt_id):
     erros = []
     if prompt_id:
         try:
-            _f61('/queue', {'delete': [prompt_id]})
+            _f69('/queue', {'delete': [prompt_id]})
         except Exception as e:
             erros.append(str(e))
     try:
-        _f61('/interrupt')
+        _f69('/interrupt')
     except Exception as e:
         erros.append(str(e))
     if prompt_id:
@@ -1328,26 +1440,26 @@ def _f62(prompt_id):
             for _ in range(60):
                 time.sleep(5)
                 try:
-                    fila = json.loads(_f57('/queue', timeout=10))
+                    fila = json.loads(_f65('/queue', timeout=10))
                 except Exception:
                     return
                 rodando = [item[1] for item in fila.get('queue_running') or [] if isinstance(item, (list, tuple)) and len(item) > 1]
                 if prompt_id not in rodando:
                     return
                 try:
-                    _f61('/interrupt', {'prompt_id': prompt_id})
+                    _f69('/interrupt', {'prompt_id': prompt_id})
                 except Exception:
                     pass
         threading.Thread(target=_repetir, daemon=True).start()
     return erros
 
-def _f63(prompt_id):
+def _f71(prompt_id):
     try:
-        return json.loads(_f57(f'/history/{urllib.parse.quote(prompt_id)}', timeout=15))
+        return json.loads(_f65(f'/history/{urllib.parse.quote(prompt_id)}', timeout=15))
     except Exception:
         return {}
 
-def _f64(history_entry):
+def _f72(history_entry):
     videos = []
     for node_out in (history_entry.get('outputs') or {}).values():
         if not isinstance(node_out, dict):
@@ -1362,7 +1474,7 @@ def _f64(history_entry):
         return segs
     return videos
 
-def _f65(history_entry):
+def _f73(history_entry):
     imagens = []
     for node_out in (history_entry.get('outputs') or {}).values():
         if not isinstance(node_out, dict):
@@ -1372,14 +1484,14 @@ def _f65(history_entry):
                 imagens.append(item)
     return imagens
 
-def _f66(item, dest_dir):
+def _f74(item, dest_dir):
     qs = urllib.parse.urlencode({'filename': item['filename'], 'subfolder': item.get('subfolder', ''), 'type': item.get('type', 'output')})
-    data = _f57(f'/view?{qs}', timeout=300)
+    data = _f65(f'/view?{qs}', timeout=300)
     dest = dest_dir / Path(item['filename']).name
     dest.write_bytes(data)
     return dest
 
-def _f67(segment_paths, total_frames, dest):
+def _f75(segment_paths, total_frames, dest):
     ffmpeg = shutil.which('ffmpeg')
     if not ffmpeg:
         return (None, 'ffmpeg não encontrado no PATH; entreguei os segmentos separados, sem juntar.')
@@ -1398,42 +1510,42 @@ def _f67(segment_paths, total_frames, dest):
         return (None, f'Falha ao juntar os segmentos com ffmpeg: {r.stderr.strip()[:500]}')
     return (dest, None)
 
-def _f68():
+def _f76():
     try:
         return json.loads(ESTADO_PATH.read_text(encoding='utf-8'))
     except Exception:
         return {'job': None}
 
-def _f69(state):
+def _f77(state):
     tmp = ESTADO_PATH.with_suffix('.tmp')
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding='utf-8')
     tmp.replace(ESTADO_PATH)
 
-def _f70(**kw):
+def _f78(**kw):
     with _lock:
-        state = _f68()
+        state = _f76()
         job = state.get('job') or {}
         job.update(kw)
         if job.get('status'):
             job['progresso'] = _f6(job)
         state['job'] = job
-        _f69(state)
+        _f77(state)
         return job
 
-def _f71(**kw):
+def _f79(**kw):
     with _lock:
-        state = _f68()
+        state = _f76()
         check = state.get('check') or {}
         check.update(kw)
         if check.get('status'):
             check['progresso'] = _f7(check)
         state['check'] = check
-        _f69(state)
+        _f77(state)
         return check
 
-def _f72(**kw):
+def _f80(**kw):
     with _lock:
-        state = _f68()
+        state = _f76()
         foto = state.get('foto') or {}
         for legado in ('pose_modo', 'pose_forca', 'canny', 'canny_forca'):
             foto.pop(legado, None)
@@ -1441,81 +1553,81 @@ def _f72(**kw):
         if foto.get('status'):
             foto['progresso'] = _f9(foto)
         state['foto'] = foto
-        _f69(state)
+        _f77(state)
         return foto
 
-def _f73(**kw):
+def _f81(**kw):
     with _lock:
-        state = _f68()
+        state = _f76()
         inpaint = state.get('inpaint') or {}
         inpaint.update(kw)
         if inpaint.get('status'):
             inpaint['progresso'] = _f15(inpaint)
         state['inpaint'] = inpaint
-        _f69(state)
+        _f77(state)
         return inpaint
 
-def _f74(**kw):
+def _f82(**kw):
     with _lock:
-        state = _f68()
+        state = _f76()
         flow = state.get('flow') or {}
         flow.update(kw)
         if flow.get('status'):
             flow['progresso'] = _f12(flow)
         state['flow'] = flow
-        _f69(state)
+        _f77(state)
         return flow
 JOB_ATIVOS = ('enviando', 'gerando', 'baixando', 'juntando')
 
-def _f75(job_id):
-    job = _f68().get('job') or {}
+def _f83(job_id):
+    job = _f76().get('job') or {}
     return job.get('id') == job_id and job.get('status') == 'cancelado'
 
-def _f76(job_id, video, ref, prompt, seed, replace, duration, selected=None, resolucao='media', margem='normal'):
+def _f84(job_id, video, ref, prompt, seed, replace, duration, selected=None, resolucao='media', margem='folgada'):
     listener = None
     try:
         plan = _f3(duration, selected, resolucao)
         selected = plan['selected_segments']
         tpl = _f23()
         slots = _f4(plan, selected)
-        _f70(status='enviando', mensagem='Enviando vídeo e referência para o ComfyUI…', plano=plan, slots=slots, selected_segments=selected, resolucao=resolucao, seed=seed, iniciado_em=time.time(), terminado_em=None, prompt_id=None)
-        video_name = _f59(video[0], video[1], video[2])
-        ref_name = _f59(ref[0], ref[1], ref[2])
-        if _f75(job_id):
+        _f78(status='enviando', mensagem='Enviando vídeo e referência para o ComfyUI…', plano=plan, slots=slots, selected_segments=selected, resolucao=resolucao, seed=seed, iniciado_em=time.time(), terminado_em=None, prompt_id=None)
+        video_name = _f67(video[0], video[1], video[2])
+        ref_name = _f67(ref[0], ref[1], ref[2])
+        if _f83(job_id):
             return
-        workflow = _f38(tpl, video_name=video_name, ref_name=ref_name, prompt=prompt, seed=seed, replace=replace, plan=plan, selected=selected, resolucao=resolucao, margem=margem)
+        workflow = _f46(tpl, video_name=video_name, ref_name=ref_name, prompt=prompt, seed=seed, replace=replace, plan=plan, selected=selected, resolucao=resolucao, margem=margem)
         for slot in slots:
             if slot['selected']:
                 slot['status'] = 'gerando'
-        _f70(status='gerando', slots=slots, progresso_ws=None, mensagem='Gerando no ComfyUI. Pode deixar rodando e voltar depois.')
+        _f78(status='gerando', slots=slots, progresso_ws=None, mensagem='Gerando no ComfyUI. Pode deixar rodando e voltar depois.')
         client_id = uuid.uuid4().hex
         tracker = ProgressTracker(selected, _f5(workflow, selected))
         ultimo = {'percent': -1.0, 'etapa': None}
 
         def _on_ws(snap):
-            if _f75(job_id):
+            if _f83(job_id):
                 return
-            job = _f68().get('job') or {}
+            job = _f76().get('job') or {}
             prog = _f6({**job, 'progresso_ws': snap})
             if abs(prog['percent'] - ultimo['percent']) >= 0.5 or prog['etapa'] != ultimo['etapa']:
                 ultimo.update(percent=prog['percent'], etapa=prog['etapa'])
-                _f70(progresso_ws=snap)
+                _f78(progresso_ws=snap)
         listener = ComfyWSListener(client_id, tracker, _on_ws)
         listener.start()
-        resp = _f60(workflow, client_id)
+        resp = _f68(workflow, client_id)
         prompt_id = resp.get('prompt_id')
         if not prompt_id:
             raise RuntimeError(f'Resposta inesperada do ComfyUI ao enfileirar: {resp}')
-        if _f75(job_id):
-            _f62(prompt_id)
+        if _f83(job_id):
+            _f70(prompt_id)
             return
-        _f70(prompt_id=prompt_id)
+        _f78(prompt_id=prompt_id)
         deadline = time.time() + max(6 * 3600, plan['estimativa_min'] * 60 * 2)
         entry = None
         while time.time() < deadline:
-            if _f75(job_id):
+            if _f83(job_id):
                 return
-            hist = _f63(prompt_id)
+            hist = _f71(prompt_id)
             if prompt_id in hist:
                 entry = hist[prompt_id]
                 status = entry.get('status') or {}
@@ -1525,19 +1637,19 @@ def _f76(job_id, video, ref, prompt, seed, replace, duration, selected=None, res
                 if status.get('completed') or entry.get('outputs'):
                     break
             time.sleep(POLL_SECS)
-        if _f75(job_id):
+        if _f83(job_id):
             return
         if entry is None:
             raise RuntimeError('Tempo esgotado esperando o ComfyUI (6h). Veja se ele ainda está gerando.')
-        videos = _f64(entry)
+        videos = _f72(entry)
         if not videos:
             raise RuntimeError('A geração terminou, mas não achei vídeo de saída no histórico do ComfyUI.')
-        _f70(status='baixando', mensagem='Baixando os segmentos gerados…')
+        _f78(status='baixando', mensagem='Baixando os segmentos gerados…')
         dest_dir = SAIDAS / job_id
         dest_dir.mkdir(parents=True, exist_ok=True)
         por_numero = {}
         for v in videos:
-            p = _f66(v, dest_dir)
+            p = _f74(v, dest_dir)
             m = re.search('SEG(\\d+)', v['filename'], re.I)
             n = int(m.group(1)) if m else None
             if n is None or n not in selected:
@@ -1547,7 +1659,7 @@ def _f76(job_id, video, ref, prompt, seed, replace, duration, selected=None, res
                 slot = slots[n - 1]
                 slot['status'] = 'pronto'
                 slot['arquivo'] = f'saidas/{job_id}/{p.name}'
-                _f70(slots=slots)
+                _f78(slots=slots)
         paths = [por_numero[n] for n in selected if n in por_numero]
         if not paths:
             raise RuntimeError('Baixei as saídas, mas nenhuma corresponde aos segmentos selecionados.')
@@ -1559,22 +1671,22 @@ def _f76(job_id, video, ref, prompt, seed, replace, duration, selected=None, res
             mensagem = f'Pronto! Segmento {selected[0]} gerado.'
         elif consecutivo and len(paths) == len(selected):
             joined_frames = sum((plan['segments'][n - 1]['cap'] for n in selected)) - OVERLAP * (len(selected) - 1)
-            _f70(status='juntando', mensagem='Juntando os segmentos (cortando a sobreposição)…')
-            joined, aviso = _f67(paths, joined_frames, dest_dir / 'video-final.mp4')
+            _f78(status='juntando', mensagem='Juntando os segmentos (cortando a sobreposição)…')
+            joined, aviso = _f75(paths, joined_frames, dest_dir / 'video-final.mp4')
             final = joined
             mensagem = 'Pronto! Vídeo gerado.'
         else:
             final = None
             aviso = f'Não juntei os segmentos porque a seleção tem uma lacuna ({', '.join(('SEG' + str(n) for n in selected))} não é um trecho contínuo). Entreguei cada segmento separado, para baixar pelo card.'
             mensagem = 'Pronto! Segmentos gerados (sem junção, por causa da lacuna na seleção).'
-        janela = _f55(plan, selected)
+        janela = _f63(plan, selected)
         if final and janela:
             inicio_s, duracao_s, _frames = janela
-            _f70(status='juntando', mensagem='Colando o áudio original no vídeo final…')
+            _f78(status='juntando', mensagem='Colando o áudio original no vídeo final…')
             sufixo = Path(video[0]).suffix or '.mp4'
             original_path = dest_dir / f'original-com-audio{sufixo}'
             original_path.write_bytes(video[1])
-            com_audio, aviso_audio = _f56(final, original_path, inicio_s, duracao_s, dest_dir / 'video-final-com-audio.mp4')
+            com_audio, aviso_audio = _f64(final, original_path, inicio_s, duracao_s, dest_dir / 'video-final-com-audio.mp4')
             if com_audio:
                 final = com_audio
                 mensagem += ' Com o áudio original.'
@@ -1589,65 +1701,65 @@ def _f76(job_id, video, ref, prompt, seed, replace, duration, selected=None, res
         for slot in slots:
             if slot['selected'] and slot['status'] != 'pronto':
                 slot['status'] = 'pronto'
-        _f70(status='pronto', mensagem=mensagem, slots=slots, final=rel(final) if final else None, segmentos=[rel(p) for p in paths], aviso=aviso, terminado_em=time.time())
+        _f78(status='pronto', mensagem=mensagem, slots=slots, final=rel(final) if final else None, segmentos=[rel(p) for p in paths], aviso=aviso, terminado_em=time.time())
     except Exception as e:
-        if _f75(job_id):
+        if _f83(job_id):
             return
-        job = _f68().get('job') or {}
+        job = _f76().get('job') or {}
         slots = job.get('slots') or []
         for slot in slots:
             if slot.get('selected', True) and slot.get('status') != 'pronto':
                 slot['status'] = 'erro'
-        _f70(status='erro', mensagem=f'Erro: {e}', slots=slots, terminado_em=time.time())
+        _f78(status='erro', mensagem=f'Erro: {e}', slots=slots, terminado_em=time.time())
     finally:
         if listener is not None:
             listener.stop()
 CHECK_ATIVOS = ('enviando', 'gerando', 'baixando')
 
-def _f77(check_id):
-    check = _f68().get('check') or {}
+def _f85(check_id):
+    check = _f76().get('check') or {}
     return check.get('id') == check_id and check.get('status') == 'cancelado'
 
-def _f78(check_id, video, ref, replace, duration, margem='normal'):
+def _f86(check_id, video, ref, replace, duration, margem='folgada'):
     listener = None
     try:
         tpl = _f23()
-        _f71(status='enviando', mensagem='Enviando vídeo e referência para o ComfyUI…', iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, video=None)
-        video_name = _f59(video[0], video[1], video[2])
-        ref_name = _f59(ref[0], ref[1], ref[2])
-        if _f77(check_id):
+        _f79(status='enviando', mensagem='Enviando vídeo e referência para o ComfyUI…', iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, video=None)
+        video_name = _f67(video[0], video[1], video[2])
+        ref_name = _f67(ref[0], ref[1], ref[2])
+        if _f85(check_id):
             return
-        workflow = _f37(tpl, video_name=video_name, ref_name=ref_name, replace=replace, margem=margem)
-        _f71(status='gerando', mensagem='Conferindo a máscara: o SAM3 rastreia o vídeo inteiro, sem gerar nada.')
+        workflow = _f45(tpl, video_name=video_name, ref_name=ref_name, replace=replace, margem=margem)
+        _f79(status='gerando', mensagem='Conferindo a máscara: o SAM3 rastreia o vídeo inteiro, sem gerar nada.')
         client_id = uuid.uuid4().hex
         sam3_ids = [nid for nid, n in workflow.items() if n.get('class_type') == _d('i)NJ^)sDhu*%EBk3mJ<')]
         tracker = CheckTracker(sam3_ids)
         ultimo = {'percent': -1.0}
 
         def _on_ws(snap):
-            if _f77(check_id):
+            if _f85(check_id):
                 return
-            check = _f68().get('check') or {}
+            check = _f76().get('check') or {}
             prog = _f7({**check, 'progresso_ws': snap})
             if abs(prog['percent'] - ultimo['percent']) >= 0.5:
                 ultimo['percent'] = prog['percent']
-                _f71(progresso_ws=snap)
+                _f79(progresso_ws=snap)
         listener = ComfyWSListener(client_id, tracker, _on_ws)
         listener.start()
-        resp = _f60(workflow, client_id)
+        resp = _f68(workflow, client_id)
         prompt_id = resp.get('prompt_id')
         if not prompt_id:
             raise RuntimeError(f'Resposta inesperada do ComfyUI ao enfileirar: {resp}')
-        if _f77(check_id):
-            _f62(prompt_id)
+        if _f85(check_id):
+            _f70(prompt_id)
             return
-        _f71(prompt_id=prompt_id)
+        _f79(prompt_id=prompt_id)
         deadline = time.time() + max(1800, int(duration) * 60)
         entry = None
         while time.time() < deadline:
-            if _f77(check_id):
+            if _f85(check_id):
                 return
-            hist = _f63(prompt_id)
+            hist = _f71(prompt_id)
             if prompt_id in hist:
                 entry = hist[prompt_id]
                 status = entry.get('status') or {}
@@ -1657,86 +1769,86 @@ def _f78(check_id, video, ref, replace, duration, margem='normal'):
                 if status.get('completed') or entry.get('outputs'):
                     break
             time.sleep(POLL_SECS)
-        if _f77(check_id):
+        if _f85(check_id):
             return
         if entry is None:
             raise RuntimeError('Tempo esgotado esperando o Check mask no ComfyUI.')
-        videos = _f64(entry)
+        videos = _f72(entry)
         if not videos:
             raise RuntimeError('O Check mask terminou, mas não achei o vídeo da máscara no histórico.')
-        _f71(status='baixando', mensagem='Baixando a máscara…')
+        _f79(status='baixando', mensagem='Baixando a máscara…')
         dest_dir = SAIDAS / f'check-{check_id}'
         dest_dir.mkdir(parents=True, exist_ok=True)
-        baixado = _f66(videos[0], dest_dir)
+        baixado = _f74(videos[0], dest_dir)
         destino = dest_dir / 'mascara.mp4'
         if baixado != destino:
             baixado.replace(destino)
-        _f71(status='pronto', mensagem='Máscara conferida.', video=f'saidas/check-{check_id}/mascara.mp4', frames=int(round(duration * FPS)), terminado_em=time.time())
+        _f79(status='pronto', mensagem='Máscara conferida.', video=f'saidas/check-{check_id}/mascara.mp4', frames=int(round(duration * FPS)), terminado_em=time.time())
     except Exception as e:
-        if _f77(check_id):
+        if _f85(check_id):
             return
-        _f71(status='erro', mensagem=f'Erro no Check mask: {e}', terminado_em=time.time())
+        _f79(status='erro', mensagem=f'Erro no Check mask: {e}', terminado_em=time.time())
     finally:
         if listener is not None:
             listener.stop()
 FOTO_ATIVOS = ('enviando', 'gerando', 'baixando')
 
-def _f79(foto_id):
-    foto = _f68().get('foto') or {}
+def _f87(foto_id):
+    foto = _f76().get('foto') or {}
     return foto.get('id') == foto_id and foto.get('status') == 'cancelado'
 
-def _f80(foto_id, cena, identidade, corpo, fundo, prompt, seed, resolucao=FOTO_RESOLUCAO_PADRAO, steps=FOTO_STEPS_PADRAO, novo_fundo=None):
+def _f88(foto_id, cena, identidade, corpo, fundo, prompt, seed, resolucao=FOTO_RESOLUCAO_PADRAO, steps=FOTO_STEPS_PADRAO, novo_fundo=None):
     listener = None
     try:
         try:
-            object_info = json.loads(_f57('/object_info', timeout=15))
+            object_info = json.loads(_f65('/object_info', timeout=15))
         except Exception:
             object_info = {}
-        faltando = _f43(object_info)
+        faltando = _f51(object_info)
         if faltando:
             raise RuntimeError('Falta no ComfyUI para gerar a foto: ' + '; '.join(faltando) + _d('_6M6l<i5gi-CbAIN*9k~<zC4ux+u_h>V}wQw~u(&ze4yOr0I)ioDW^j1QUa9<r2wx*(1_1!lbk%'))
-        _f72(status='enviando', mensagem='Enviando as fotos para o ComfyUI…', iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, imagem=None)
-        cena_name = _f59(cena[0], cena[1], cena[2])
+        _f80(status='enviando', mensagem='Enviando as fotos para o ComfyUI…', iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, imagem=None)
+        cena_name = _f67(cena[0], cena[1], cena[2])
         identidade_name = corpo_name = novo_fundo_name = None
         if fundo and novo_fundo:
-            novo_fundo_name = _f59(novo_fundo[0], novo_fundo[1], novo_fundo[2])
+            novo_fundo_name = _f67(novo_fundo[0], novo_fundo[1], novo_fundo[2])
         if not fundo:
-            identidade_name = _f59(identidade[0], identidade[1], identidade[2])
+            identidade_name = _f67(identidade[0], identidade[1], identidade[2])
             if corpo:
-                corpo_name = _f59(corpo[0], corpo[1], corpo[2])
-        if _f79(foto_id):
+                corpo_name = _f67(corpo[0], corpo[1], corpo[2])
+        if _f87(foto_id):
             return
-        workflow = _f42(_f39(), cena_name=cena_name, identidade_name=identidade_name, corpo_name=corpo_name, fundo=fundo, novo_fundo_name=novo_fundo_name, prompt=prompt, seed=seed, resolucao=resolucao, steps=steps)
-        _f72(status='gerando', mensagem='Trocando o fundo da foto no ComfyUI…' if fundo else 'Trocando a pessoa na foto no ComfyUI…')
+        workflow = _f50(_f47(), cena_name=cena_name, identidade_name=identidade_name, corpo_name=corpo_name, fundo=fundo, novo_fundo_name=novo_fundo_name, prompt=prompt, seed=seed, resolucao=resolucao, steps=steps)
+        _f80(status='gerando', mensagem='Trocando o fundo da foto no ComfyUI…' if fundo else 'Trocando a pessoa na foto no ComfyUI…')
         client_id = uuid.uuid4().hex
         sampler_ids = [nid for nid, n in workflow.items() if n.get('class_type') == _d('lXSU4`n1k)')]
         tracker = FotoTracker(sampler_ids, steps)
         ultimo = {'percent': -1.0}
 
         def _on_ws(snap):
-            if _f79(foto_id):
+            if _f87(foto_id):
                 return
-            foto = _f68().get('foto') or {}
+            foto = _f76().get('foto') or {}
             prog = _f9({**foto, 'progresso_ws': snap})
             if abs(prog['percent'] - ultimo['percent']) >= 0.5:
                 ultimo['percent'] = prog['percent']
-                _f72(progresso_ws=snap)
+                _f80(progresso_ws=snap)
         listener = ComfyWSListener(client_id, tracker, _on_ws)
         listener.start()
-        resp = _f60(workflow, client_id)
+        resp = _f68(workflow, client_id)
         prompt_id = resp.get('prompt_id')
         if not prompt_id:
             raise RuntimeError(f'Resposta inesperada do ComfyUI ao enfileirar: {resp}')
-        if _f79(foto_id):
-            _f62(prompt_id)
+        if _f87(foto_id):
+            _f70(prompt_id)
             return
-        _f72(prompt_id=prompt_id)
+        _f80(prompt_id=prompt_id)
         deadline = time.time() + 3600
         entry = None
         while time.time() < deadline:
-            if _f79(foto_id):
+            if _f87(foto_id):
                 return
-            hist = _f63(prompt_id)
+            hist = _f71(prompt_id)
             if prompt_id in hist:
                 entry = hist[prompt_id]
                 status = entry.get('status') or {}
@@ -1746,79 +1858,79 @@ def _f80(foto_id, cena, identidade, corpo, fundo, prompt, seed, resolucao=FOTO_R
                 if status.get('completed') or entry.get('outputs'):
                     break
             time.sleep(POLL_SECS)
-        if _f79(foto_id):
+        if _f87(foto_id):
             return
         if entry is None:
             raise RuntimeError('Tempo esgotado esperando a foto no ComfyUI (1h).')
-        imagens = _f65(entry)
+        imagens = _f73(entry)
         if not imagens:
             raise RuntimeError('A foto terminou, mas não achei imagem de saída no histórico do ComfyUI.')
-        _f72(status='baixando', mensagem='Baixando a foto…')
+        _f80(status='baixando', mensagem='Baixando a foto…')
         dest_dir = SAIDAS / f'foto-{foto_id}'
         dest_dir.mkdir(parents=True, exist_ok=True)
-        baixada = _f66(imagens[0], dest_dir)
+        baixada = _f74(imagens[0], dest_dir)
         destino = dest_dir / ('foto' + (baixada.suffix or '.png'))
         if baixada != destino:
             baixada.replace(destino)
-        _f72(status='pronto', mensagem='Pronto! Fundo trocado.' if fundo else 'Pronto! Pessoa trocada na foto.', imagem=f'saidas/foto-{foto_id}/{destino.name}', terminado_em=time.time())
+        _f80(status='pronto', mensagem='Pronto! Fundo trocado.' if fundo else 'Pronto! Pessoa trocada na foto.', imagem=f'saidas/foto-{foto_id}/{destino.name}', terminado_em=time.time())
     except Exception as e:
-        if _f79(foto_id):
+        if _f87(foto_id):
             return
-        _f72(status='erro', mensagem=f'Erro na foto: {e}', terminado_em=time.time())
+        _f80(status='erro', mensagem=f'Erro na foto: {e}', terminado_em=time.time())
     finally:
         if listener is not None:
             listener.stop()
 FLOW_ATIVOS = ('enviando', 'gerando', 'baixando')
 
-def _f81(flow_id):
-    flow = _f68().get('flow') or {}
+def _f89(flow_id):
+    flow = _f76().get('flow') or {}
     return flow.get('id') == flow_id and flow.get('status') == 'cancelado'
 
-def _f82(flow_id, frame, explicito, seed):
+def _f90(flow_id, frame, explicito, seed):
     listener = None
     try:
         try:
-            object_info = json.loads(_f57('/object_info', timeout=15))
+            object_info = json.loads(_f65('/object_info', timeout=15))
         except Exception:
             object_info = {}
-        faltando = _f47(object_info, explicito=explicito)
+        faltando = _f55(object_info, explicito=explicito)
         if faltando:
             raise RuntimeError('Falta no ComfyUI para a Foto Flow: ' + '; '.join(faltando) + '. Instale/confira e reinicie o ComfyUI. As outras abas não dependem disso.')
-        _f74(status='enviando', mensagem='Enviando o frame para o ComfyUI…', iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, resultados=None, prompt_texto=None)
-        frame_name = _f59(frame[0], frame[1], frame[2])
-        if _f81(flow_id):
+        _f82(status='enviando', mensagem='Enviando o frame para o ComfyUI…', iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, resultados=None, prompt_texto=None)
+        frame_name = _f67(frame[0], frame[1], frame[2])
+        if _f89(flow_id):
             return
-        workflow = _f45(_f44(), frame_name=frame_name, explicito=explicito, seed=seed)
-        _f74(status='gerando', mensagem='Cobrindo com cropped + short e montando máscara, guia e prompt…' if explicito else 'Montando máscara, guia e prompt…')
+        workflow = _f53(_f52(), frame_name=frame_name, explicito=explicito, seed=seed)
+        _f82(status='gerando', mensagem='Cobrindo com cropped + short e montando máscara, guia e prompt…' if explicito else 'Montando máscara, guia e prompt…')
         client_id = uuid.uuid4().hex
         sampler_ids = [nid for nid, n in workflow.items() if n.get('class_type') == _d('lXSU4`n1k)')]
         tracker = FotoTracker(sampler_ids, 30, passos_fixos=False)
         ultimo = {'percent': -1.0}
 
         def _on_ws(snap):
-            if _f81(flow_id):
+            if _f89(flow_id):
                 return
-            flow = _f68().get('flow') or {}
+            flow = _f76().get('flow') or {}
             prog = _f12({**flow, 'progresso_ws': snap})
             if abs(prog['percent'] - ultimo['percent']) >= 0.5:
                 ultimo['percent'] = prog['percent']
-                _f74(progresso_ws=snap)
+                _f82(progresso_ws=snap)
         listener = ComfyWSListener(client_id, tracker, _on_ws)
         listener.start()
-        resp = _f60(workflow, client_id)
+        resp = _f68(workflow, client_id)
         prompt_id = resp.get('prompt_id')
         if not prompt_id:
             raise RuntimeError(f'Resposta inesperada do ComfyUI ao enfileirar: {resp}')
-        if _f81(flow_id):
-            _f62(prompt_id)
+        if _f89(flow_id):
+            _f70(prompt_id)
             return
-        _f74(prompt_id=prompt_id)
+        _f82(prompt_id=prompt_id)
         deadline = time.time() + 3600
         entry = None
         while time.time() < deadline:
-            if _f81(flow_id):
+            if _f89(flow_id):
                 return
-            hist = _f63(prompt_id)
+            hist = _f71(prompt_id)
             if prompt_id in hist:
                 entry = hist[prompt_id]
                 status = entry.get('status') or {}
@@ -1828,23 +1940,23 @@ def _f82(flow_id, frame, explicito, seed):
                 if status.get('completed') or entry.get('outputs'):
                     break
             time.sleep(POLL_SECS)
-        if _f81(flow_id):
+        if _f89(flow_id):
             return
         if entry is None:
             raise RuntimeError('Tempo esgotado esperando a Foto Flow no ComfyUI (1h).')
-        imagens, texto = _f48(entry)
+        imagens, texto = _f56(entry)
         faltou = [nome for chave, nome in (('frame', 'imagem coberta/frame usado'), ('mascara', 'máscara'), ('guia', 'guia composta')) if chave not in imagens]
         if faltou:
             raise RuntimeError('A Foto Flow terminou, mas não achei no histórico: ' + ', '.join(faltou) + '.')
         if not texto:
             raise RuntimeError(_d('nFpRg{<n)n&=OCF9v_lw>0HSywrtWi$kCI?IjJ?*yHCAFs<(@F*#%6<N*<3V@Ic8l>NuY{)X|k<>9W=Zs!qE=s_^@8*$Yv^9XpPGsT='))
-        _f74(status='baixando', mensagem='Baixando imagem, máscara, guia e prompt…')
+        _f82(status='baixando', mensagem='Baixando imagem, máscara, guia e prompt…')
         dest_dir = SAIDAS / f'flow-{flow_id}'
         dest_dir.mkdir(parents=True, exist_ok=True)
         nomes = {'frame': 'frame-usado', 'mascara': 'mascara', 'guia': 'guia-composta'}
         resultados = {}
         for chave, item in imagens.items():
-            baixada = _f66(item, dest_dir)
+            baixada = _f74(item, dest_dir)
             destino = dest_dir / (nomes[chave] + (baixada.suffix or '.png'))
             if baixada != destino:
                 baixada.replace(destino)
@@ -1852,65 +1964,65 @@ def _f82(flow_id, frame, explicito, seed):
         prompt_path = dest_dir / 'prompt-flow.txt'
         prompt_path.write_text(texto.rstrip() + '\n', encoding='utf-8')
         resultados['prompt'] = f'saidas/flow-{flow_id}/prompt-flow.txt'
-        _f74(status='pronto', mensagem='Pronto! Máscara, guia e prompt-flow.txt gerados.', resultados=resultados, prompt_texto=texto, terminado_em=time.time())
+        _f82(status='pronto', mensagem='Pronto! Máscara, guia e prompt-flow.txt gerados.', resultados=resultados, prompt_texto=texto, terminado_em=time.time())
     except Exception as e:
-        if _f81(flow_id):
+        if _f89(flow_id):
             return
-        _f74(status='erro', mensagem=f'Erro na Foto Flow: {e}', terminado_em=time.time())
+        _f82(status='erro', mensagem=f'Erro na Foto Flow: {e}', terminado_em=time.time())
     finally:
         if listener is not None:
             listener.stop()
 INPAINT_ATIVOS = ('enviando', 'gerando', 'baixando')
 
-def _f83(inpaint_id):
-    inpaint = _f68().get('inpaint') or {}
+def _f91(inpaint_id):
+    inpaint = _f76().get('inpaint') or {}
     return inpaint.get('id') == inpaint_id and inpaint.get('status') == 'cancelado'
 
-def _f84(inpaint_id, imagem, prompt, negativo, seed):
+def _f92(inpaint_id, imagem, prompt, negativo, seed):
     listener = None
     try:
         try:
-            object_info = json.loads(_f57('/object_info', timeout=15))
+            object_info = json.loads(_f65('/object_info', timeout=15))
         except Exception:
             object_info = {}
-        faltando = _f53(object_info, prompt)
+        faltando = _f61(object_info, prompt)
         if faltando:
             raise RuntimeError('Falta no ComfyUI para o Inpaint: ' + '; '.join(faltando) + '. Instale/confira e reinicie o ComfyUI. As outras abas não dependem disso.')
-        _f73(status='enviando', mensagem='Enviando a foto com a máscara para o ComfyUI…', iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, imagens=None)
-        imagem_name = _f59(imagem[0], imagem[1], imagem[2])
-        if _f83(inpaint_id):
+        _f81(status='enviando', mensagem='Enviando a foto com a máscara para o ComfyUI…', iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, imagens=None)
+        imagem_name = _f67(imagem[0], imagem[1], imagem[2])
+        if _f91(inpaint_id):
             return
-        workflow = _f52(_f51(), imagem_name=imagem_name, prompt=prompt, negativo=negativo, seed=seed)
-        _f73(status='gerando', mensagem='Gerando as opções do inpaint no ComfyUI…')
+        workflow = _f60(_f59(), imagem_name=imagem_name, prompt=prompt, negativo=negativo, seed=seed)
+        _f81(status='gerando', mensagem='Gerando as opções do inpaint no ComfyUI…')
         client_id = uuid.uuid4().hex
         sampler_ids = [nid for nid, n in workflow.items() if n.get('class_type') == _d('lXSU4`n1k)')]
         tracker = FotoTracker(sampler_ids, INPAINT_PASSOS, passos_fixos=False)
         ultimo = {'percent': -1.0}
 
         def _on_ws(snap):
-            if _f83(inpaint_id):
+            if _f91(inpaint_id):
                 return
-            inpaint = _f68().get('inpaint') or {}
+            inpaint = _f76().get('inpaint') or {}
             prog = _f15({**inpaint, 'progresso_ws': snap})
             if abs(prog['percent'] - ultimo['percent']) >= 0.5:
                 ultimo['percent'] = prog['percent']
-                _f73(progresso_ws=snap)
+                _f81(progresso_ws=snap)
         listener = ComfyWSListener(client_id, tracker, _on_ws)
         listener.start()
-        resp = _f60(workflow, client_id)
+        resp = _f68(workflow, client_id)
         prompt_id = resp.get('prompt_id')
         if not prompt_id:
             raise RuntimeError(f'Resposta inesperada do ComfyUI ao enfileirar: {resp}')
-        if _f83(inpaint_id):
-            _f62(prompt_id)
+        if _f91(inpaint_id):
+            _f70(prompt_id)
             return
-        _f73(prompt_id=prompt_id)
+        _f81(prompt_id=prompt_id)
         deadline = time.time() + 3600
         entry = None
         while time.time() < deadline:
-            if _f83(inpaint_id):
+            if _f91(inpaint_id):
                 return
-            hist = _f63(prompt_id)
+            hist = _f71(prompt_id)
             if prompt_id in hist:
                 entry = hist[prompt_id]
                 status = entry.get('status') or {}
@@ -1920,33 +2032,33 @@ def _f84(inpaint_id, imagem, prompt, negativo, seed):
                 if status.get('completed') or entry.get('outputs'):
                     break
             time.sleep(POLL_SECS)
-        if _f83(inpaint_id):
+        if _f91(inpaint_id):
             return
         if entry is None:
             raise RuntimeError('Tempo esgotado esperando o Inpaint no ComfyUI (1h).')
-        imagens = _f54(entry)
+        imagens = _f62(entry)
         if not imagens:
             raise RuntimeError('O Inpaint terminou, mas não achei imagens de saída no histórico do ComfyUI.')
-        _f73(status='baixando', mensagem='Baixando as opções…')
+        _f81(status='baixando', mensagem='Baixando as opções…')
         dest_dir = SAIDAS / f'inpaint-{inpaint_id}'
         dest_dir.mkdir(parents=True, exist_ok=True)
         caminhos = []
         for i, item in enumerate(imagens, 1):
-            baixada = _f66(item, dest_dir)
+            baixada = _f74(item, dest_dir)
             destino = dest_dir / (f'opcao-{i}' + (baixada.suffix or '.png'))
             if baixada != destino:
                 baixada.replace(destino)
             caminhos.append(f'saidas/inpaint-{inpaint_id}/{destino.name}')
-        _f73(status='pronto', mensagem=f'Pronto! {len(caminhos)} opção(ões) de inpaint geradas.', imagens=caminhos, terminado_em=time.time())
+        _f81(status='pronto', mensagem=f'Pronto! {len(caminhos)} opção(ões) de inpaint geradas.', imagens=caminhos, terminado_em=time.time())
     except Exception as e:
-        if _f83(inpaint_id):
+        if _f91(inpaint_id):
             return
-        _f73(status='erro', mensagem=f'Erro no Inpaint: {e}', terminado_em=time.time())
+        _f81(status='erro', mensagem=f'Erro no Inpaint: {e}', terminado_em=time.time())
     finally:
         if listener is not None:
             listener.stop()
 
-def _f85(body, content_type):
+def _f93(body, content_type):
     m = re.search('boundary=(.+)$', content_type or '')
     if not m:
         return ({}, {})
@@ -1971,7 +2083,7 @@ def _f85(body, content_type):
             fields[name] = data.decode('utf-8', 'replace')
     return (fields, files)
 
-def _f86(fields, duration):
+def _f94(fields, duration):
     total_segs = len(_f3(duration)['segments'])
     raw_sel = (fields.get('selected_segments') or '').strip()
     if not raw_sel:
@@ -2026,10 +2138,10 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(logo)
         elif path == '/api/status':
             tpl_info = {'importado': False, 'embutido': True, 'origem': 'embutido', 'validacao': _f26(_f23())}
-            estado = _f68()
-            self._json({'comfyui': _f58(), 'template': tpl_info, 'job': _f17(estado.get('job')), 'check': _f8(estado.get('check')), 'foto': _f10(estado.get('foto')), 'inpaint': _f16(estado.get('inpaint')), 'flow': _f13(estado.get('flow'))})
+            estado = _f76()
+            self._json({'comfyui': _f66(), 'template': tpl_info, 'job': _f17(estado.get('job')), 'check': _f8(estado.get('check')), 'foto': _f10(estado.get('foto')), 'inpaint': _f16(estado.get('inpaint')), 'flow': _f13(estado.get('flow'))})
         elif path == '/api/job':
-            self._json({'job': _f17(_f68().get('job'))})
+            self._json({'job': _f17(_f76().get('job'))})
         elif path.startswith('/saidas/'):
             self._serve_file(SAIDAS / urllib.parse.unquote(path[len('/saidas/'):]))
         else:
@@ -2061,27 +2173,27 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.urlparse(self.path).path
         if path == '/api/cancelar':
             self._body()
-            estado = _f68()
+            estado = _f76()
             job = estado.get('job') or {}
             check = estado.get('check') or {}
             foto = estado.get('foto') or {}
             flow = estado.get('flow') or {}
             inpaint = estado.get('inpaint') or {}
             if job.get('status') not in JOB_ATIVOS and check.get('status') not in CHECK_ATIVOS and (foto.get('status') not in FOTO_ATIVOS) and (flow.get('status') not in FLOW_ATIVOS) and (inpaint.get('status') in INPAINT_ATIVOS):
-                _f73(status='cancelado', mensagem='Inpaint parado por você. O ComfyUI continua aberto.', terminado_em=time.time())
-                erros = _f62(inpaint.get('prompt_id'))
+                _f81(status='cancelado', mensagem='Inpaint parado por você. O ComfyUI continua aberto.', terminado_em=time.time())
+                erros = _f70(inpaint.get('prompt_id'))
                 return self._json({'ok': True, 'avisos': erros})
             if job.get('status') not in JOB_ATIVOS and check.get('status') not in CHECK_ATIVOS and (foto.get('status') not in FOTO_ATIVOS) and (flow.get('status') in FLOW_ATIVOS):
-                _f74(status='cancelado', mensagem='Foto Flow parada por você. O ComfyUI continua aberto.', terminado_em=time.time())
-                erros = _f62(flow.get('prompt_id'))
+                _f82(status='cancelado', mensagem='Foto Flow parada por você. O ComfyUI continua aberto.', terminado_em=time.time())
+                erros = _f70(flow.get('prompt_id'))
                 return self._json({'ok': True, 'avisos': erros})
             if job.get('status') not in JOB_ATIVOS and check.get('status') not in CHECK_ATIVOS and (foto.get('status') in FOTO_ATIVOS):
-                _f72(status='cancelado', mensagem='Foto parada por você. O ComfyUI continua aberto.', terminado_em=time.time())
-                erros = _f62(foto.get('prompt_id'))
+                _f80(status='cancelado', mensagem='Foto parada por você. O ComfyUI continua aberto.', terminado_em=time.time())
+                erros = _f70(foto.get('prompt_id'))
                 return self._json({'ok': True, 'avisos': erros})
             if job.get('status') not in JOB_ATIVOS and check.get('status') in CHECK_ATIVOS:
-                _f71(status='cancelado', mensagem='Check mask parado por você. O ComfyUI continua aberto.', terminado_em=time.time())
-                erros = _f62(check.get('prompt_id'))
+                _f79(status='cancelado', mensagem='Check mask parado por você. O ComfyUI continua aberto.', terminado_em=time.time())
+                erros = _f70(check.get('prompt_id'))
                 return self._json({'ok': True, 'avisos': erros})
             if job.get('status') not in JOB_ATIVOS:
                 return self._json({'erro': 'Não há geração em andamento para parar.'}, 409)
@@ -2089,12 +2201,12 @@ class Handler(BaseHTTPRequestHandler):
             for slot in slots:
                 if slot.get('status') == 'gerando':
                     slot['status'] = 'cancelado'
-            _f70(status='cancelado', mensagem='Geração parada por você. O ComfyUI continua aberto e pronto para outra geração.', slots=slots, terminado_em=time.time())
-            erros = _f62(job.get('prompt_id'))
+            _f78(status='cancelado', mensagem='Geração parada por você. O ComfyUI continua aberto e pronto para outra geração.', slots=slots, terminado_em=time.time())
+            erros = _f70(job.get('prompt_id'))
             return self._json({'ok': True, 'avisos': erros})
         if path == '/api/check-mask':
-            fields, files = _f85(self._body(), self.headers.get('Content-Type', ''))
-            estado = _f68()
+            fields, files = _f93(self._body(), self.headers.get('Content-Type', ''))
+            estado = _f76()
             if (estado.get('job') or {}).get('status') in JOB_ATIVOS:
                 return self._json({'erro': 'Já existe uma geração em andamento. Espere terminar.'}, 409)
             if (estado.get('check') or {}).get('status') in CHECK_ATIVOS:
@@ -2113,18 +2225,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({'erro': 'Duração inválida.'}, 400)
             if duration <= 0:
                 return self._json({'erro': 'Não consegui detectar a duração do vídeo. Tente outro arquivo (mp4).'}, 400)
-            margem = (fields.get('margem') or 'normal').strip().lower()
+            margem = (fields.get('margem') or 'folgada').strip().lower()
             if margem not in MARGENS:
                 return self._json({'erro': 'Margem inválida. Escolha apertada, normal ou folgada.'}, 400)
-            if not _f58()['online']:
+            if not _f66()['online']:
                 return self._json({'erro': f'ComfyUI não respondeu em {COMFY}. Abra o ComfyUI primeiro e confira se ele está na porta 8188.'}, 503)
             check_id = time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]
-            _f71(id=check_id, status='enviando', mensagem='Preparando…', video=None, frames=None, margem=margem, duracao=duration, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None)
-            threading.Thread(target=_f78, daemon=True, args=(check_id, files['video'], files['referencia'], fields.get('replace', 'true') == 'true', duration, margem)).start()
+            _f79(id=check_id, status='enviando', mensagem='Preparando…', video=None, frames=None, margem=margem, duracao=duration, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None)
+            threading.Thread(target=_f86, daemon=True, args=(check_id, files['video'], files['referencia'], fields.get('replace', 'true') == 'true', duration, margem)).start()
             return self._json({'ok': True, 'check_id': check_id, 'margem': margem})
         if path == '/api/gerar':
-            fields, files = _f85(self._body(), self.headers.get('Content-Type', ''))
-            estado = _f68()
+            fields, files = _f93(self._body(), self.headers.get('Content-Type', ''))
+            estado = _f76()
             job = estado.get('job') or {}
             if job.get('status') in JOB_ATIVOS:
                 return self._json({'erro': 'Já existe uma geração em andamento. Espere terminar.'}, 409)
@@ -2147,25 +2259,25 @@ class Handler(BaseHTTPRequestHandler):
             if duration <= 0:
                 return self._json({'erro': 'Não consegui detectar a duração do vídeo. Tente outro arquivo (mp4).'}, 400)
             try:
-                selected = _f86(fields, duration)
+                selected = _f94(fields, duration)
             except ValueError as e:
                 return self._json({'erro': str(e)}, 400)
             resolucao = (fields.get('resolucao') or 'media').strip().lower()
             if resolucao not in RESOLUCOES:
                 return self._json({'erro': 'Resolução inválida. Escolha baixa, média ou alta.'}, 400)
-            margem = (fields.get('margem') or 'normal').strip().lower()
+            margem = (fields.get('margem') or 'folgada').strip().lower()
             if margem not in MARGENS:
                 return self._json({'erro': 'Margem inválida. Escolha apertada, normal ou folgada.'}, 400)
             plan = _f3(duration, selected, resolucao)
-            if not _f58()['online']:
+            if not _f66()['online']:
                 return self._json({'erro': f'ComfyUI não respondeu em {COMFY}. Abra o ComfyUI primeiro e confira se ele está na porta 8188.'}, 503)
             job_id = time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]
-            _f70(id=job_id, status='enviando', mensagem='Preparando…', final=None, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, segmentos=[], aviso=None, plano=plan, resolucao=resolucao, seed=seed, margem=margem, slots=_f4(plan, selected), selected_segments=selected)
-            threading.Thread(target=_f76, daemon=True, args=(job_id, files['video'], files['referencia'], (fields.get('prompt') or '').strip(), seed, fields.get('replace', 'true') == 'true', duration, selected, resolucao, margem)).start()
+            _f78(id=job_id, status='enviando', mensagem='Preparando…', final=None, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None, segmentos=[], aviso=None, plano=plan, resolucao=resolucao, seed=seed, margem=margem, slots=_f4(plan, selected), selected_segments=selected)
+            threading.Thread(target=_f84, daemon=True, args=(job_id, files['video'], files['referencia'], (fields.get('prompt') or '').strip(), seed, fields.get('replace', 'true') == 'true', duration, selected, resolucao, margem)).start()
             return self._json({'ok': True, 'job_id': job_id, 'plano': plan, 'seed': seed})
         if path == '/api/foto':
-            fields, files = _f85(self._body(), self.headers.get('Content-Type', ''))
-            estado = _f68()
+            fields, files = _f93(self._body(), self.headers.get('Content-Type', ''))
+            estado = _f76()
             if (estado.get('job') or {}).get('status') in JOB_ATIVOS:
                 return self._json({'erro': 'Já existe uma geração de vídeo em andamento. Espere terminar.'}, 409)
             if (estado.get('check') or {}).get('status') in CHECK_ATIVOS:
@@ -2188,15 +2300,15 @@ class Handler(BaseHTTPRequestHandler):
                 seed = int(seed_bruta) if seed_bruta else random.SystemRandom().randint(0, 2147483647)
             except ValueError:
                 return self._json({'erro': 'Seed inválida.'}, 400)
-            if not _f58()['online']:
+            if not _f66()['online']:
                 return self._json({'erro': f'ComfyUI não respondeu em {COMFY}. Abra o ComfyUI primeiro e confira se ele está na porta 8188.'}, 503)
             foto_id = time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]
-            _f72(id=foto_id, status='enviando', mensagem='Preparando…', imagem=None, fundo=fundo, seed=seed, resolucao=foto_res, steps=foto_st, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None)
-            threading.Thread(target=_f80, daemon=True, args=(foto_id, files['cena'], None if fundo else files.get('identidade'), None if fundo else files.get('corpo'), fundo, (fields.get('prompt') or '').strip(), seed, foto_res, foto_st), kwargs={'novo_fundo': files.get('novo_fundo') if fundo else None}).start()
+            _f80(id=foto_id, status='enviando', mensagem='Preparando…', imagem=None, fundo=fundo, seed=seed, resolucao=foto_res, steps=foto_st, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None)
+            threading.Thread(target=_f88, daemon=True, args=(foto_id, files['cena'], None if fundo else files.get('identidade'), None if fundo else files.get('corpo'), fundo, (fields.get('prompt') or '').strip(), seed, foto_res, foto_st), kwargs={'novo_fundo': files.get('novo_fundo') if fundo else None}).start()
             return self._json({'ok': True, 'foto_id': foto_id, 'seed': seed, 'fundo': fundo, 'resolucao': foto_res, 'steps': foto_st})
         if path == '/api/foto-flow':
-            fields, files = _f85(self._body(), self.headers.get('Content-Type', ''))
-            estado = _f68()
+            fields, files = _f93(self._body(), self.headers.get('Content-Type', ''))
+            estado = _f76()
             if (estado.get('job') or {}).get('status') in JOB_ATIVOS:
                 return self._json({'erro': 'Já existe uma geração de vídeo em andamento. Espere terminar.'}, 409)
             if (estado.get('check') or {}).get('status') in CHECK_ATIVOS:
@@ -2215,15 +2327,15 @@ class Handler(BaseHTTPRequestHandler):
                 seed = int(seed_bruta) if seed_bruta else random.SystemRandom().randint(0, 2147483647)
             except ValueError:
                 return self._json({'erro': 'Seed inválida.'}, 400)
-            if not _f58()['online']:
+            if not _f66()['online']:
                 return self._json({'erro': f'ComfyUI não respondeu em {COMFY}. Abra o ComfyUI primeiro e confira se ele está na porta 8188.'}, 503)
             flow_id = time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]
-            _f74(id=flow_id, status='enviando', mensagem='Preparando…', resultados=None, prompt_texto=None, explicito=explicito, seed=seed, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None)
-            threading.Thread(target=_f82, daemon=True, args=(flow_id, files['frame'], explicito, seed)).start()
+            _f82(id=flow_id, status='enviando', mensagem='Preparando…', resultados=None, prompt_texto=None, explicito=explicito, seed=seed, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None)
+            threading.Thread(target=_f90, daemon=True, args=(flow_id, files['frame'], explicito, seed)).start()
             return self._json({'ok': True, 'flow_id': flow_id, 'explicito': explicito, 'seed': seed})
         if path == '/api/inpaint':
-            fields, files = _f85(self._body(), self.headers.get('Content-Type', ''))
-            estado = _f68()
+            fields, files = _f93(self._body(), self.headers.get('Content-Type', ''))
+            estado = _f76()
             if (estado.get('job') or {}).get('status') in JOB_ATIVOS:
                 return self._json({'erro': 'Já existe uma geração de vídeo em andamento. Espere terminar.'}, 409)
             if (estado.get('check') or {}).get('status') in CHECK_ATIVOS:
@@ -2244,11 +2356,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({'erro': 'Seed inválida.'}, 400)
             if mascara_pixels <= 0:
                 return self._json({'erro': 'Pinte a área que deve mudar antes de gerar.'}, 400)
-            if not _f58()['online']:
+            if not _f66()['online']:
                 return self._json({'erro': f'ComfyUI não respondeu em {COMFY}. Abra o ComfyUI primeiro e confira se ele está na porta 8188.'}, 503)
             inpaint_id = time.strftime('%Y%m%d-%H%M%S') + '-' + uuid.uuid4().hex[:6]
-            _f73(id=inpaint_id, status='enviando', mensagem='Preparando…', imagens=None, seed=seed, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None)
-            threading.Thread(target=_f84, daemon=True, args=(inpaint_id, files['imagem'], (fields.get('prompt') or '').strip(), (fields.get('negativo') or '').strip(), seed)).start()
+            _f81(id=inpaint_id, status='enviando', mensagem='Preparando…', imagens=None, seed=seed, iniciado_em=time.time(), terminado_em=None, prompt_id=None, progresso_ws=None)
+            threading.Thread(target=_f92, daemon=True, args=(inpaint_id, files['imagem'], (fields.get('prompt') or '').strip(), (fields.get('negativo') or '').strip(), seed)).start()
             return self._json({'ok': True, 'inpaint_id': inpaint_id, 'seed': seed})
         return self._json({'erro': 'não encontrado'}, 404)
 

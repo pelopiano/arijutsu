@@ -161,9 +161,6 @@
   .oculto{display:none !important}
   #job-msg{font-size:13.5px;line-height:1.55;margin:0;white-space:pre-wrap}
   #downloads{font-size:13.5px;margin:12px 0 0}
-  .novo-video{margin-top:16px;background:var(--acc);color:#111;border:0;border-radius:999px;
-    padding:10px 28px;font-family:inherit;font-size:13.5px;font-weight:650;line-height:1.2;cursor:pointer}
-  .novo-video:hover{background:var(--acc2)}
   
   #check-mask{background:transparent;color:var(--txt);border:1px solid var(--borda);
          border-radius:999px;padding:10px 22px;font-family:inherit;font-size:13.5px;
@@ -346,8 +343,9 @@ header{border-bottom:0;padding:22px 2px 46px}
 .prog-topo #prog-pct{color:#a3a3a3;font-size:14px}
 .prog-tempos{font-size:12px}
 
-.video-acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
-.video-acoes #gerar{margin-left:auto}
+.video-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-start;margin-top:18px}
+.video-acoes #gerar{margin-left:0;width:204px}
+.video-acoes #check-mask{width:204px;white-space:nowrap}
 .video-acoes #check-mask{border-radius:8px;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.06em}
 
 .seed-linha{display:flex;align-items:center;gap:12px;margin:16px 0 4px;flex-wrap:wrap}
@@ -500,7 +498,7 @@ textarea{display:block}
 #foto-gerar,#inpaint-gerar,#flow-gerar,#gerar,.video-acoes #check-mask{
   height:46px;min-width:204px;padding-top:0;padding-bottom:0}
 #foto-usar,#flow-copiar,#flow-usar-cena,#inpaint-usar-cena,
-#inpaint-usar-modelo,.mask-acoes .principal,.novo-video,#parar{
+#inpaint-usar-modelo,.mask-acoes .principal,#parar{
   height:36px;padding-top:0;padding-bottom:0}
 button.sec{height:32px;padding-top:0;padding-bottom:0}
 .mask-acoes button.sec{height:36px}
@@ -509,7 +507,6 @@ a.dl{display:inline-flex;align-items:center;justify-content:center;
 .flow-resultado .flow-acoes a.dl,.inpaint-resultado .inpaint-acoes a.dl{
   width:100%}
 img.foto-resultado,.flow-resultado img,.inpaint-resultado img{display:block}
-.novo-video{margin-top:14px}
 .slots-desc{margin-top:12px}
 .slots{margin-top:16px}
 video.mascara{margin-top:0}
@@ -541,6 +538,30 @@ video.mascara{margin-top:0}
   border-radius:999px;padding:10px 24px;font-family:inherit;font-size:13.5px;
   font-weight:650;line-height:1.2;cursor:pointer;height:36px;padding-top:0;padding-bottom:0}
 .apagar-resultado:hover:not(:disabled){border-color:var(--err);color:var(--err)}
+
+
+.foto-controles,.controles-padrao{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:16px}
+.foto-controles-esq,.controles-esq{display:grid;grid-template-rows:repeat(3,156px);gap:16px;min-width:0}
+.controles-esq.dois{grid-template-rows:repeat(2,156px)}
+.foto-controles-esq .foto-controle,.controles-esq .controle-card{height:156px;box-sizing:border-box;overflow:hidden}
+.controle-card{border:1px solid var(--borda);border-radius:18px;padding:14px;min-width:0}
+.controle-card h2{margin-bottom:12px;line-height:20px;height:20px}
+.controle-card .segmentado{max-width:none}
+.foto-prompt-card,.prompt-card{display:flex;flex-direction:column}
+.foto-prompt-topo,.prompt-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;height:20px;margin-bottom:12px}
+.foto-prompt-topo h2,.prompt-topo h2{margin:0}
+.foto-prompt-topo .seed-check,.prompt-topo .seed-check{white-space:nowrap}
+.foto-prompt-topo h2 label,.prompt-topo h2 label{margin:0;height:auto;line-height:20px;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}
+#foto-prompt,.prompt-card textarea{flex:1;height:auto;min-height:0;width:100%;box-sizing:border-box;resize:none}
+.foto-explicacao,.explicacao-padrao{border:1px solid var(--borda);border-radius:18px;padding:14px;min-width:0;box-sizing:border-box;overflow:hidden}
+.foto-explicacao h2,.explicacao-padrao h2{margin-bottom:12px}
+.foto-explicacao p,.explicacao-padrao p{color:var(--mut);font-size:13.5px;line-height:20px;margin:0 0 14px}
+.foto-explicacao h3,.explicacao-padrao h3{font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:13px;line-height:18px;height:18px;margin:0 0 10px;color:var(--acc)}
+.foto-explicacao ol,.explicacao-padrao ol{margin:0;padding-left:22px;color:var(--mut);font-size:13.5px;line-height:20px}
+.foto-explicacao li,.explicacao-padrao li{margin:0 0 8px;padding-left:2px}
+.foto-explicacao li b,.explicacao-padrao li b{color:var(--txt)}
+.seed-card .seed-check{font-size:14px}
+@media(max-width:720px){.foto-controles,.controles-padrao{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -620,6 +641,7 @@ video.mascara{margin-top:0}
       </div>
     </div>
     <div class="foto-controles">
+    <div class="foto-controles-esq">
     <div class="foto-controle">
       <h2>Chave</h2>
       <div class="segmentado" role="group" aria-label="Trocar pessoa ou fundo">
@@ -637,10 +659,29 @@ video.mascara{margin-top:0}
       </div>
       <p class="modo-desc" id="foto-res-desc">640 é o equilíbrio entre detalhe e tempo.</p>
     </div>
+    <div class="foto-controle foto-prompt-card">
+      <div class="foto-prompt-topo">
+        <h2><label for="foto-prompt">Prompt</label></h2>
+        <label class="seed-check" for="foto-seed-fixa"><input type="checkbox" id="foto-seed-fixa"> Seed fixa</label>
+      </div>
+      <textarea id="foto-prompt" placeholder="Deixe vazio para usar o prompt padrão"></textarea>
     </div>
-    <div class="seed-linha"><label class="seed-check" for="foto-seed-fixa"><input type="checkbox" id="foto-seed-fixa"> Seed fixa</label></div>
-    <label for="foto-prompt">Prompt</label>
-    <textarea id="foto-prompt" style="min-height:96px" placeholder="Deixe vazio para usar o prompt padrão"></textarea>
+    </div>
+    <aside class="foto-explicacao" aria-label="Como funciona a aba Foto">
+      <h2>Como funciona</h2>
+      <p>Troque a pessoa de qualquer foto pelo seu personagem, mantendo pose, roupa e cenário. Também é possível trocar apenas o fundo, sem mexer na pessoa.</p>
+      <h3>Passo a passo</h3>
+      <ol>
+        <li><b>Suba a cena:</b> a foto original onde o personagem vai entrar.</li>
+        <li><b>Suba a identidade:</b> a foto do rosto do seu personagem.</li>
+        <li><b>Corpo (opcional):</b> uma foto de corpo ajuda a manter as proporções.</li>
+        <li><b>Escolha a chave:</b> Pessoa troca quem está na foto; Fundo troca só o cenário.</li>
+        <li><b>Escolha a resolução:</b> maior demora mais e entrega mais detalhe.</li>
+        <li><b>Prompt (opcional):</b> deixe vazio para usar o padrão, ou descreva um ajuste.</li>
+        <li><b>Gere:</b> clique em Gerar foto e baixe o resultado.</li>
+      </ol>
+    </aside>
+    </div>
     <div class="foto-acoes">
       <button type="button" id="foto-gerar">Gerar foto</button>
       <button type="button" class="nova-imagem" id="foto-nova-imagem">Gerar nova imagem</button>
@@ -694,16 +735,34 @@ video.mascara{margin-top:0}
       </div>
     </div>
     </div>
-    <div class="seed-linha"><label class="seed-check" for="inpaint-seed-fixa"><input type="checkbox" id="inpaint-seed-fixa"> Seed fixa</label></div>
-    <div class="prompts-linha">
-      <div>
-        <label for="inpaint-prompt">Prompt positivo (o que entra na área pintada)</label>
-        <textarea id="inpaint-prompt" style="min-height:72px" placeholder="Deixe vazio para usar o prompt padrão"></textarea>
+    <div class="controles-padrao">
+    <div class="controles-esq dois">
+    <div class="controle-card prompt-card">
+      <div class="prompt-topo">
+        <h2><label for="inpaint-prompt">Prompt positivo</label></h2>
+        <label class="seed-check" for="inpaint-seed-fixa"><input type="checkbox" id="inpaint-seed-fixa"> Seed fixa</label>
       </div>
-      <div>
-        <label for="inpaint-negativo">Prompt negativo</label>
-        <textarea id="inpaint-negativo" style="min-height:72px" placeholder="Deixe vazio para usar o negativo padrão"></textarea>
+      <textarea id="inpaint-prompt" placeholder="O que entra na área pintada. Vazio usa o padrão."></textarea>
+    </div>
+    <div class="controle-card prompt-card">
+      <div class="prompt-topo">
+        <h2><label for="inpaint-negativo">Prompt negativo</label></h2>
       </div>
+      <textarea id="inpaint-negativo" placeholder="O que não deve aparecer. Vazio usa o padrão."></textarea>
+    </div>
+    </div>
+    <aside class="explicacao-padrao" aria-label="Como funciona a aba Inpaint">
+      <h2>Como funciona</h2>
+      <p>Pinte a área que deseja mudar e descreva o resultado. Só a parte pintada é refeita, o resto da foto permanece intacto.</p>
+      <h3>Passo a passo</h3>
+      <ol>
+        <li><b>Suba a foto</b> e clique nela para abrir a pintura.</li>
+        <li><b>Pinte a área</b> que deve mudar e clique em Salvar.</li>
+        <li><b>Descreva o resultado</b> no prompt positivo.</li>
+        <li><b>Gere</b> e compare as 4 opções geradas.</li>
+        <li><b>Escolha a melhor</b> e baixe ou use em outra aba.</li>
+      </ol>
+    </aside>
     </div>
     <div class="inpaint-acoes">
       <button type="button" id="inpaint-gerar">Gerar inpaint</button>
@@ -767,9 +826,14 @@ video.mascara{margin-top:0}
       </div>
     </div>
     </div>
-    <div class="seed-linha"><label class="seed-check" for="flow-seed-fixa"><input type="checkbox" id="flow-seed-fixa"> Seed fixa</label></div>
-    <div class="flow-controles" style="grid-template-columns:1fr">
-    <div class="foto-controle">
+    <div class="controles-padrao">
+    <div class="controles-esq dois">
+    <div class="controle-card seed-card">
+      <h2>Seed</h2>
+      <label class="seed-check" for="flow-seed-fixa"><input type="checkbox" id="flow-seed-fixa"> Seed fixa</label>
+      <p class="modo-desc">Marcado, repete a mesma seed nas próximas gerações. Desmarcado, sorteia uma nova a cada vez. A seed usada aparece no resultado.</p>
+    </div>
+    <div class="controle-card">
       <h2>Explícito</h2>
       <div class="segmentado" role="group" aria-label="Modo explícito">
         <button type="button" class="flow-btn ativo" data-flow-explicito="true" aria-pressed="true">Ligado</button>
@@ -777,6 +841,19 @@ video.mascara{margin-top:0}
       </div>
       <p class="modo-desc" id="flow-modo-desc">Ligado: cobre primeiro com cropped preto + short de lycra, depois monta máscara, guia e prompt sobre a imagem coberta.</p>
     </div>
+    </div>
+    <aside class="explicacao-padrao" aria-label="Como funciona a aba Foto Flow">
+      <h2>Como funciona</h2>
+      <p>Prepare uma imagem para gerar no Flow com segurança. O sistema cobre o que precisa ser coberto e entrega tudo pronto para usar.</p>
+      <h3>Passo a passo</h3>
+      <ol>
+        <li><b>Suba o frame</b> que vai virar máscara, guia e prompt.</li>
+        <li><b>Explícito ligado</b> cobre a imagem antes de preparar.</li>
+        <li><b>Gere</b> e confira a imagem, a máscara e a guia.</li>
+        <li><b>Baixe os arquivos</b> e copie o prompt gerado.</li>
+        <li><b>Use no Flow</b> junto com as fotos do personagem.</li>
+      </ol>
+    </aside>
     </div>
     <div class="flow-acoes">
       <button type="button" id="flow-gerar">Gerar Foto Flow</button>
@@ -799,15 +876,6 @@ video.mascara{margin-top:0}
       </div>
       <input type="file" id="video" accept="video/*" class="oculto">
       <p class="info-arquivo" id="video-info"></p>
-      <div class="resolucao-bloco">
-        <h2>Resolução</h2>
-        <div class="segmentado" role="group" aria-label="Resolução de geração">
-          <button type="button" class="res-btn" data-resolucao="baixa" aria-pressed="false">352p</button>
-          <button type="button" class="res-btn ativo" data-resolucao="media" aria-pressed="true">512p</button>
-          <button type="button" class="res-btn" data-resolucao="alta" aria-pressed="false">640p</button>
-        </div>
-        <p class="modo-desc" id="res-desc">Equilíbrio entre qualidade e tempo para a geração final.</p>
-      </div>
     </section>
 
     <section class="upload">
@@ -821,25 +889,56 @@ video.mascara{margin-top:0}
       </div>
       <input type="file" id="referencia" accept="image/*" class="oculto">
       <p class="aviso-ref">⚠️ Resultado melhor com a modelo já dentro do fundo original do vídeo.</p>
-      <div class="modo-bloco">
-        <h2>Modo</h2>
-        <div class="segmentado" role="group" aria-label="Modo de geração">
-          <button type="button" class="modo-btn ativo" data-replace="true" aria-pressed="true">Replacement</button>
-          <button type="button" class="modo-btn" data-replace="false" aria-pressed="false">Animation</button>
-        </div>
-        <p class="modo-desc" id="modo-desc">Troca a pessoa e mantém o fundo original do vídeo.</p>
-      </div>
     </section>
 
   </div>
 
   <section class="painel">
-    <div class="seed-linha"><label class="seed-check" for="seed-fixa"><input type="checkbox" id="seed-fixa"> Seed fixa</label></div>
-    <label for="prompt">Prompt positivo (opcional — ex.: clean skin, no tattoos, bare wrists, natural fingers)</label>
-    <textarea id="prompt" placeholder="Deixe vazio para usar o prompt padrão de uma pessoa só"></textarea>
+    <div class="controles-padrao" style="margin-top:0">
+    <div class="controles-esq">
+    <div class="controle-card">
+      <h2>Resolução</h2>
+      <div class="segmentado" role="group" aria-label="Resolução de geração">
+        <button type="button" class="res-btn" data-resolucao="baixa" aria-pressed="false">352p</button>
+        <button type="button" class="res-btn ativo" data-resolucao="media" aria-pressed="true">512p</button>
+        <button type="button" class="res-btn" data-resolucao="alta" aria-pressed="false">640p</button>
+      </div>
+      <p class="modo-desc" id="res-desc">Equilíbrio entre qualidade e tempo para a geração final.</p>
+    </div>
+    <div class="controle-card">
+      <h2>Modo</h2>
+      <div class="segmentado" role="group" aria-label="Modo de geração">
+        <button type="button" class="modo-btn ativo" data-replace="true" aria-pressed="true">Replacement</button>
+        <button type="button" class="modo-btn" data-replace="false" aria-pressed="false">Animation</button>
+      </div>
+      <p class="modo-desc" id="modo-desc">Troca a pessoa e mantém o fundo original do vídeo.</p>
+    </div>
+    <div class="controle-card prompt-card">
+      <div class="prompt-topo">
+        <h2><label for="prompt">Prompt</label></h2>
+        <label class="seed-check" for="seed-fixa"><input type="checkbox" id="seed-fixa"> Seed fixa</label>
+      </div>
+      <textarea id="prompt" placeholder="Opcional. Vazio usa o padrão de uma pessoa só."></textarea>
+    </div>
+    </div>
+    <aside class="explicacao-padrao" aria-label="Como funciona a aba Vídeo">
+      <h2>Como funciona</h2>
+      <p>Troque a pessoa de um vídeo pelo seu personagem, copiando movimento, pose e cenário do original. Confira a máscara antes de gerar e acompanhe o progresso segmento a segmento.</p>
+      <h3>Passo a passo</h3>
+      <ol>
+        <li><b>Suba o vídeo original,</b> com o movimento que será copiado.</li>
+        <li><b>Suba a foto do personagem</b> que vai entrar no vídeo.</li>
+        <li><b>Escolha a resolução:</b> 352p testa rápido, 512p é o equilíbrio.</li>
+        <li><b>Escolha o modo:</b> Replacement mantém o fundo original.</li>
+        <li><b>Prompt (opcional):</b> deixe vazio para usar o padrão.</li>
+        <li><b>Confira a máscara</b> com o Check Mask antes de gerar.</li>
+        <li><b>Gere o vídeo</b> e acompanhe cada segmento até o fim.</li>
+      </ol>
+    </aside>
+    </div>
     <div class="video-acoes">
-      <button id="check-mask" type="button" disabled>Check mask</button>
       <button id="gerar" type="button">Gerar Vídeo</button>
+      <button id="check-mask" type="button" disabled>Check Mask</button>
     </div>
   </section>
 
@@ -877,11 +976,12 @@ video.mascara{margin-top:0}
       <h2>Margem da máscara</h2>
       <div class="segmentado" role="group" aria-label="Margem da máscara">
         <button type="button" class="margem-btn" data-margem="apertada" aria-pressed="false">Apertada</button>
-        <button type="button" class="margem-btn ativo" data-margem="normal" aria-pressed="true">Normal</button>
-        <button type="button" class="margem-btn" data-margem="folgada" aria-pressed="false">Folgada</button>
+        <button type="button" class="margem-btn" data-margem="normal" aria-pressed="false">Normal</button>
+        <button type="button" class="margem-btn ativo" data-margem="folgada" aria-pressed="true">Folgada</button>
       </div>
       <p class="modo-desc" id="margem-desc"></p>
     </div>
+    <div id="mask-msg"></div>
     <div class="mask-acoes">
       <button type="button" class="principal oculto" id="mask-reconferir">Conferir de novo</button>
       <button type="button" class="principal" id="mask-gerar">Ficou bom, gerar</button>
@@ -894,7 +994,6 @@ video.mascara{margin-top:0}
     <p id="job-msg"></p>
     <video class="resultado oculto" id="resultado" controls playsinline></video>
     <p id="downloads"></p>
-    <button type="button" class="novo-video oculto" id="novo-video">Gerar novo video</button>
   </section>
   </div>
   </div>
@@ -985,9 +1084,10 @@ let ultimoJobId = null;
 let jobIgnoradoId = null;
 let videoToken = 0;
 let temRef = false;
-let margem = 'normal';
+let margem = 'folgada';
 let margemExibida = null;
 let checkRodando = false;
+let videoGerado = false;
 let checkAtualId = null;
 let checkIgnoradoId = null;
 let maskFrames = 0, maskFrame = 0, maskTocando = false;
@@ -1146,7 +1246,9 @@ function atualizarBarra(){
   const p = plano(duracao), btn = $('gerar'), resumo = $('resumo');
   $('parar').classList.toggle('oculto', !jobRodando && !checkRodando && !fotoRodando && !flowRodando && !inpaintRodando);
   if(!jobRodando && !checkRodando && !fotoRodando && !flowRodando && !inpaintRodando){ $('parar').disabled=false; $('parar').textContent='Parar geração'; }
-  $('check-mask').disabled = jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando || !duracao || !temRef;
+  const algumaGeracaoVideo = jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando;
+  $('check-mask').disabled = algumaGeracaoVideo || (!videoGerado && (!duracao || !temRef));
+  $('check-mask').classList.toggle('nova-imagem', videoGerado && !checkRodando);
   $('foto-gerar').disabled = fotoRodando || jobRodando || checkRodando || flowRodando || inpaintRodando;
   $('flow-gerar').disabled = flowRodando || fotoRodando || jobRodando || checkRodando || inpaintRodando;
   $('inpaint-gerar').disabled = inpaintRodando || flowRodando || fotoRodando || jobRodando || checkRodando;
@@ -1156,7 +1258,7 @@ function atualizarBarra(){
   $('inpaint-gerar').textContent = inpaintRodando ? 'Gerando inpaint…' : 'Gerar inpaint';
   $('flow-gerar').textContent = flowRodando ? 'Gerando Foto Flow…' : 'Gerar Foto Flow';
   $('foto-gerar').textContent = fotoRodando ? 'Gerando foto…' : 'Gerar foto';
-  $('check-mask').textContent = checkRodando ? 'Conferindo…' : 'Check mask';
+  $('check-mask').textContent = checkRodando ? 'Conferindo…' : (videoGerado ? 'Gerar Novo Vídeo' : 'Check Mask');
   if(inpaintRodando){
     resumo.textContent = 'Inpaint: gerando as opções da área pintada…';
   } else if(flowRodando){
@@ -1288,6 +1390,7 @@ function limparInput(id){
   try{ input.files=[]; }catch(_){}
 }
 function removerVideo(){
+  videoGerado = false;
   videoToken++;
   limparInput('video');
   const v=$('prev-video');
@@ -1301,6 +1404,7 @@ function removerVideo(){
   atualizarBarra();
 }
 function removerRef(){
+  videoGerado = false;
   limparInput('referencia');
   const img=$('prev-ref'); img.src=''; img.classList.add('oculto');
   $('dica-ref').classList.remove('oculto'); $('icone-ref').classList.remove('oculto');
@@ -1323,47 +1427,27 @@ function limparResultado(){
   if(v.pause) v.pause();
   v.src=''; v.classList.add('oculto');
   $('downloads').innerHTML='';
-  $('novo-video').classList.add('oculto');
 }
 function gerarNovoVideo(){
-  if(jobRodando) return;
+  if(jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando) return;
   jobIgnoradoId = ultimoJobId || jobAtualId;
   jobAtualId = null; jobRodando = false;
+  videoGerado = false;
   removerVideo(); removerRef();
   $('prompt').value=''; limparSeed('seed-fixa');
   definirModo(true);
   definirResolucao('media');
-  definirMargem('normal'); margemExibida = null;
+  definirMargem('folgada'); margemExibida = null;
   checkIgnoradoId = checkAtualId; checkAtualId = null;
-  fotoIgnoradaId = fotoAtualId; fotoAtualId = null; fotoImagemAtual = null;
-  ['cena','identidade','corpo','novo-fundo'].forEach(removerFotoUpload);
-  $('foto-prompt').value=''; limparSeed('foto-seed-fixa'); $('foto-msg').innerHTML='';
-  definirFotoModo(false);
-  definirFotoResolucao(640);
-  $('foto-resultado-bloco').classList.add('oculto');
-  flowIgnoradaId = flowAtualId; flowAtualId = null; flowImagemAtual = null;
-  removerFlowUpload();
-  limparSeed('flow-seed-fixa'); $('flow-msg').innerHTML='';
-  $('flow-prompt').value='';
-  $('flow-resultado-bloco').classList.add('aguardando');
-  definirFlowExplicito(true);
-  inpaintIgnoradoId = inpaintAtualId; inpaintAtualId = null; inpaintImagemAtual = null;
-  removerInpaintUpload();
-  $('inpaint-prompt').value=''; $('inpaint-negativo').value='';
-  limparSeed('inpaint-seed-fixa'); $('inpaint-msg').innerHTML='';
-  $('inpaint-resultados').innerHTML='';
-  $('inpaint-resultado-bloco').classList.add('aguardando');
-  $('inpaint-resultado-bloco').classList.remove('pintada');
-  definirFotoModo(false);
   $('mask-card').classList.add('oculto');
   $('msg').innerHTML='';
   limparResultado();
   progressoAtual=null;
   $('progresso').classList.add('oculto');
-  definirAba('foto');
+  definirAba('video');
+  atualizarBarra();
   if(typeof window!=='undefined' && window.scrollTo) window.scrollTo({top:0,behavior:'smooth'});
 }
-$('novo-video').addEventListener('click', gerarNovoVideo);
 
 
 function renderProgresso(job){
@@ -1396,19 +1480,22 @@ function tickProgresso(){
 setInterval(tickProgresso, 1000);
 
 
+let statusSeq = 0;
 async function status(){
+  const seq = ++statusSeq;
   try{
     const s = await (await fetch('/api/status')).json();
+    if(seq !== statusSeq) return;
     const online = !!(s.comfyui && s.comfyui.online);
     $('comfy-ponto').className = 'ponto ' + (online?'on':'off');
     $('comfy-txt').textContent = online ? 'ComfyUI' : 'ComfyUI offline';
     $('comfy-status').title = online ? 'ComfyUI online'
       : 'ComfyUI offline — abra o ComfyUI e deixe ele rodando';
-    mostrarJob(s.job);
-    mostrarCheck(s.check);
-    mostrarFoto(s.foto);
-    mostrarInpaint(s.inpaint);
-    mostrarFlow(s.flow);
+
+    [()=>mostrarJob(s.job), ()=>mostrarCheck(s.check),
+     ()=>mostrarFoto(s.foto), ()=>mostrarInpaint(s.inpaint),
+     ()=>mostrarFlow(s.flow)].forEach(fn=>{ try{ fn(); }catch(e){} });
+    atualizarBarra();
   }catch(e){
     $('comfy-ponto').className='ponto off';
     $('comfy-txt').textContent='ComfyUI offline';
@@ -1453,13 +1540,13 @@ function mostrarJob(job){
     $('downloads').innerHTML = job.segmentos.map((s,i)=>
       `<a class="dl" href="/${escapar(s)}" download>⬇ Baixar SEG${sel[i]||i+1}</a>`).join(' &nbsp;·&nbsp; ');
   }
-  $('novo-video').classList.toggle('oculto', jobRodando || !['pronto','erro','cancelado'].includes(job.status));
+  videoGerado = job.status==='pronto' && !jobRodando;
   atualizarBarra();
 }
 
 
 function definirMargem(nova){
-  margem = MARGENS[nova] ? nova : 'normal';
+  margem = MARGENS[nova] ? nova : 'folgada';
   document.querySelectorAll('.margem-btn').forEach(b=>{
     const ativo = b.dataset.margem === margem;
     b.classList.toggle('ativo', ativo);
@@ -1502,15 +1589,17 @@ async function iniciarCheck(){
   }
   atualizarBarra(); status();
 }
-$('check-mask').addEventListener('click', iniciarCheck);
+$('check-mask').addEventListener('click', ()=>{ if(videoGerado) gerarNovoVideo(); else iniciarCheck(); });
 $('mask-reconferir').addEventListener('click', iniciarCheck);
 $('mask-voltar').addEventListener('click', ()=>{
   checkIgnoradoId = checkAtualId;
+  checkRodando = false;
   $('mask-card').classList.add('oculto');
+  atualizarBarra();
   const v=$('mask-video'); if(v.pause) v.pause(); maskTocando=false;
   $('mask-play').textContent='Play';
 });
-$('mask-gerar').addEventListener('click', ()=>{ $('gerar').click(); });
+$('mask-gerar').addEventListener('click', ()=>{ gerarVideo(); });
 
 function maskContador(){
   const p = plano(duracao);
@@ -1572,7 +1661,7 @@ function mostrarCheck(check){
   }
   if(check.id && check.id===checkIgnoradoId) return;
   if(check.status==='pronto' && check.video){
-    margemExibida = check.margem || 'normal';
+    margemExibida = check.margem || 'folgada';
     if(check.frames) maskFrames = check.frames;
     const v=$('mask-video');
     if(!v.src.endsWith(check.video)){
@@ -1606,11 +1695,27 @@ $('parar').addEventListener('click', async ()=>{
 });
 
 
-$('gerar').addEventListener('click', async ()=>{
+function avisoVideo(html){
+  $('msg').innerHTML = html;
+  const mm = $('mask-msg'); if(mm) mm.innerHTML = html;
+}
+let gerandoEnvio = false;
+async function gerarVideo(){
+  if(gerandoEnvio) return;
+  
+  await status();
+  const travado = jobRodando ? 'uma geração de vídeo'
+    : checkRodando ? 'o Check Mask'
+    : fotoRodando ? 'a foto' : flowRodando ? 'a Foto Flow'
+    : inpaintRodando ? 'o Inpaint' : null;
+  if(travado){
+    avisoVideo(`<div class="erro">Ainda há ${travado} em andamento no servidor. Espere terminar ou clique em Parar geração.</div>`);
+    return;
+  }
   const video=$('video').files[0], ref=arquivoRef();
-  if(!video||!ref){ $('msg').innerHTML='<div class="erro">Escolha o vídeo original e a foto da personagem.</div>'; return; }
-  if(!duracao){ $('msg').innerHTML='<div class="erro">Ainda não detectei a duração do vídeo. Espere a prévia carregar.</div>'; return; }
-  if(selecionados.size===0){ $('msg').innerHTML='<div class="erro">Selecione pelo menos um segmento (clique num card).</div>'; return; }
+  if(!video||!ref){ avisoVideo('<div class="erro">Escolha o vídeo original e a foto da personagem.</div>'); return; }
+  if(!duracao){ avisoVideo('<div class="erro">Ainda não detectei a duração do vídeo. Espere a prévia carregar.</div>'); return; }
+  if(selecionados.size===0){ avisoVideo('<div class="erro">Selecione pelo menos um segmento (clique num card).</div>'); return; }
   const fd=new FormData();
   fd.append('video',video); fd.append('referencia',ref);
   fd.append('prompt',$('prompt').value); fd.append('seed',seedValor('seed-fixa'));
@@ -1619,17 +1724,31 @@ $('gerar').addEventListener('click', async ()=>{
   fd.append('margem', margem);
   fd.append('duracao',String(duracao));
   fd.append('selected_segments', JSON.stringify([...selecionados].sort((a,b)=>a-b)));
-  $('msg').innerHTML='';
-  const r=await fetch('/api/gerar',{method:'POST',body:fd});
-  const d=await r.json();
-  if(!r.ok){
-    $('msg').innerHTML=`<div class="erro">${escapar(d.erro||'Erro ao iniciar.')}</div>`;
-  } else {
-    jobAtualId = d.job_id;
-    slotsModo = 'job';
+  avisoVideo('<div class="ok">Enviando o vídeo e iniciando a geração…</div>');
+  gerandoEnvio = true;
+  $('gerar').disabled = true; $('gerar').textContent = 'Gerando vídeo…';
+  $('mask-gerar').disabled = true;
+  try{
+    const r=await fetch('/api/gerar',{method:'POST',body:fd});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){
+      avisoVideo(`<div class="erro">${escapar(d.erro||'Erro ao iniciar a geração.')}</div>`);
+    } else {
+      jobAtualId = d.job_id;
+      videoGerado = false;
+      slotsModo = 'job';
+      jobRodando = true;
+      avisoVideo('<div class="ok">Geração iniciada. Acompanhe na barra de progresso.</div>');
+    }
+  }catch(e){
+    avisoVideo('<div class="erro">Não consegui falar com o servidor do @arisfodeles para gerar. Confira se ele continua aberto e tente de novo.</div>');
   }
+  gerandoEnvio = false;
+  $('mask-gerar').disabled = false;
+  atualizarBarra();
   status();
-});
+}
+$('gerar').addEventListener('click', ()=>{ gerarVideo(); });
 
 
 

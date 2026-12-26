@@ -13,7 +13,8 @@ Ela NÃO substitui o ComfyUI: quem gera continua sendo o seu workflow
 SCAIL-2, na sua placa. A interface só conversa com ele pela API local
 (http://127.0.0.1:8188), igual ao OpenJutsu.
 
-O seu workflow já vem EMBUTIDO no pacote (feito a partir do arquivo original) e NÃO precisa ficar aberto na
+O seu workflow já vem EMBUTIDO no pacote (@arisfodeles-workflow-embutido.json, feito a
+partir do arquivo que você mandou) e NÃO precisa ficar aberto na
 tela do ComfyUI: o @arisfodeles manda o grafo direto pela API. Só o
 ComfyUI precisa estar rodando.
 
@@ -122,8 +123,8 @@ USO NO DIA A DIA
    "Seed fixa": desmarcado = aleatória a cada geração; marcado, a
    seed fica travada internamente (sem campo nenhum) a partir da
    primeira geração, até desmarcar.
-4. (Opcional, recomendado) Antes de gerar, aperte "Check mask" (no
-   bloco da aba Vídeo, abaixo do prompt, ao lado do botão
+4. (Opcional, recomendado) Antes de gerar, aperte "Check Mask" (no
+   bloco da aba Vídeo, abaixo do prompt, ao lado direito do botão
    "Gerar Vídeo"): ele roda só o rastreamento SAM3 do vídeo
    inteiro, sem gerar nada (leva bem menos que gerar). O resultado é
    o painel "Conferir a máscara", com dois vídeos lado a lado: à
@@ -132,15 +133,31 @@ USO NO DIA A DIA
    para ir frame a frame (botões ◀ Play/Pause ▶ e o contador mostram
    frame, tempo e segmento). Se aparecer uma segunda figura na
    máscara, a geração pode duplicar a modelo — confira antes de
-   gastar a geração. A margem da máscara pode ser Apertada (encolhe
-   20px, mantém mais fundo), Normal (como está) ou Folgada (cresce
-   20px, mais espaço para uma personagem maior): trocar a margem
+   gastar a geração. Antes da margem, a máscara é limpa
+   automaticamente: buracos internos, falhas e faixas que cortam a
+   máscara (mão em primeiro plano furada, por exemplo) são fechados,
+   sem engordar a máscara. A margem da máscara pode ser Apertada
+   (encolhe 20px, mantém mais fundo), Normal (como está) ou Folgada
+   (cresce 20px, mais espaço para uma personagem maior) — Folgada é
+   o padrão no Check Mask e na geração: trocar a margem
    mostra "Conferir de novo" para ver o efeito, e a margem escolhida
-   vale de verdade na geração. O check rastreia o vídeo inteiro de
+   vale de verdade na geração. No modo Replacement, o resultado
+   final é composto sobre os frames originais fora da pessoa: a
+   faixa que a margem Folgada cobre sobre lençol, sofá ou cenário
+   volta a ser o cenário original, sem área preta chapada onde a
+   referência não tem corpo. E fragmentos pretos quase puros dentro
+   da pessoa que não existiam no vídeo original (mão em primeiro
+   plano, lençol preto com bolinhas, legenda comida) são reparados
+   automaticamente a partir do frame original correspondente, nos
+   dois modos; roupa ou sombra que já era preta no original não é
+   tocada. O check rastreia o vídeo inteiro de
    uma vez e a geração rastreia por segmento, então os dois podem
-   diferir um pouco. "Ficou bom, gerar" dispara a geração normal;
-   "Voltar" fecha o painel. O botão "Parar geração" também para um
-   Check mask em andamento, sem fechar o ComfyUI.
+   diferir um pouco. "Ficou bom, gerar" dispara a geração normal
+   direto do painel (sem precisar atualizar a página); se algo
+   ainda estiver rodando no servidor, o aviso aparece no próprio
+   painel da máscara. "Voltar" fecha o painel e o "Gerar Vídeo"
+   continua funcionando normalmente. O botão "Parar geração" também para um
+   Check Mask em andamento, sem fechar o ComfyUI.
 5. Aperte o botão "Gerar Vídeo" dentro do bloco da aba Vídeo,
    abaixo do prompt (o resumo no rodapé discreto mostra quantos
    segmentos vão gerar e o tempo estimado) e espere. Durante a geração, o rodapé mostra a BARRA DE PROGRESSO: percentual, etapa
@@ -163,9 +180,10 @@ USO NO DIA A DIA
 7. Para trocar um arquivo já escolhido, clique no ícone de lixeira
    no canto da prévia (vídeo ou foto): remove o arquivo, os cards de
    segmento somem (no caso do vídeo) e dá para subir outro na hora.
-   Ao terminar uma geração, o botão "Gerar novo video" no resultado
-   limpa tudo (uploads, cards, prompt/seed/modo e resultado) e volta
-   para a aba Foto, para começar outro ciclo do zero.
+   Ao terminar uma geração, o botão "Check Mask" muda para
+   "Gerar Novo Vídeo": ele limpa a aba Vídeo (uploads, cards,
+   prompt/seed/modo/resolução e resultado) para começar outro ciclo
+   do zero, e o botão volta a ser "Check Mask".
 
 TROCAR PESSOA NA FOTO (QWEN-IMAGE 2.1)
 --------------------------------------
@@ -193,7 +211,9 @@ abaixo, resolvida num clique).
    (Pessoa ou Fundo); preenchendo, vale o seu texto, e trocar a
    chave nao apaga o que voce escreveu. Sem a foto de corpo, o
    padrao se ajusta sozinho para nao citar a imagem 3.
-3. Chave e Resolucao ficam lado a lado. Resolucao da foto
+3. Abaixo dos uploads, a esquerda ficam empilhados Chave,
+   Resolucao e Prompt (os tres do mesmo tamanho); a direita
+   fica a explicacao da aba com o passo a passo. Resolucao da foto
    (512 / 640 / 768, padrao 640): 512 valida rapido, 640 e o
    equilibrio, 768 tem mais detalhe e demora mais.
 4. Checkbox "Seed fixa" acima do prompt: desmarcado = aleatoria;
@@ -209,7 +229,7 @@ qwen-image-2.1-Q4_K_M.gguf, qwen3vl_8b_w4a8.safetensors e
 qwen_image_2.1_vae_bf16.safetensors nas pastas de sempre. Nao
 precisa de nenhum modelo de ControlNet. Se faltar algum, a tela
 nomeia exatamente o que falta em vez de erro generico.
-O workflow da foto tambem vem embutido (workflow-qwen.json, do seu
+O workflow da foto tambem vem embutido (@arisfodeles-workflow-qwen.json, do seu
 QWEN-IMAGE-21-PESSOA-OU-FUNDO.json); nao precisa abrir no ComfyUI.
 Uma coisa por vez: foto, Inpaint, Foto Flow, Check mask e video nao rodam juntos.
 
@@ -250,7 +270,7 @@ seguem livres se faltar algo): checkpoint
 lustifySDXLNSFW_apexINPAINTING.safetensors em models/checkpoints e
 os nos do workflow, incluindo ColorMatchV2 (KJNodes) e
 GrowMask/FeatherMask. Se faltar algum, a tela nomeia exatamente o
-que falta. O workflow vem embutido (workflow-inpaint.json, do
+que falta. O workflow vem embutido (@arisfodeles-workflow-inpaint.json, do
 lara-nsfw-v7-lustify-inpainting corrigido: FeatherMask 8, GrowMask
 16, CFG 4.5). Se a roupa voltar como fantasma, pinte um pouco mais
 alem dela; o ajuste fino continua sendo no workflow solto.
@@ -281,6 +301,10 @@ sem precisar abrir o workflow no ComfyUI.
    frame usado, com Explícito desligado), mascara, guia composta e
    prompt-flow.txt (visualizar, copiar com um clique e baixar).
    Tambem ficam salvos em saidas/flow-<data>/.
+   A cobertura e colada de volta sobre o frame original: fora da
+   pessoa volta o pixel da cena (sofa/cenario intactos) e a regiao
+   da pessoa e repintada por inteiro, sem sobrar preto de mascara
+   nem borda serrilhada.
    Como usar no Flow: cena vestida = guia composta. Cena explicita
    coberta = mascara sozinha se a composta censurar. Junto vao a
    identidade (01), um corpo (02 ou 02b) e o texto do prompt-flow.txt.
@@ -297,7 +321,7 @@ ControlNet controlnet-canny-sdxl-xinsir.safetensors, detector
 segm/person_yolov8m-seg.pt e detectores DWPose yolox_l.onnx e
 dw-ll_ucoco_384_bs5.torchscript.pt. Se faltar algum, a tela nomeia
 exatamente o que falta. O workflow vem embutido
-(workflow-foto-flow.json, do MASCARA-E-PROMPT-FLOW v9); o
+(@arisfodeles-workflow-foto-flow.json, do MASCARA-E-PROMPT-FLOW v9); o
 prompt-flow.txt e montado pelo servidor a partir do historico do
 ComfyUI, sem salvar em pasta fixa.
 
@@ -357,6 +381,13 @@ uploads, pintura, prompts e seed ficam. Ao lado do botao Gerar,
 resultado, prompts e Seed fixa desmarcada) para comecar do zero.
 A aba Inpaint esta desativada por enquanto: aparece cinza no menu
 e nao e clicavel; Foto, Foto Flow e Video funcionam normalmente.
+
+PADRAO DAS ABAS
+---------------
+Todas as abas seguem o mesmo desenho: abaixo dos uploads, os
+controles ficam empilhados a esquerda em cartoes do mesmo
+tamanho e, a direita, o bloco "Como funciona" explica a funcao
+da aba com o passo a passo de uso.
 
 SE DER ERRO
 -----------
