@@ -248,53 +248,6 @@
   #flow-usar-cena:hover:not(:disabled),#flow-copiar:hover:not(:disabled){background:var(--acc2)}
   #flow-usar-cena:disabled,#flow-copiar:disabled{opacity:.45;cursor:not-allowed}
   
-  .inpaint-upload{max-width:520px}
-  .inpaint-upload .drop{min-height:190px}
-  .inpaint-upload h3{font-size:13px;margin:0 0 8px;font-weight:650}
-  .inpaint-palco{position:relative;max-width:640px;margin:0 auto;line-height:0}
-  .inpaint-palco img{width:100%;border-radius:18px}
-  #inpaint-canvas{position:absolute;inset:0;width:100%;height:100%;
-         border-radius:18px;cursor:none;touch-action:none}
-  
-  #inpaint-cursor{position:absolute;left:0;top:0;border-radius:50%;
-         border:1.5px solid var(--acc);box-shadow:0 0 0 1px rgba(0,0,0,.75),
-         inset 0 0 0 1px rgba(0,0,0,.45);pointer-events:none;z-index:2;
-         transform:translate(-50%,-50%);display:none}
-  #inpaint-cursor.borracha{border-color:#fff;border-style:dashed}
-  .inpaint-ferramentas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
-         margin-top:14px}
-  .inpaint-ferramentas .segmentado{flex:0 1 300px}
-  .inpaint-btn{flex:1;background:transparent;color:var(--mut);border:0;
-         border-radius:999px;padding:10px 8px;font-family:inherit;
-         font-size:13.5px;font-weight:650;line-height:1.2;cursor:pointer}
-  .inpaint-btn.ativo{background:var(--acc);color:#111}
-  .inpaint-tamanho{display:flex;align-items:center;gap:10px;color:var(--mut);
-         font-size:12.5px}
-  .inpaint-tamanho input[type=range]{accent-color:var(--acc);width:160px}
-  #inpaint-gerar{background:var(--acc);color:#111;border:0;border-radius:999px;
-         padding:10px 28px;font-family:inherit;font-size:13.5px;font-weight:650;
-         line-height:1.2;cursor:pointer;white-space:nowrap}
-  #inpaint-gerar:hover:not(:disabled){background:var(--acc2)}
-  #inpaint-gerar:disabled{opacity:.45;cursor:not-allowed}
-  .inpaint-resultados{display:grid;grid-template-columns:repeat(4,1fr);
-         gap:14px;margin-top:14px}
-  @media(max-width:720px){.inpaint-resultados{grid-template-columns:1fr 1fr}}
-  .inpaint-resultado{border:1.5px solid var(--borda);border-radius:18px;
-         padding:12px;min-width:0;cursor:pointer}
-  .inpaint-resultado.selecionada{border-color:var(--acc);
-         box-shadow:inset 0 0 0 1px var(--acc)}
-  .inpaint-resultado h3{font-size:13px;margin:0 0 8px;font-weight:650}
-  .inpaint-resultado img{width:100%;max-height:420px;object-fit:contain;
-         border-radius:14px;background:#0f0f16}
-  .inpaint-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
-         margin-top:14px}
-  #inpaint-usar-cena,#inpaint-usar-modelo{background:var(--acc);color:#111;
-         border:0;border-radius:999px;padding:10px 24px;font-family:inherit;
-         font-size:13.5px;font-weight:650;line-height:1.2;cursor:pointer}
-  #inpaint-usar-cena:hover:not(:disabled),
-  #inpaint-usar-modelo:hover:not(:disabled){background:var(--acc2)}
-  #inpaint-usar-cena:disabled,#inpaint-usar-modelo:disabled{opacity:.45;
-         cursor:not-allowed}
 
 
 .drop:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
@@ -315,15 +268,15 @@ header .sub{font-family:Consolas,monospace;text-transform:uppercase;letter-spaci
 .aba-btn.ativo{background:var(--acc);color:#111}
 .bloco-unico{background:#161616;border:1px solid #333;border-radius:12px;padding:22px}
 .painel h2,.upload h2{font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:15px;color:var(--acc)}
-.foto-uploads h3,.inpaint-upload h3,.flow-upload h3{font-family:Consolas,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.foto-uploads h3, .flow-upload h3 {font-family:Consolas,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
 .drop{border:1.5px dashed #444;border-radius:10px;background:#1c1c1c;min-height:230px}
 .drop:hover,.drop.arrastando{border-color:var(--acc);background:#2ECC4012}
 .segmentado{background:#111;border-color:#333;border-radius:10px}
-.foto-btn,.modo-btn,.res-btn,.flow-btn,.inpaint-btn,.margem-btn{border-radius:7px;font-family:Consolas,monospace}
-.foto-btn.ativo,.modo-btn.ativo,.res-btn.ativo,.flow-btn.ativo,.inpaint-btn.ativo,.margem-btn.ativo{background:var(--acc);color:#111}
+.foto-btn, .modo-btn, .res-btn, .flow-btn, .margem-btn {border-radius:7px;font-family:Consolas,monospace}
+.foto-btn.ativo, .modo-btn.ativo, .res-btn.ativo, .flow-btn.ativo, .margem-btn.ativo {background:var(--acc);color:#111}
 label{font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
 input[type=number],textarea{background:#0d0d0d;border-color:#333;border-radius:8px;font-family:Consolas,monospace}
-#foto-gerar,#inpaint-gerar,#flow-gerar,#gerar{background:var(--acc);color:#111;border-radius:8px;padding:15px 32px;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+#foto-gerar, #flow-gerar, #gerar {background:var(--acc);color:#111;border-radius:8px;padding:15px 32px;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
 .barra{background:#0d0d0df5;border-top:3px solid var(--acc)}
 #prog-fill{background:var(--acc)}
 .slot{border-radius:8px;background:#1c1c1c}
@@ -352,7 +305,6 @@ header{border-bottom:0;padding:22px 2px 46px}
 .seed-check{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;
   font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--mut)}
 .seed-check input[type=checkbox]{width:17px;height:17px;accent-color:var(--acc);cursor:pointer;margin:0}
-
 .prompts-linha{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .prompts-linha>div{min-width:0}
 @media(max-width:720px){.prompts-linha{grid-template-columns:1fr}}
@@ -367,41 +319,9 @@ header{border-bottom:0;padding:22px 2px 46px}
 .resultado-placeholder svg{opacity:.45}
 .resultado-lado:not(.aguardando) .resultado-placeholder{display:none}
 .resultado-lado.aguardando>*:not(h2):not(.desc):not(.resultado-placeholder){display:none}
-.comparativo .inpaint-resultados{grid-template-columns:1fr 1fr}
-.comparativo .inpaint-upload,.comparativo .flow-upload{max-width:none}
-
-.inpaint-dica-pintar{color:var(--mut);font-size:12.5px;line-height:1.5;margin:10px 2px 0}
-#inpaint-abrir-popup{margin-top:10px}
-.inpaint-pintada-wrap img{width:100%;max-height:520px;object-fit:contain;
-  border-radius:10px;background:#0d0d0d;display:block}
-.inpaint-pintada-legenda{color:var(--mut);font-size:12.5px;line-height:1.5;margin:10px 2px 0}
+.comparativo .flow-upload {max-width:none}
 .resultado-lado.pintada .resultado-placeholder{display:none}
-.resultado-lado.pintada>*:not(h2):not(.desc):not(.inpaint-pintada-wrap){display:none}
 body.sem-scroll{overflow:hidden}
-.inpaint-popup{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);
-  display:flex;align-items:center;justify-content:center;padding:22px}
-.inpaint-popup-caixa{background:#161616;border:1px solid #333;border-radius:12px;
-  padding:20px;width:min(920px,100%);max-height:calc(100vh - 44px);overflow:auto}
-.inpaint-popup-topo{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.inpaint-popup-topo h3{font-family:Consolas,monospace;text-transform:uppercase;
-  letter-spacing:.08em;font-size:15px;color:var(--acc);margin:0}
-.inpaint-popup-topo p{color:var(--mut);font-size:12.5px;line-height:1.5;margin:0 0 14px}
-#inpaint-popup-fechar{margin-left:auto;flex:none;width:34px;height:34px;border-radius:8px;
-  border:1px solid #333;background:#1c1c1c;color:var(--txt);font-size:17px;cursor:pointer}
-#inpaint-popup-fechar:hover{border-color:var(--acc)}
-.inpaint-popup .inpaint-palco{width:fit-content;max-width:100%;
-  border-radius:10px;overflow:hidden}
-.inpaint-popup .inpaint-palco img{width:auto;height:auto;max-width:100%;
-  max-height:calc(100vh - 300px);display:block;border-radius:10px}
-.inpaint-popup #inpaint-canvas{border-radius:10px}
-.inpaint-popup-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;
-  justify-content:flex-end;margin-top:16px}
-#inpaint-popup-salvar{background:var(--acc);color:#111;border:0;border-radius:8px;
-  padding:13px 34px;font-family:Consolas,monospace;text-transform:uppercase;
-  letter-spacing:.08em;font-weight:800;cursor:pointer}
-#inpaint-popup-salvar:hover{background:var(--acc2)}
-#inpaint-popup-cancelar{border-radius:8px;font-family:Consolas,monospace;
-  text-transform:uppercase;letter-spacing:.06em;padding:12px 22px}
 
 
 :root{--caixa-h:230px;--caixa-gap:16px}
@@ -419,7 +339,7 @@ body.sem-scroll{overflow:hidden}
 .upload .desc,.comparativo .desc,.foto-uploads .desc{color:var(--mut);
   font-size:12.5px;line-height:18px;height:18px;margin:0 0 12px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.drop,.foto-uploads .drop,.inpaint-upload .drop,.flow-upload .drop,
+.drop,.foto-uploads .drop,.flow-upload .drop,
 .resultado-placeholder{height:var(--caixa-h);min-height:var(--caixa-h);
   max-height:var(--caixa-h);padding:16px;border:1.5px dashed #444;
   border-radius:10px;background:#1c1c1c;overflow:hidden}
@@ -434,27 +354,7 @@ body.sem-scroll{overflow:hidden}
 .drop:has(>img:not(.oculto))>.dica,.drop:has(>video:not(.oculto))>.dica{display:none}
 
 .resultado-lado.aguardando>*:not(h2):not(.desc):not(.resultado-placeholder){display:none}
-.resultado-lado.pintada>*:not(h2):not(.desc):not(.inpaint-pintada-wrap){display:none}
 
-.inpaint-pintada-wrap{position:relative;height:var(--caixa-h);
-  border:1.5px dashed #444;border-radius:10px;background:#1c1c1c;
-  padding:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.inpaint-pintada-wrap.oculto{display:none}
-.inpaint-pintada-wrap img{max-width:100%;max-height:100%;width:auto;height:auto;
-  object-fit:contain;border-radius:8px;background:transparent;display:block}
-.inpaint-pintada-legenda{position:absolute;left:12px;right:12px;bottom:12px;
-  margin:0;background:#101010d9;border:1px solid #333;border-radius:8px;
-  padding:8px 12px;color:var(--mut);font-size:12.5px;line-height:18px}
-
-.inpaint-sobreposto{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;
-  display:flex;align-items:center;gap:12px;background:#101010d9;
-  border:1px solid #333;border-radius:8px;padding:8px 8px 8px 12px}
-.inpaint-sobreposto.oculto{display:none}
-.inpaint-dica-pintar{flex:1;min-width:0;margin:0;color:var(--mut);
-  font-size:12.5px;line-height:18px;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis}
-#inpaint-abrir-popup{flex:none;margin:0;height:36px;padding:0 18px;border-radius:8px;
-  font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.06em}
 
 .info-arquivo,.aviso-ref{height:18px;line-height:18px;margin:12px 2px 0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -463,20 +363,14 @@ body.sem-scroll{overflow:hidden}
 .segmentado{height:48px}
 .modo-desc{line-height:18px;height:36px;margin:10px 2px 0;overflow:hidden}
 
-label:not(.seed-check):not(.inpaint-tamanho){line-height:16px;height:16px;margin:14px 0 6px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seed-linha{margin:16px 0 4px}
 .prompts-linha textarea,#foto-prompt,#prompt{height:96px;min-height:96px}
-.foto-acoes,.inpaint-acoes,.flow-acoes,.video-acoes{margin-top:14px}
+.foto-acoes, .flow-acoes, .video-acoes {margin-top:14px}
 .video-acoes #check-mask{padding:15px 22px}
 
-.comparativo .inpaint-resultados{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--caixa-gap)}
-.inpaint-resultado h3{line-height:18px;height:18px;margin:0 0 8px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flow-resultado h3{line-height:18px;height:36px;margin:0 0 8px;overflow:hidden}
 .resultado-lado .slots-desc{margin:0 0 12px;line-height:18px}
-.comparativo .inpaint-resultados,.flow-resultados{margin-top:0}
-.inpaint-resultado img{width:100%;height:220px;max-height:220px;object-fit:contain}
+.flow-resultados {margin-top:0}
 .flow-resultados{gap:var(--caixa-gap)}
 .flow-resultado img{width:100%;height:180px;max-height:180px;object-fit:contain}
 @media(max-width:900px){.comparativo{grid-template-columns:minmax(0,1fr)}}
@@ -490,23 +384,23 @@ label:not(.seed-check):not(.inpaint-tamanho){line-height:16px;height:16px;margin
 
 
 header{padding-left:0;padding-right:0}
-.aba-btn{height:38px;min-width:140px;padding-top:0;padding-bottom:0}
+.aba-btn{height:38px;width:168px;min-width:168px;padding:0 8px;white-space:nowrap}
 textarea{display:block}
 .flow-prompt{margin-top:0}
 .prompts-linha label:not(.seed-check){margin-top:10px}
 .painel h2{line-height:20px;height:20px}
-#foto-gerar,#inpaint-gerar,#flow-gerar,#gerar,.video-acoes #check-mask{
+#foto-gerar, #flow-gerar, #gerar, .video-acoes #check-mask {
   height:46px;min-width:204px;padding-top:0;padding-bottom:0}
-#foto-usar,#flow-copiar,#flow-usar-cena,#inpaint-usar-cena,
-#inpaint-usar-modelo,.mask-acoes .principal,#parar{
+#foto-usar,#flow-copiar,#flow-usar-cena,
+.mask-acoes .principal, #parar {
   height:36px;padding-top:0;padding-bottom:0}
 button.sec{height:32px;padding-top:0;padding-bottom:0}
 .mask-acoes button.sec{height:36px}
 a.dl{display:inline-flex;align-items:center;justify-content:center;
   height:36px;padding-top:0;padding-bottom:0;white-space:nowrap}
-.flow-resultado .flow-acoes a.dl,.inpaint-resultado .inpaint-acoes a.dl{
+.flow-resultado .flow-acoes a.dl {
   width:100%}
-img.foto-resultado,.flow-resultado img,.inpaint-resultado img{display:block}
+img.foto-resultado, .flow-resultado img {display:block}
 .slots-desc{margin-top:12px}
 .slots{margin-top:16px}
 video.mascara{margin-top:0}
@@ -514,10 +408,6 @@ video.mascara{margin-top:0}
 .barra-in{max-width:1320px;padding:10px 45px}
 .prog-topo{height:19px}
 .prog-topo span{line-height:19px}
-.inpaint-tamanho{margin:0}
-.inpaint-popup-caixa>p{margin:14px 0}
-.inpaint-popup .inpaint-palco img{max-height:calc(100vh - 340px)}
-#inpaint-popup-cancelar,#inpaint-popup-salvar{min-width:124px;height:41px;padding-top:0;padding-bottom:0}
 
 .resolucao-bloco,.modo-bloco,.margem-bloco{border:1px solid var(--borda);
   border-radius:18px;padding:14px;margin-top:16px}
@@ -562,6 +452,74 @@ video.mascara{margin-top:0}
 .foto-explicacao li b,.explicacao-padrao li b{color:var(--txt)}
 .seed-card .seed-check{font-size:14px}
 @media(max-width:720px){.foto-controles,.controles-padrao{grid-template-columns:minmax(0,1fr)}}
+
+
+.foto-uploads.dois-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+.foto-controles-esq.dois-alturas{grid-template-rows:156px 328px}
+.foto-controles-esq.dois-alturas .foto-prompt-card{height:328px}
+@media(max-width:720px){
+  .foto-uploads.dois-slots{grid-template-columns:minmax(0,1fr)}
+}
+
+
+.krea-prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;align-items:stretch}
+.krea-prompts .controle-card{height:180px;box-sizing:border-box;overflow:hidden}
+.krea-controles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;align-items:stretch;margin-top:16px}
+ .krea-controles .controle-card,.krea-controles .explicacao-padrao{
+  height:320px;box-sizing:border-box;overflow:hidden}
+.krea-lora-linha{display:grid;grid-template-columns:minmax(0,1fr) 76px;
+  gap:8px;margin-top:8px;align-items:center}
+.krea-lora-linha label{grid-column:1/-1;color:var(--mut);
+  font-size:12.5px;line-height:16px}
+.krea-lora-linha select,.krea-lora-linha input{height:38px;
+  box-sizing:border-box;background:#111;color:var(--txt);
+  border:1px solid #333;border-radius:10px;padding:0 10px;
+  font-family:inherit;font-size:13px;min-width:0;width:100%}
+.krea-lora-linha input{text-align:center}
+.krea-lora-aviso{color:var(--mut);font-size:12.5px;line-height:17px;
+  margin:10px 2px 0}
+.krea-btn{flex:1;background:transparent;color:var(--mut);border:0;
+  border-radius:7px;padding:10px 8px;font-family:Consolas,monospace;
+  font-size:13.5px;font-weight:650;line-height:1.2;cursor:pointer}
+.krea-btn.ativo{background:var(--acc);color:#111}
+.krea-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+#krea2-gerar{background:var(--acc);color:#111;border:0;border-radius:8px;
+  padding:15px 32px;font-family:Consolas,monospace;text-transform:uppercase;
+  letter-spacing:.08em;font-weight:800;cursor:pointer;white-space:nowrap;
+  height:46px;min-width:204px;padding-top:0;padding-bottom:0}
+#krea2-gerar:hover:not(:disabled){background:var(--acc2)}
+#krea2-gerar:disabled{opacity:.45;cursor:not-allowed}
+.krea-resultados{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;margin-top:14px}
+.krea-resultado{border:1px solid var(--borda);border-radius:18px;
+  padding:12px;min-width:0}
+.krea-resultado h3{font-family:Consolas,monospace;font-size:13px;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--acc);
+  line-height:18px;height:18px;margin:0 0 8px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.krea-resultado img{display:block;width:100%;height:320px;max-height:320px;
+  object-fit:contain;border-radius:14px;background:#0f0f16}
+.krea-resultado .krea-acoes{margin-top:14px}
+.krea-usar-foto{flex:1 1 100%;background:var(--acc);color:#111;border:0;
+  border-radius:999px;padding:10px 24px;font-family:inherit;font-size:13.5px;
+  font-weight:650;line-height:1.2;cursor:pointer;height:36px;
+  padding-top:0;padding-bottom:0;white-space:nowrap}
+.krea-usar-foto:hover:not(:disabled){background:var(--acc2)}
+.krea-usar-foto:disabled{opacity:.45;cursor:not-allowed}
+.krea-resultado a.dl{flex:1 1 100%}
+@media(max-width:900px){
+  .krea-resultados{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .krea-prompts,.krea-controles,.krea-resultados{
+    grid-template-columns:minmax(0,1fr)}
+  .krea-controles .controle-card,.krea-controles .explicacao-padrao{
+    height:auto;min-height:320px}
+  .abas-in{flex-wrap:wrap;justify-content:center}
+  .aba-btn{min-width:0;padding-left:18px;padding-right:18px}
+}
 </style>
 </head>
 <body>
@@ -577,79 +535,123 @@ video.mascara{margin-top:0}
     </div>
   </header>
 
-  <nav class="abas" aria-label="Foto, Inpaint, Foto Flow ou vídeo">
-    <div class="abas-in" role="tablist" aria-label="Foto, Inpaint, Foto Flow ou vídeo">
+  <nav class="abas" aria-label="Gerar Foto, Trocar na Foto, Preparar Flow ou Gerar Vídeo">
+    <div class="abas-in" role="tablist" aria-label="Gerar Foto, Trocar na Foto, Preparar Flow ou Gerar Vídeo">
+      <button type="button" class="aba-btn" id="aba-btn-krea2" data-aba="krea2"
+              role="tab" aria-selected="false" aria-controls="aba-krea2">Gerar Foto</button>
       <button type="button" class="aba-btn ativo" id="aba-btn-foto" data-aba="foto"
-              role="tab" aria-selected="true" aria-controls="aba-foto">Foto</button>
-      <button type="button" class="aba-btn" id="aba-btn-inpaint" data-aba="inpaint"
-              role="tab" aria-selected="false" aria-controls="aba-inpaint" disabled aria-disabled="true" title="Inpaint desativado por enquanto">Inpaint</button>
+              role="tab" aria-selected="true" aria-controls="aba-foto">Trocar na Foto</button>
       <button type="button" class="aba-btn" id="aba-btn-flow" data-aba="flow"
-              role="tab" aria-selected="false" aria-controls="aba-flow">Foto Flow</button>
+              role="tab" aria-selected="false" aria-controls="aba-flow">Preparar Flow</button>
       <button type="button" class="aba-btn" id="aba-btn-video" data-aba="video"
-              role="tab" aria-selected="false" aria-controls="aba-video">Vídeo</button>
+              role="tab" aria-selected="false" aria-controls="aba-video">Gerar Vídeo</button>
     </div>
   </nav>
 
   <div class="bloco-unico">
 
+  <div id="aba-krea2" class="oculto" role="tabpanel" aria-labelledby="aba-btn-krea2">
+  <section class="painel" id="krea2-card" style="margin-top:0">
+    <div class="krea-prompts">
+    <div class="controle-card prompt-card">
+      <div class="prompt-topo">
+        <h2><label for="krea2-prompt1">Cena 1</label></h2>
+      </div>
+      <textarea id="krea2-prompt1" placeholder="Descreva a foto da modelo nesta cena"></textarea>
+    </div>
+    <div class="controle-card prompt-card">
+      <div class="prompt-topo">
+        <h2><label for="krea2-prompt2">Cena 2</label></h2>
+      </div>
+      <textarea id="krea2-prompt2" placeholder="Descreva a foto da modelo nesta cena"></textarea>
+    </div>
+    <div class="controle-card prompt-card">
+      <div class="prompt-topo">
+        <h2><label for="krea2-prompt3">Cena 3</label></h2>
+      </div>
+      <textarea id="krea2-prompt3" placeholder="Descreva a foto da modelo nesta cena"></textarea>
+    </div>
+    <div class="controle-card prompt-card">
+      <div class="prompt-topo">
+        <h2><label for="krea2-prompt4">Cena 4</label></h2>
+      </div>
+      <textarea id="krea2-prompt4" placeholder="Descreva a foto da modelo nesta cena"></textarea>
+    </div>
+    </div>
+    <div class="krea-controles">
+    <div class="controle-card">
+      <div class="prompt-topo">
+        <h2>Formato e LoRAs</h2>
+        <label class="seed-check" for="krea2-seed-fixa"><input type="checkbox" id="krea2-seed-fixa"> Seed fixa</label>
+      </div>
+      <div class="segmentado" role="group" aria-label="Formato das fotos">
+        <button type="button" class="krea-btn ativo" data-krea2-formato="pago" aria-pressed="true">Pago 9:16</button>
+        <button type="button" class="krea-btn" data-krea2-formato="feed" aria-pressed="false">Feed 4:5</button>
+      </div>
+      <p class="modo-desc" id="krea2-formato-desc">Pago 9:16: foto vertical de tela cheia, para o conteúdo pago.</p>
+      <div class="krea-lora-linha">
+        <label for="krea2-lora-personagem">LoRA da personagem · força</label>
+        <select id="krea2-lora-personagem"><option value="asig2-krea2.safetensors" selected>asig2-krea2.safetensors</option></select>
+        <input id="krea2-forca-personagem" type="number" min="0" max="1.5" step="0.05" value="0.60" aria-label="Força da LoRA da personagem">
+      </div>
+      <div class="krea-lora-linha">
+        <label for="krea2-lora-segunda">Segunda LoRA · força</label>
+        <select id="krea2-lora-segunda"><option value="nenhuma">Nenhuma</option><option value="NSFW_Krea2_loRA_ep9_v2.safetensors" selected>NSFW_Krea2_loRA_ep9_v2.safetensors</option></select>
+        <input id="krea2-forca-segunda" type="number" min="0" max="1.5" step="0.05" value="0.70" aria-label="Força da segunda LoRA">
+      </div>
+      <p class="krea-lora-aviso" id="krea2-lora-aviso">A LoRA precisa ser de Krea 2; outra arquitetura não carrega. Para feed SFW, segunda LoRA em Nenhuma.</p>
+    </div>
+    <aside class="explicacao-padrao" aria-label="Como funciona a aba Gerar Foto">
+      <h2>Como funciona</h2>
+      <p>Gere a foto da modelo parecida com o frame inicial do vídeo: mesma pose, roupa e cenário, com o rosto e o corpo dela bem visíveis.</p>
+      <h3>Passo a passo</h3>
+      <ol>
+        <li><b>Escreva os prompts</b> das cenas que quer gerar.</li>
+        <li><b>Escolha formato e LoRAs:</b> Pago 9:16 ou Feed 4:5, personagem e segunda LoRA com as forças.</li>
+        <li><b>Gere as fotos</b> e confira cada cena.</li>
+        <li><b>Use em Trocar na Foto</b> a foto que ficou melhor.</li>
+      </ol>
+    </aside>
+    </div>
+    <div class="krea-acoes">
+      <button type="button" id="krea2-gerar">Gerar fotos</button>
+      <button type="button" class="nova-imagem" id="krea2-nova-imagem">Gerar novas fotos</button>
+    </div>
+    <div id="krea2-msg"></div>
+    <div class="oculto" id="krea2-resultado-bloco">
+      <div class="krea-resultados" id="krea2-resultados"></div>
+    </div>
+  </section>
+  </div>
+
   <div id="aba-foto" role="tabpanel" aria-labelledby="aba-btn-foto">
   <section class="painel" id="foto-card">
-    <div class="foto-uploads" id="foto-uploads">
+    <div class="foto-uploads dois-slots" id="foto-uploads">
       <div>
-        <h2>1 · Cena</h2>
+        <h2>1 · Frame do vídeo</h2>
         <p class="desc">O frame onde a modelo entra.</p>
         <div class="drop" id="drop-foto-cena">
-          <img id="prev-foto-cena" class="oculto" alt="Cena original">
+          <img id="prev-foto-cena" class="oculto" alt="Frame do vídeo">
           <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#2ECC40" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
-          <p class="dica" id="dica-foto-cena"><b>Clique ou arraste</b> a cena aqui</p>
-          <button type="button" class="remover-arquivo oculto" id="remover-foto-cena" aria-label="Remover cena" title="Remover cena"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
+          <p class="dica" id="dica-foto-cena"><b>Clique ou arraste</b> o frame aqui</p>
+          <button type="button" class="remover-arquivo oculto" id="remover-foto-cena" aria-label="Remover frame" title="Remover frame"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
         </div>
         <input type="file" id="foto-cena" accept="image/*" class="oculto">
       </div>
       <div id="slot-foto-identidade">
-        <h2>2 · Identidade</h2>
-        <p class="desc">A foto do rosto da modelo.</p>
+        <h2>2 · Foto da modelo</h2>
+        <p class="desc">A foto gerada da modelo, rosto e corpo visíveis.</p>
         <div class="drop" id="drop-foto-identidade">
-          <img id="prev-foto-identidade" class="oculto" alt="Identidade da modelo">
+          <img id="prev-foto-identidade" class="oculto" alt="Foto da modelo">
           <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#2ECC40" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
-          <p class="dica" id="dica-foto-identidade"><b>Clique ou arraste</b> a foto dela aqui</p>
-          <button type="button" class="remover-arquivo oculto" id="remover-foto-identidade" aria-label="Remover identidade" title="Remover identidade"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
+          <p class="dica" id="dica-foto-identidade"><b>Clique ou arraste</b> a foto da modelo aqui</p>
+          <button type="button" class="remover-arquivo oculto" id="remover-foto-identidade" aria-label="Remover foto da modelo" title="Remover foto da modelo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
         </div>
         <input type="file" id="foto-identidade" accept="image/*" class="oculto">
       </div>
-      <div id="slot-foto-corpo">
-        <h2>3 · Corpo</h2>
-        <p class="desc">Opcional: foto de corpo dela.</p>
-        <div class="drop" id="drop-foto-corpo">
-          <img id="prev-foto-corpo" class="oculto" alt="Corpo da modelo">
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#2ECC40" stroke-width="1.6"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>
-          <p class="dica" id="dica-foto-corpo"><b>Clique ou arraste</b> a foto de corpo aqui</p>
-          <button type="button" class="remover-arquivo oculto" id="remover-foto-corpo" aria-label="Remover corpo" title="Remover corpo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
-        </div>
-        <input type="file" id="foto-corpo" accept="image/*" class="oculto">
-      </div>
-      <div id="slot-foto-novo-fundo" class="oculto">
-        <h2>2 · Novo fundo</h2>
-        <p class="desc">Opcional: ou descreva no prompt.</p>
-        <div class="drop" id="drop-foto-novo-fundo">
-          <img id="prev-foto-novo-fundo" class="oculto" alt="Novo fundo">
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#2ECC40" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
-          <p class="dica" id="dica-foto-novo-fundo"><b>Clique ou arraste</b> o novo fundo aqui</p>
-          <button type="button" class="remover-arquivo oculto" id="remover-foto-novo-fundo" aria-label="Remover novo fundo" title="Remover novo fundo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
-        </div>
-        <input type="file" id="foto-novo-fundo" accept="image/*" class="oculto">
-      </div>
     </div>
     <div class="foto-controles">
-    <div class="foto-controles-esq">
-    <div class="foto-controle">
-      <h2>Chave</h2>
-      <div class="segmentado" role="group" aria-label="Trocar pessoa ou fundo">
-        <button type="button" class="foto-btn ativo" data-foto-fundo="false" aria-pressed="true">Pessoa</button>
-        <button type="button" class="foto-btn" data-foto-fundo="true" aria-pressed="false">Fundo</button>
-      </div>
-      <p class="modo-desc" id="foto-modo-desc">Troca a mulher da cena inteira pela modelo, mantendo pose, roupa e fundo.</p>
-    </div>
+    <div class="foto-controles-esq dois-alturas">
     <div class="foto-controle" id="foto-resolucao-bloco">
       <h2>Resolução</h2>
       <div class="segmentado" role="group" aria-label="Resolução da foto">
@@ -667,18 +669,17 @@ video.mascara{margin-top:0}
       <textarea id="foto-prompt" placeholder="Deixe vazio para usar o prompt padrão"></textarea>
     </div>
     </div>
-    <aside class="foto-explicacao" aria-label="Como funciona a aba Foto">
+    <aside class="foto-explicacao" aria-label="Como funciona a aba Trocar na Foto">
       <h2>Como funciona</h2>
-      <p>Troque a pessoa de qualquer foto pelo seu personagem, mantendo pose, roupa e cenário. Também é possível trocar apenas o fundo, sem mexer na pessoa.</p>
+      <p>Coloque o frame do vídeo e a foto da modelo: ela entra no cenário real do frame, na mesma pose e roupa. Depois, o botão manda a foto pronta para o Vídeo em Animation.</p>
       <h3>Passo a passo</h3>
       <ol>
-        <li><b>Suba a cena:</b> a foto original onde o personagem vai entrar.</li>
-        <li><b>Suba a identidade:</b> a foto do rosto do seu personagem.</li>
-        <li><b>Corpo (opcional):</b> uma foto de corpo ajuda a manter as proporções.</li>
-        <li><b>Escolha a chave:</b> Pessoa troca quem está na foto; Fundo troca só o cenário.</li>
+        <li><b>Suba o frame:</b> o frame inicial do vídeo, onde a modelo entra.</li>
+        <li><b>Suba a foto da modelo:</b> gere em Gerar Foto parecida com o frame, com rosto e corpo visíveis.</li>
         <li><b>Escolha a resolução:</b> maior demora mais e entrega mais detalhe.</li>
         <li><b>Prompt (opcional):</b> deixe vazio para usar o padrão, ou descreva um ajuste.</li>
-        <li><b>Gere:</b> clique em Gerar foto e baixe o resultado.</li>
+        <li><b>Gere a foto</b> e confira se ela entrou no cenário do frame.</li>
+        <li><b>Use como referência no Vídeo:</b> vai direto para Gerar Vídeo em Animation.</li>
       </ol>
     </aside>
     </div>
@@ -690,85 +691,11 @@ video.mascara{margin-top:0}
     <div class="oculto" id="foto-resultado-bloco">
       <img class="foto-resultado" id="foto-resultado" alt="Foto gerada">
       <div class="foto-acoes">
-        <button type="button" id="foto-usar">Usar como foto da modelo</button>
+        <button type="button" id="foto-usar">Usar como referência no Vídeo</button>
         <a class="dl" id="foto-baixar" href="#" download>⬇ Baixar foto</a>
         <button type="button" class="apagar-resultado" id="foto-apagar-resultado" aria-label="Apagar foto do resultado" title="Apagar foto do resultado"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg> Apagar resultado</button>
       </div>
     </div>
-  </section>
-  </div>
-
-  <div id="aba-inpaint" class="oculto" role="tabpanel" aria-labelledby="aba-btn-inpaint">
-  <section class="painel" id="inpaint-card">
-    <div class="comparativo" id="inpaint-comparativo">
-    <div class="comparativo-original">
-    <div class="inpaint-upload">
-      <h2>Foto base</h2>
-      <p class="desc">Suba a foto e clique nela para pintar a área que muda.</p>
-      <div class="drop" id="drop-inpaint-foto">
-        <img id="prev-inpaint-foto" class="oculto" alt="Foto base do inpaint">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#2ECC40" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
-        <p class="dica" id="dica-inpaint-foto"><b>Clique ou arraste</b> a foto aqui</p>
-        <div class="inpaint-sobreposto oculto" id="inpaint-sobreposto">
-          <p class="inpaint-dica-pintar" id="inpaint-dica-pintar">Clique na foto para pintar a área que deve mudar.</p>
-          <button type="button" class="sec" id="inpaint-abrir-popup">Pintar área</button>
-        </div>
-        <button type="button" class="remover-arquivo oculto" id="remover-inpaint-foto" aria-label="Remover foto" title="Remover foto"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg></button>
-      </div>
-      <input type="file" id="inpaint-foto" accept="image/*" class="oculto">
-    </div>
-    </div>
-    <div class="resultado-lado aguardando" id="inpaint-resultado-bloco">
-      <h2>Resultado</h2>
-      <p class="desc">A foto pintada e as 4 opções aparecem aqui.</p>
-      <div class="resultado-placeholder"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg><p style="margin:0" id="inpaint-placeholder-txt">O resultado aparece aqui</p></div>
-      <div class="inpaint-pintada-wrap oculto" id="inpaint-pintada-wrap">
-        <img id="inpaint-pintada" alt="Foto com a área pintada">
-        <p class="inpaint-pintada-legenda">Foto pintada — ao gerar, o resultado entra aqui.</p>
-      </div>
-      <p class="slots-desc" style="margin:0 0 12px">Resultado — clique numa opção para selecionar; os botões abaixo usam a selecionada.</p>
-      <div class="inpaint-resultados" id="inpaint-resultados"></div>
-      <div class="inpaint-acoes">
-        <button type="button" id="inpaint-usar-cena">Usar como cena na aba Foto</button>
-        <button type="button" id="inpaint-usar-modelo">Usar como foto da modelo no Vídeo</button>
-        <button type="button" class="apagar-resultado" id="inpaint-apagar-resultado" aria-label="Apagar resultado do Inpaint" title="Apagar resultado do Inpaint"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg> Apagar resultado</button>
-      </div>
-    </div>
-    </div>
-    <div class="controles-padrao">
-    <div class="controles-esq dois">
-    <div class="controle-card prompt-card">
-      <div class="prompt-topo">
-        <h2><label for="inpaint-prompt">Prompt positivo</label></h2>
-        <label class="seed-check" for="inpaint-seed-fixa"><input type="checkbox" id="inpaint-seed-fixa"> Seed fixa</label>
-      </div>
-      <textarea id="inpaint-prompt" placeholder="O que entra na área pintada. Vazio usa o padrão."></textarea>
-    </div>
-    <div class="controle-card prompt-card">
-      <div class="prompt-topo">
-        <h2><label for="inpaint-negativo">Prompt negativo</label></h2>
-      </div>
-      <textarea id="inpaint-negativo" placeholder="O que não deve aparecer. Vazio usa o padrão."></textarea>
-    </div>
-    </div>
-    <aside class="explicacao-padrao" aria-label="Como funciona a aba Inpaint">
-      <h2>Como funciona</h2>
-      <p>Pinte a área que deseja mudar e descreva o resultado. Só a parte pintada é refeita, o resto da foto permanece intacto.</p>
-      <h3>Passo a passo</h3>
-      <ol>
-        <li><b>Suba a foto</b> e clique nela para abrir a pintura.</li>
-        <li><b>Pinte a área</b> que deve mudar e clique em Salvar.</li>
-        <li><b>Descreva o resultado</b> no prompt positivo.</li>
-        <li><b>Gere</b> e compare as 4 opções geradas.</li>
-        <li><b>Escolha a melhor</b> e baixe ou use em outra aba.</li>
-      </ol>
-    </aside>
-    </div>
-    <div class="inpaint-acoes">
-      <button type="button" id="inpaint-gerar">Gerar inpaint</button>
-      <button type="button" class="nova-imagem" id="inpaint-nova-imagem">Gerar nova imagem</button>
-    </div>
-    <div id="inpaint-msg"></div>
   </section>
   </div>
 
@@ -821,8 +748,8 @@ video.mascara{margin-top:0}
       <div class="flow-acoes">
         <button type="button" id="flow-copiar">Copiar prompt</button>
         <a class="dl" id="flow-baixar-prompt" href="#" download>⬇ Baixar prompt-flow.txt</a>
-        <button type="button" id="flow-usar-cena">Usar imagem coberta como cena na aba Foto</button>
-        <button type="button" class="apagar-resultado" id="flow-apagar-resultado" aria-label="Apagar resultado da Foto Flow" title="Apagar resultado da Foto Flow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg> Apagar resultado</button>
+        <button type="button" id="flow-usar-cena">Usar imagem coberta como cena em Trocar na Foto</button>
+        <button type="button" class="apagar-resultado" id="flow-apagar-resultado" aria-label="Apagar resultado de Preparar Flow" title="Apagar resultado de Preparar Flow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg> Apagar resultado</button>
       </div>
     </div>
     </div>
@@ -842,7 +769,7 @@ video.mascara{margin-top:0}
       <p class="modo-desc" id="flow-modo-desc">Ligado: cobre primeiro com cropped preto + short de lycra, depois monta máscara, guia e prompt sobre a imagem coberta.</p>
     </div>
     </div>
-    <aside class="explicacao-padrao" aria-label="Como funciona a aba Foto Flow">
+    <aside class="explicacao-padrao" aria-label="Como funciona a aba Preparar Flow">
       <h2>Como funciona</h2>
       <p>Prepare uma imagem para gerar no Flow com segurança. O sistema cobre o que precisa ser coberto e entrega tudo pronto para usar.</p>
       <h3>Passo a passo</h3>
@@ -856,7 +783,7 @@ video.mascara{margin-top:0}
     </aside>
     </div>
     <div class="flow-acoes">
-      <button type="button" id="flow-gerar">Gerar Foto Flow</button>
+      <button type="button" id="flow-gerar">Preparar Flow</button>
       <button type="button" class="nova-imagem" id="flow-nova-imagem">Gerar nova imagem</button>
     </div>
     <div id="flow-msg"></div>
@@ -921,7 +848,7 @@ video.mascara{margin-top:0}
       <textarea id="prompt" placeholder="Opcional. Vazio usa o padrão de uma pessoa só."></textarea>
     </div>
     </div>
-    <aside class="explicacao-padrao" aria-label="Como funciona a aba Vídeo">
+    <aside class="explicacao-padrao" aria-label="Como funciona a aba Gerar Vídeo">
       <h2>Como funciona</h2>
       <p>Troque a pessoa de um vídeo pelo seu personagem, copiando movimento, pose e cenário do original. Confira a máscara antes de gerar e acompanhe o progresso segmento a segmento.</p>
       <h3>Passo a passo</h3>
@@ -999,37 +926,6 @@ video.mascara{margin-top:0}
   </div>
 </div>
 
-<div class="inpaint-popup oculto" id="inpaint-popup" role="dialog" aria-modal="true" aria-labelledby="inpaint-popup-titulo">
-  <div class="inpaint-popup-caixa">
-    <div class="inpaint-popup-topo">
-      <h3 id="inpaint-popup-titulo">Pintar a área que deve mudar</h3>
-      <button type="button" id="inpaint-popup-fechar" aria-label="Fechar sem salvar" title="Fechar sem salvar">×</button>
-    </div>
-    <p>Pinte só a área que deve ser refeita, passando um pouco além dela. Ao clicar em Salvar, a foto pintada aparece ao lado do upload; o resultado troca a foto pintada ao gerar.</p>
-    <div class="inpaint-palco" id="inpaint-palco">
-      <img id="inpaint-base" alt="Foto para pintar a máscara">
-      <canvas id="inpaint-canvas"></canvas>
-      <div id="inpaint-cursor" aria-hidden="true"></div>
-    </div>
-    <div class="inpaint-ferramentas">
-      <div class="segmentado" role="group" aria-label="Ferramenta de pintura">
-        <button type="button" class="inpaint-btn ativo" data-inpaint-ferramenta="pincel" aria-pressed="true">Pincel</button>
-        <button type="button" class="inpaint-btn" data-inpaint-ferramenta="borracha" aria-pressed="false">Borracha</button>
-      </div>
-      <label class="inpaint-tamanho" for="inpaint-tamanho">Tamanho
-        <input type="range" id="inpaint-tamanho" min="5" max="200" value="60">
-        <span id="inpaint-tamanho-valor">60</span>
-      </label>
-      <button type="button" class="sec" id="inpaint-desfazer">Desfazer</button>
-      <button type="button" class="sec" id="inpaint-limpar">Limpar pintura</button>
-    </div>
-    <div class="inpaint-popup-acoes">
-      <button type="button" class="sec" id="inpaint-popup-cancelar">Cancelar</button>
-      <button type="button" id="inpaint-popup-salvar">Salvar</button>
-    </div>
-  </div>
-</div>
-
 <div class="barra">
   <div class="barra-in">
     <div class="progresso oculto" id="progresso" role="progressbar"
@@ -1041,7 +937,7 @@ video.mascara{margin-top:0}
         · estimativa <span id="prog-estimativa">--:--</span>
         · <span id="prog-segmentos"></span></div>
     </div>
-    <div class="resumo" id="resumo">Monte a foto da modelo e clique em Gerar foto. Depois use ela no vídeo.</div>
+    <div class="resumo" id="resumo">Coloque o frame e a foto da modelo e clique em Gerar foto. Depois mande para Gerar Vídeo em Animation.</div>
     <button id="parar" type="button" class="oculto">Parar geração</button>
   </div>
 </div>
@@ -1065,8 +961,8 @@ function limparSeed(fixaId){
 function lembrarSeed(fixaId, valor){
   if(valor!=null && $(fixaId).checked) seedTravada[fixaId]=valor;
 }
+ligarSeed('krea2-seed-fixa');
 ligarSeed('foto-seed-fixa');
-ligarSeed('inpaint-seed-fixa');
 ligarSeed('flow-seed-fixa');
 ligarSeed('seed-fixa');
 $('favicon').href = $('logo-img').src;
@@ -1091,35 +987,31 @@ let videoGerado = false;
 let checkAtualId = null;
 let checkIgnoradoId = null;
 let maskFrames = 0, maskFrame = 0, maskTocando = false;
-let fotoFundo = false;
 let fotoResolucao = 640;
 let fotoRodando = false;
 let fotoAtualId = null;
 let fotoIgnoradaId = null;
 let fotoImagemAtual = null;
 let refGerada = null;
+let fotoModeloArquivo = null;
+let krea2Formato = 'pago';
+let krea2Rodando = false;
+let krea2AtualId = null;
+let krea2IgnoradoId = null;
+let krea2Imagens = [];
+let krea2RenderAssinatura = '';
 let flowExplicito = true;
 let flowRodando = false;
 let flowAtualId = null;
 let flowIgnoradaId = null;
 let flowImagemAtual = null;
-let inpaintRodando = false;
-let inpaintAtualId = null;
-let inpaintIgnoradoId = null;
-let inpaintImagemAtual = null;
-let inpaintFerramenta = 'pincel';
-let inpaintPintando = false;
-let inpaintUltimo = null;
-let inpaintHistorico = [];
-let inpaintPinturaSalva = false;
-let inpaintSnapshotPopup = null;
 let abaAtual = 'foto';
 
 
 function definirAba(aba){
-  abaAtual = ['foto','flow','video'].includes(aba) ? aba : 'foto';
+  abaAtual = ['krea2','foto','flow','video'].includes(aba) ? aba : 'foto';
+  $('aba-krea2').classList.toggle('oculto', abaAtual !== 'krea2');
   $('aba-foto').classList.toggle('oculto', abaAtual !== 'foto');
-  $('aba-inpaint').classList.toggle('oculto', abaAtual !== 'inpaint');
   $('aba-flow').classList.toggle('oculto', abaAtual !== 'flow');
   $('aba-video').classList.toggle('oculto', abaAtual !== 'video');
   document.querySelectorAll('.aba-btn').forEach(b=>{
@@ -1244,52 +1136,45 @@ $('sel-primeiro').addEventListener('click', ()=>{
 
 function atualizarBarra(){
   const p = plano(duracao), btn = $('gerar'), resumo = $('resumo');
-  $('parar').classList.toggle('oculto', !jobRodando && !checkRodando && !fotoRodando && !flowRodando && !inpaintRodando);
-  if(!jobRodando && !checkRodando && !fotoRodando && !flowRodando && !inpaintRodando){ $('parar').disabled=false; $('parar').textContent='Parar geração'; }
-  const algumaGeracaoVideo = jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando;
+  $('parar').classList.toggle('oculto', !jobRodando && !checkRodando && !fotoRodando && !flowRodando && !krea2Rodando);
+  const algumaGeracaoVideo = jobRodando || checkRodando || fotoRodando || flowRodando || krea2Rodando;
   $('check-mask').disabled = algumaGeracaoVideo || (!videoGerado && (!duracao || !temRef));
   $('check-mask').classList.toggle('nova-imagem', videoGerado && !checkRodando);
-  $('foto-gerar').disabled = fotoRodando || jobRodando || checkRodando || flowRodando || inpaintRodando;
-  $('flow-gerar').disabled = flowRodando || fotoRodando || jobRodando || checkRodando || inpaintRodando;
-  $('inpaint-gerar').disabled = inpaintRodando || flowRodando || fotoRodando || jobRodando || checkRodando;
-  const algumaGeracao = jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando;
-  ['foto-nova-imagem','foto-apagar-resultado','inpaint-nova-imagem','inpaint-apagar-resultado','flow-nova-imagem','flow-apagar-resultado']
+  $('foto-gerar').disabled = fotoRodando || jobRodando || checkRodando || flowRodando || krea2Rodando;
+  $('flow-gerar').disabled = flowRodando || fotoRodando || jobRodando || checkRodando || krea2Rodando;
+  $('krea2-gerar').disabled = krea2Rodando || fotoRodando || flowRodando || jobRodando || checkRodando;
+  const algumaGeracao = jobRodando || checkRodando || fotoRodando || flowRodando || krea2Rodando;
+  ['krea2-nova-imagem','foto-nova-imagem','foto-apagar-resultado','flow-nova-imagem','flow-apagar-resultado']
     .forEach(id=>{ if($(id)) $(id).disabled = algumaGeracao; });
-  $('inpaint-gerar').textContent = inpaintRodando ? 'Gerando inpaint…' : 'Gerar inpaint';
-  $('flow-gerar').textContent = flowRodando ? 'Gerando Foto Flow…' : 'Gerar Foto Flow';
+  $('flow-gerar').textContent = flowRodando ? 'Preparando Flow…' : 'Preparar Flow';
   $('foto-gerar').textContent = fotoRodando ? 'Gerando foto…' : 'Gerar foto';
+  $('krea2-gerar').textContent = krea2Rodando ? 'Gerando fotos…' : 'Gerar fotos';
   $('check-mask').textContent = checkRodando ? 'Conferindo…' : (videoGerado ? 'Gerar Novo Vídeo' : 'Check Mask');
-  if(inpaintRodando){
-    resumo.textContent = 'Inpaint: gerando as opções da área pintada…';
-  } else if(flowRodando){
-    resumo.textContent = flowExplicito
-      ? 'Foto Flow: cobrindo com cropped + short e montando máscara, guia e prompt…'
-      : 'Foto Flow: montando máscara, guia e prompt…';
-  } else if(fotoRodando){
-    resumo.textContent = fotoFundo ? 'Trocando o fundo da foto…' : 'Trocando a pessoa na foto…';
+  if(krea2Rodando){
+    resumo.textContent = 'Gerando as fotos da modelo nas cenas…';
   } else if(checkRodando){
     resumo.textContent = 'Conferindo a máscara: o SAM3 rastreia o vídeo inteiro, sem gerar nada.';
   }
   if(!p){
-    if(!checkRodando && !fotoRodando && !flowRodando && !inpaintRodando) resumo.textContent = abaAtual === 'foto'
-      ? 'Monte a foto da modelo e clique em Gerar foto. Depois use ela no vídeo.'
-      : abaAtual === 'inpaint'
-      ? 'Pinte a área que deve mudar e clique em Gerar inpaint.'
+    if(!checkRodando && !fotoRodando && !flowRodando && !krea2Rodando) resumo.textContent = abaAtual === 'krea2'
+      ? 'Escreva os prompts das cenas e clique em Gerar fotos. Depois use a foto em Trocar na Foto.'
+      : abaAtual === 'foto'
+      ? 'Coloque o frame e a foto da modelo e clique em Gerar foto. Depois mande para Gerar Vídeo em Animation.'
       : abaAtual === 'flow'
-      ? 'Escolha o frame, confira Explícito ligado/desligado e clique em Gerar Foto Flow.'
+      ? 'Escolha o frame, confira Explícito ligado/desligado e clique em Preparar Flow.'
       : 'Escolha o vídeo e a foto da personagem para começar.';
-    btn.disabled = jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando;
+    btn.disabled = jobRodando || checkRodando || fotoRodando || flowRodando || krea2Rodando;
     btn.textContent = jobRodando ? 'Gerando vídeo…' : 'Gerar Vídeo';
     return;
   }
   const minSel = selecionados.size ? 18 + selecionados.size*(RESOLUCOES[resolucao]||RESOLUCOES.media).min : 0;
-  if(!fotoRodando && !checkRodando && !flowRodando && !inpaintRodando){
-    if(abaAtual === 'foto'){
-      resumo.textContent = 'Monte a foto da modelo e clique em Gerar foto. Depois use ela no vídeo.';
-    } else if(abaAtual === 'inpaint'){
-      resumo.textContent = 'Pinte a área que deve mudar e clique em Gerar inpaint.';
+  if(!fotoRodando && !checkRodando && !flowRodando && !krea2Rodando){
+    if(abaAtual === 'krea2'){
+      resumo.textContent = 'Escreva os prompts das cenas e clique em Gerar fotos. Depois use a foto em Trocar na Foto.';
+    } else if(abaAtual === 'foto'){
+      resumo.textContent = 'Coloque o frame e a foto da modelo e clique em Gerar foto. Depois mande para Gerar Vídeo em Animation.';
     } else if(abaAtual === 'flow'){
-      resumo.textContent = 'Escolha o frame, confira Explícito ligado/desligado e clique em Gerar Foto Flow.';
+      resumo.textContent = 'Escolha o frame, confira Explícito ligado/desligado e clique em Preparar Flow.';
     } else {
       resumo.innerHTML =
         `<b>${p.segs.length} segmento(s)</b> no plano · <b>${selecionados.size} selecionado(s)</b> · ` +
@@ -1299,7 +1184,7 @@ function atualizarBarra(){
   }
   if(jobRodando){
     btn.disabled = true; btn.textContent = 'Gerando vídeo…';
-  } else if(checkRodando || fotoRodando || flowRodando || inpaintRodando){
+  } else if(checkRodando || fotoRodando || flowRodando || krea2Rodando){
     btn.disabled = true; btn.textContent = 'Gerar Vídeo';
   } else if(selecionados.size===0){
     btn.disabled = true; btn.textContent = 'Selecione um segmento';
@@ -1429,7 +1314,7 @@ function limparResultado(){
   $('downloads').innerHTML='';
 }
 function gerarNovoVideo(){
-  if(jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando) return;
+  if(jobRodando || checkRodando || fotoRodando || flowRodando || krea2Rodando) return;
   jobIgnoradoId = ultimoJobId || jobAtualId;
   jobAtualId = null; jobRodando = false;
   videoGerado = false;
@@ -1462,10 +1347,10 @@ function renderProgresso(job){
 function tickProgresso(){
   if(!progressoAtual || $('progresso').classList.contains('oculto')) return;
   const p = progressoAtual;
-  const dt = (jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando) ? (Date.now()-progressoRecebidoEm)/1000 : 0;
+  const dt = (jobRodando || checkRodando || fotoRodando || flowRodando || krea2Rodando) ? (Date.now()-progressoRecebidoEm)/1000 : 0;
   const decorrido = (p.elapsed_s||0) + dt;
   let percent = p.percent||0;
-  if((jobRodando || checkRodando || fotoRodando || flowRodando || inpaintRodando) && p.estimativa_s)
+  if((jobRodando || checkRodando || fotoRodando || flowRodando || krea2Rodando) && p.estimativa_s)
     percent = Math.min(97, percent + dt/p.estimativa_s*90);
   $('prog-fill').style.width = percent.toFixed(1)+'%';
   $('prog-pct').textContent = Math.floor(percent)+'%';
@@ -1493,7 +1378,7 @@ async function status(){
       : 'ComfyUI offline — abra o ComfyUI e deixe ele rodando';
 
     [()=>mostrarJob(s.job), ()=>mostrarCheck(s.check),
-     ()=>mostrarFoto(s.foto), ()=>mostrarInpaint(s.inpaint),
+     ()=>mostrarKrea2(s.krea2), ()=>mostrarFoto(s.foto),
      ()=>mostrarFlow(s.flow)].forEach(fn=>{ try{ fn(); }catch(e){} });
     atualizarBarra();
   }catch(e){
@@ -1679,9 +1564,9 @@ function mostrarCheck(check){
 
 
 $('parar').addEventListener('click', async ()=>{
-  if(!jobRodando && !checkRodando && !fotoRodando && !flowRodando && !inpaintRodando) return;
+  if(!jobRodando && !checkRodando && !fotoRodando && !flowRodando && !krea2Rodando) return;
   if(typeof confirm==='function' &&
-     !confirm(inpaintRodando && !jobRodando && !checkRodando && !fotoRodando && !flowRodando ? 'Parar o Inpaint agora? O ComfyUI continua aberto.' : flowRodando && !jobRodando && !checkRodando && !fotoRodando ? 'Parar a Foto Flow agora? O ComfyUI continua aberto.' : fotoRodando && !jobRodando && !checkRodando ? 'Parar a foto agora? O ComfyUI continua aberto.' : checkRodando && !jobRodando ? 'Parar o Check mask agora? O ComfyUI continua aberto.' : 'Parar a geração agora? O ComfyUI continua aberto.')) return;
+     !confirm(krea2Rodando && !jobRodando && !checkRodando && !fotoRodando && !flowRodando && !krea2Rodando ? 'Parar as fotos agora? O ComfyUI continua aberto.' : flowRodando && !jobRodando && !checkRodando && !fotoRodando ? 'Parar Preparar Flow agora? O ComfyUI continua aberto.' : fotoRodando && !jobRodando && !checkRodando ? 'Parar a foto agora? O ComfyUI continua aberto.' : checkRodando && !jobRodando ? 'Parar o Check mask agora? O ComfyUI continua aberto.' : 'Parar a geração agora? O ComfyUI continua aberto.')) return;
   const btn=$('parar');
   btn.disabled=true; btn.textContent='Parando…';
   try{
@@ -1707,7 +1592,7 @@ async function gerarVideo(){
   const travado = jobRodando ? 'uma geração de vídeo'
     : checkRodando ? 'o Check Mask'
     : fotoRodando ? 'a foto' : flowRodando ? 'a Foto Flow'
-    : inpaintRodando ? 'o Inpaint' : null;
+    : krea2Rodando ? 'as fotos' : null;
   if(travado){
     avisoVideo(`<div class="erro">Ainda há ${travado} em andamento no servidor. Espere terminar ou clique em Parar geração.</div>`);
     return;
@@ -1752,22 +1637,6 @@ $('gerar').addEventListener('click', ()=>{ gerarVideo(); });
 
 
 
-function definirFotoModo(fundo){
-  fotoFundo = fundo;
-  document.querySelectorAll('.foto-btn[data-foto-fundo]').forEach(b=>{
-    const ativo = (b.dataset.fotoFundo === 'true') === fundo;
-    b.classList.toggle('ativo', ativo);
-    b.setAttribute('aria-pressed', String(ativo));
-  });
-  $('foto-modo-desc').textContent = fundo
-    ? 'Mantém a mulher e troca só o fundo: cena original + novo fundo (opcional; sem imagem, o prompt descreve o cenário).'
-    : 'Troca a mulher da cena inteira pela modelo, mantendo pose, roupa e fundo.';
-  
-  $('slot-foto-identidade').classList.toggle('oculto', fundo);
-  $('slot-foto-corpo').classList.toggle('oculto', fundo);
-  $('slot-foto-novo-fundo').classList.toggle('oculto', !fundo);
-  $('foto-uploads').classList.toggle('fundo-2-slots', fundo);
-}
 const FOTO_RES_DESCS = {
   512:'512 valida rápido, com menos detalhe.',
   640:'640 é o equilíbrio entre detalhe e tempo.',
@@ -1785,11 +1654,9 @@ function definirFotoResolucao(valor){
 document.querySelectorAll('.foto-res-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>definirFotoResolucao(btn.dataset.fotoResolucao));
 });
-document.querySelectorAll('.foto-btn[data-foto-fundo]').forEach(btn=>{
-  btn.addEventListener('click', ()=>definirFotoModo(btn.dataset.fotoFundo === 'true'));
-});
 function ligarFotoUpload(nome){
   ligarDrop('drop-foto-'+nome, 'foto-'+nome, f=>{
+    if(nome==='identidade') fotoModeloArquivo = null;
     const img=$('prev-foto-'+nome);
     img.src=URL.createObjectURL(f); img.classList.remove('oculto');
     $('dica-foto-'+nome).classList.add('oculto');
@@ -1801,43 +1668,39 @@ function ligarFotoUpload(nome){
   });
 }
 function removerFotoUpload(nome){
+  if(nome==='identidade') fotoModeloArquivo = null;
   limparInput('foto-'+nome);
   const img=$('prev-foto-'+nome); img.src=''; img.classList.add('oculto');
   $('dica-foto-'+nome).classList.remove('oculto');
   $('remover-foto-'+nome).classList.add('oculto');
 }
-['cena','identidade','corpo','novo-fundo'].forEach(ligarFotoUpload);
-definirFotoModo(false);
+['cena','identidade'].forEach(ligarFotoUpload);
 
 $('foto-gerar').addEventListener('click', async ()=>{
   const cena=$('foto-cena').files[0];
-  const identidade=$('foto-identidade').files[0];
-  const corpo=$('foto-corpo').files[0];
-  const novoFundo=$('foto-novo-fundo').files[0];
-  if(!cena){ $('foto-msg').innerHTML='<div class="erro">Escolha a foto da cena (o frame original).</div>'; return; }
-  if(!fotoFundo && !identidade){ $('foto-msg').innerHTML='<div class="erro">Escolha a foto de identidade da modelo.</div>'; return; }
+  const identidade=$('foto-identidade').files[0] || fotoModeloArquivo;
+  if(!cena){ $('foto-msg').innerHTML='<div class="erro">Escolha o frame do vídeo (o frame onde a modelo entra).</div>'; return; }
+  if(!identidade){ $('foto-msg').innerHTML='<div class="erro">Escolha a foto da modelo (rosto e corpo visíveis) ou gere uma em Gerar Foto.</div>'; return; }
   const fd=new FormData();
   fd.append('cena',cena);
-  if(!fotoFundo){
-    fd.append('identidade',identidade);
-    if(corpo) fd.append('corpo',corpo);
-  } else if(novoFundo){
-    fd.append('novo_fundo',novoFundo);
-  }
-  fd.append('fundo', fotoFundo?'true':'false');
+  fd.append('identidade',identidade);
   fd.append('foto_resolucao', String(fotoResolucao));
   fd.append('prompt', $('foto-prompt').value);
   fd.append('seed', seedValor('foto-seed-fixa'));
   $('foto-msg').innerHTML='';
   fotoIgnoradaId = null;
-  const r=await fetch('/api/foto',{method:'POST',body:fd});
-  const d=await r.json();
-  if(!r.ok){
-    $('foto-msg').innerHTML=`<div class="erro">${escapar(d.erro||'Erro ao iniciar a foto.')}</div>`;
-  } else {
-    fotoAtualId = d.foto_id;
-    fotoRodando = true;
-    $('foto-resultado-bloco').classList.add('oculto');
+  try{
+    const r=await fetch('/api/foto',{method:'POST',body:fd});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){
+      $('foto-msg').innerHTML=`<div class="erro">${escapar(d.erro||'Erro ao iniciar a foto.')}</div>`;
+    } else {
+      fotoAtualId = d.foto_id;
+      fotoRodando = true;
+      $('foto-resultado-bloco').classList.add('oculto');
+    }
+  }catch(e){
+    $('foto-msg').innerHTML='<div class="erro">Não consegui falar com o servidor do @arisfodeles para gerar a foto.</div>';
   }
   atualizarBarra(); status();
 });
@@ -1896,7 +1759,8 @@ $('foto-usar').addEventListener('click', async ()=>{
     img.src='/'+fotoImagemAtual; img.classList.remove('oculto');
     $('dica-ref').classList.add('oculto'); $('icone-ref').classList.add('oculto');
     $('remover-ref').classList.remove('oculto');
-    $('foto-msg').innerHTML='<div class="ok">Foto da modelo pronta no vídeo. Agora escolha o vídeo e gere.</div>';
+    $('foto-msg').innerHTML='<div class="ok">Referência pronta no Vídeo em Animation. Agora escolha o vídeo e gere.</div>';
+    definirModo(false);
     definirAba('video');
     const alvo=$('drop-ref');
     if(alvo.scrollIntoView) alvo.scrollIntoView({behavior:'smooth', block:'center'});
@@ -1941,7 +1805,7 @@ definirFlowExplicito(true);
 
 $('flow-gerar').addEventListener('click', async ()=>{
   const frame=$('flow-frame').files[0];
-  if(!frame){ $('flow-msg').innerHTML='<div class="erro">Escolha o frame para a Foto Flow.</div>'; return; }
+  if(!frame){ $('flow-msg').innerHTML='<div class="erro">Escolha o frame para Preparar Flow.</div>'; return; }
   const fd=new FormData();
   fd.append('frame',frame);
   fd.append('explicito', flowExplicito?'true':'false');
@@ -1951,7 +1815,7 @@ $('flow-gerar').addEventListener('click', async ()=>{
   const r=await fetch('/api/foto-flow',{method:'POST',body:fd});
   const d=await r.json();
   if(!r.ok){
-    $('flow-msg').innerHTML=`<div class="erro">${escapar(d.erro||'Erro ao iniciar a Foto Flow.')}</div>`;
+    $('flow-msg').innerHTML=`<div class="erro">${escapar(d.erro||'Erro ao iniciar Preparar Flow.')}</div>`;
   } else {
     flowAtualId = d.flow_id;
     flowRodando = true;
@@ -1995,7 +1859,7 @@ function mostrarFlow(flow){
     if(r.prompt) $('flow-baixar-prompt').href='/'+r.prompt;
     $('flow-prompt').value = flow.prompt_texto || '';
     $('flow-resultado-bloco').classList.remove('aguardando');
-    let txt = flow.mensagem || 'Foto Flow pronta.';
+    let txt = flow.mensagem || 'Preparar Flow pronto.';
     if(flow.progresso && flow.progresso.elapsed_s)
       txt += `  (tempo total ${fmtTempo(flow.progresso.elapsed_s)})`;
     lembrarSeed('flow-seed-fixa', flow.seed); if(flow.seed!=null) txt += `\nSeed usada: ${flow.seed}`;
@@ -2040,298 +1904,118 @@ $('flow-usar-cena').addEventListener('click', async ()=>{
     img.src='/'+flowImagemAtual; img.classList.remove('oculto');
     $('dica-foto-cena').classList.add('oculto');
     $('remover-foto-cena').classList.remove('oculto');
-    $('flow-msg').innerHTML='<div class="ok">Imagem coberta pronta como cena na aba Foto.</div>';
+    $('flow-msg').innerHTML='<div class="ok">Imagem coberta pronta como cena em Trocar na Foto.</div>';
     definirAba('foto');
     const alvo=$('drop-foto-cena');
     if(alvo.scrollIntoView) alvo.scrollIntoView({behavior:'smooth', block:'center'});
   }catch(e){
-    $('flow-msg').innerHTML='<div class="erro">Não consegui usar a imagem como cena. Baixe ela e escolha na cena da aba Foto.</div>';
+    $('flow-msg').innerHTML='<div class="erro">Não consegui usar a imagem como cena. Baixe ela e escolha na cena de Trocar na Foto.</div>';
   }
 });
 
 
 
-function inpaintCanvas(){ return $('inpaint-canvas'); }
-function inpaintSalvarHistorico(){
-  const c = inpaintCanvas();
-  if(!c.width) return;
-  inpaintHistorico.push(c.toDataURL());
-  if(inpaintHistorico.length > 20) inpaintHistorico.shift();
-}
-function inpaintAtualizarDica(){
-  const temFoto=!!$('inpaint-foto').files[0];
-  $('inpaint-sobreposto').classList.toggle('oculto', !temFoto);
-  $('inpaint-dica-pintar').textContent = inpaintPinturaSalva
-    ? 'Pintura salva. Clique na foto para repintar.'
-    : 'Clique na foto para pintar a área que deve mudar.';
-  $('inpaint-abrir-popup').textContent = inpaintPinturaSalva ? 'Repintar área' : 'Pintar área';
-}
-function inpaintMostrarAguardando(texto){
-  const bloco=$('inpaint-resultado-bloco');
-  bloco.classList.add('aguardando'); bloco.classList.remove('pintada');
-  $('inpaint-pintada-wrap').classList.add('oculto');
-  $('inpaint-placeholder-txt').textContent = texto || 'O resultado aparece aqui';
-}
-function inpaintMostrarPintada(){
-
-  const base=$('inpaint-base'), mascara=inpaintCanvas();
-  const escala=Math.min(1, 900/Math.max(1, base.naturalWidth));
-  const previa=document.createElement('canvas');
-  previa.width=Math.max(1, Math.round(base.naturalWidth*escala));
-  previa.height=Math.max(1, Math.round(base.naturalHeight*escala));
-  const ctx=previa.getContext('2d');
-  ctx.drawImage(base,0,0,previa.width,previa.height);
-  ctx.drawImage(mascara,0,0,previa.width,previa.height);
-  $('inpaint-pintada').src=previa.toDataURL('image/png');
-  const bloco=$('inpaint-resultado-bloco');
-  bloco.classList.remove('aguardando'); bloco.classList.add('pintada');
-  $('inpaint-pintada-wrap').classList.remove('oculto');
-}
-function inpaintAbrirPopup(){
-  if(!$('inpaint-foto').files[0] || !inpaintCanvas().width) return;
-  inpaintSnapshotPopup=inpaintCanvas().toDataURL();
-  inpaintHistorico=[];
-  $('inpaint-popup').classList.remove('oculto');
-  document.body.classList.add('sem-scroll');
-  $('inpaint-popup-salvar').focus();
-}
-function inpaintFecharPopup(){
-  $('inpaint-popup').classList.add('oculto');
-  document.body.classList.remove('sem-scroll');
-  inpaintPintando=false; inpaintUltimo=null;
-  inpaintCursorEsconder();
-}
-function inpaintCancelarPopup(){
-
-  const snapshot=inpaintSnapshotPopup;
-  inpaintFecharPopup();
-  if(!snapshot) return;
-  const c=inpaintCanvas(), ctx=c.getContext('2d');
-  const img=new Image();
-  img.onload=()=>{ ctx.clearRect(0,0,c.width,c.height); ctx.drawImage(img,0,0); };
-  img.src=snapshot;
-}
-function inpaintSalvarPopup(){
-  inpaintPinturaSalva = inpaintPixelsPintados() > 0;
-  inpaintSnapshotPopup=null; inpaintHistorico=[];
-  inpaintFecharPopup();
-  if(inpaintPinturaSalva){
-    inpaintMostrarPintada();
-    $('inpaint-msg').innerHTML='';
-  } else {
-    inpaintMostrarAguardando('Clique na foto à esquerda para pintar a área que deve mudar.');
-  }
-  inpaintAtualizarDica();
-}
-function removerInpaintUpload(){
-  limparInput('inpaint-foto');
-  const img=$('prev-inpaint-foto'); img.src=''; img.classList.add('oculto');
-  $('dica-inpaint-foto').classList.remove('oculto');
-  $('remover-inpaint-foto').classList.add('oculto');
-  inpaintFecharPopup();
-  const c=inpaintCanvas(); c.width=0; c.height=0;
-  inpaintHistorico=[]; inpaintUltimo=null; inpaintPintando=false;
-  inpaintPinturaSalva=false; inpaintSnapshotPopup=null;
-  $('inpaint-pintada').src='';
-  inpaintMostrarAguardando();
-  inpaintAtualizarDica();
-}
-ligarDrop('drop-inpaint-foto','inpaint-foto', f=>{
-  const url=URL.createObjectURL(f);
-  const img=$('prev-inpaint-foto');
-  img.src=url; img.classList.remove('oculto');
-  $('dica-inpaint-foto').classList.add('oculto');
-  $('remover-inpaint-foto').classList.remove('oculto');
-  inpaintIgnoradoId=inpaintAtualId; inpaintAtualId=null; inpaintImagemAtual=null;
-  $('inpaint-resultados').innerHTML='';
-  inpaintPinturaSalva=false; inpaintSnapshotPopup=null;
-  inpaintMostrarAguardando('Clique na foto à esquerda para pintar a área que deve mudar.');
-  const base=$('inpaint-base');
-  base.onload=()=>{
-    const c=inpaintCanvas();
-    c.width=base.naturalWidth; c.height=base.naturalHeight;
-    inpaintHistorico=[];
-    inpaintAtualizarDica();
-  };
-  base.src=url;
-  inpaintAtualizarDica();
-}, ()=>{
-
-  if($('inpaint-foto').files[0] && inpaintCanvas().width){
-    inpaintAbrirPopup();
-    return true;
-  }
-  return false;
-});
-$('inpaint-abrir-popup').addEventListener('click', e=>{ e.stopPropagation(); inpaintAbrirPopup(); });
-$('inpaint-popup-salvar').addEventListener('click', inpaintSalvarPopup);
-$('inpaint-popup-cancelar').addEventListener('click', inpaintCancelarPopup);
-$('inpaint-popup-fechar').addEventListener('click', inpaintCancelarPopup);
-$('inpaint-popup').addEventListener('click', e=>{
-  if(e.target===$('inpaint-popup')) inpaintCancelarPopup();
-});
-document.addEventListener('keydown', e=>{
-  if(e.key==='Escape' && !$('inpaint-popup').classList.contains('oculto'))
-    inpaintCancelarPopup();
-});
-$('remover-inpaint-foto').addEventListener('click', e=>{
-  e.preventDefault(); if(e.stopPropagation) e.stopPropagation();
-  removerInpaintUpload();
-});
-document.querySelectorAll('.inpaint-btn[data-inpaint-ferramenta]').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    inpaintFerramenta = btn.dataset.inpaintFerramenta;
-    document.querySelectorAll('.inpaint-btn[data-inpaint-ferramenta]').forEach(b=>{
-      const ativo = b.dataset.inpaintFerramenta === inpaintFerramenta;
-      b.classList.toggle('ativo', ativo);
-      b.setAttribute('aria-pressed', String(ativo));
-    });
-    inpaintCursorTamanho();
+const KREA2_FORMATO_DESCS = {
+  pago:'Pago 9:16: foto vertical de tela cheia, para o conteúdo pago.',
+  feed:'Feed 4:5: foto vertical de feed, um pouco menos alta.',
+};
+function definirKrea2Formato(formato){
+  krea2Formato = KREA2_FORMATO_DESCS[formato] ? formato : 'pago';
+  document.querySelectorAll('.krea-btn[data-krea2-formato]').forEach(b=>{
+    const ativo = b.dataset.krea2Formato === krea2Formato;
+    b.classList.toggle('ativo', ativo);
+    b.setAttribute('aria-pressed', String(ativo));
   });
-});
-$('inpaint-tamanho').addEventListener('input', e=>{
-  $('inpaint-tamanho-valor').textContent = e.target.value;
-  inpaintCursorTamanho();
-});
-function inpaintCursorTamanho(){
-
-
-  const d=Number($('inpaint-tamanho').value||60);
-  const cur=$('inpaint-cursor');
-  cur.style.width=d+'px'; cur.style.height=d+'px';
-  cur.classList.toggle('borracha', inpaintFerramenta==='borracha');
+  $('krea2-formato-desc').textContent = KREA2_FORMATO_DESCS[krea2Formato];
 }
-function inpaintCursorMover(e){
-  const palco=$('inpaint-palco'), r=palco.getBoundingClientRect();
-  const cur=$('inpaint-cursor');
-  const x=e.clientX-r.left, y=e.clientY-r.top;
-  if(x<0||y<0||x>r.width||y>r.height){ cur.style.display='none'; return; }
-  inpaintCursorTamanho();
-  cur.style.left=x+'px'; cur.style.top=y+'px';
-  cur.style.display='block';
-}
-function inpaintCursorEsconder(){ $('inpaint-cursor').style.display='none'; }
-function inpaintPosicao(e){
-  const c=inpaintCanvas(), r=c.getBoundingClientRect();
-  return {x:(e.clientX-r.left)*c.width/r.width,
-          y:(e.clientY-r.top)*c.height/r.height,
-          escala:c.width/r.width};
-}
-function inpaintTraco(de, ate){
-  const c=inpaintCanvas(), ctx=c.getContext('2d');
-  const tamanho=Number($('inpaint-tamanho').value||60)*ate.escala;
-  ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=tamanho;
-  if(inpaintFerramenta==='borracha'){
-    ctx.globalCompositeOperation='destination-out';
-    ctx.strokeStyle='rgba(0,0,0,1)';
-  } else {
-    ctx.globalCompositeOperation='source-over';
-    ctx.strokeStyle='rgba(46,204,64,0.55)';
-  }
-  ctx.beginPath(); ctx.moveTo(de.x,de.y); ctx.lineTo(ate.x,ate.y); ctx.stroke();
-  ctx.globalCompositeOperation='source-over';
-}
-$('inpaint-canvas').addEventListener('pointerdown', e=>{
-  if(!inpaintCanvas().width) return;
-  e.preventDefault();
-  inpaintSalvarHistorico();
-  inpaintPintando=true;
-  inpaintCursorMover(e);
-  inpaintUltimo=inpaintPosicao(e);
-  inpaintTraco(inpaintUltimo, inpaintUltimo);
-  if(e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId);
-});
-$('inpaint-canvas').addEventListener('pointermove', e=>{
-  inpaintCursorMover(e);
-  if(!inpaintPintando) return;
-  const pos=inpaintPosicao(e);
-  inpaintTraco(inpaintUltimo, pos);
-  inpaintUltimo=pos;
-});
-$('inpaint-canvas').addEventListener('pointerenter', inpaintCursorMover);
-$('inpaint-canvas').addEventListener('pointerleave', ()=>{
-  if(!inpaintPintando) inpaintCursorEsconder();
-});
-['pointerup','pointercancel'].forEach(ev=>
-  $('inpaint-canvas').addEventListener(ev, ()=>{
-    inpaintPintando=false; inpaintUltimo=null;
-  }));
-$('inpaint-desfazer').addEventListener('click', ()=>{
-  const anterior=inpaintHistorico.pop();
-  if(!anterior) return;
-  const c=inpaintCanvas(), ctx=c.getContext('2d');
-  const img=new Image();
-  img.onload=()=>{ ctx.clearRect(0,0,c.width,c.height); ctx.drawImage(img,0,0); };
-  img.src=anterior;
-});
-$('inpaint-limpar').addEventListener('click', ()=>{
-  const c=inpaintCanvas();
-  if(!c.width) return;
-  inpaintSalvarHistorico();
-  c.getContext('2d').clearRect(0,0,c.width,c.height);
-});
-function inpaintPixelsPintados(){
-  const c=inpaintCanvas();
-  if(!c.width) return 0;
-  const dados=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
-  let total=0;
-  for(let i=3;i<dados.length;i+=16) if(dados[i]>0) total++;
-  return total;
-}
-function inpaintExportar(callback){
-  const base=$('inpaint-base'), mascara=inpaintCanvas();
-  const saida=document.createElement('canvas');
-  saida.width=base.naturalWidth; saida.height=base.naturalHeight;
-  const ctx=saida.getContext('2d');
-  ctx.fillStyle='#000'; ctx.fillRect(0,0,saida.width,saida.height);
-  ctx.drawImage(base,0,0);
-  ctx.globalCompositeOperation='destination-out';
-  ctx.drawImage(mascara,0,0);
-  saida.toBlob(callback, 'image/png');
-}
-$('inpaint-gerar').addEventListener('click', ()=>{
-  if(!$('inpaint-foto').files[0]){
-    $('inpaint-msg').innerHTML='<div class="erro">Escolha a foto base do inpaint.</div>';
-    return;
-  }
-  const pixels=inpaintPixelsPintados();
-  if(!inpaintPinturaSalva || !pixels){
-    $('inpaint-msg').innerHTML='<div class="erro">Pinte a área que deve mudar antes de gerar: clique na foto, pinte no popup e clique em Salvar.</div>';
-    return;
-  }
-  inpaintExportar(async blob=>{
-    if(!blob){
-      $('inpaint-msg').innerHTML='<div class="erro">Não consegui preparar a foto com a máscara.</div>';
-      return;
-    }
-    const fd=new FormData();
-    fd.append('imagem', blob, 'foto-com-mascara.png');
-    fd.append('mascara_pixels', String(pixels));
-    fd.append('prompt', $('inpaint-prompt').value);
-    fd.append('negativo', $('inpaint-negativo').value);
-    fd.append('seed', seedValor('inpaint-seed-fixa'));
-    $('inpaint-msg').innerHTML='';
-    inpaintIgnoradoId=null;
-    const r=await fetch('/api/inpaint',{method:'POST',body:fd});
+async function carregarLorasKrea2(){
+  const sel1=$('krea2-lora-personagem'), sel2=$('krea2-lora-segunda');
+  const atual1=sel1.value, atual2=sel2.value;
+  try{
+    const r=await fetch('/api/krea2/loras');
     const d=await r.json();
-    if(!r.ok){
-      $('inpaint-msg').innerHTML=`<div class="erro">${escapar(d.erro||'Erro ao iniciar o Inpaint.')}</div>`;
-    } else {
-      inpaintAtualId=d.inpaint_id;
-      inpaintRodando=true;
-      inpaintMostrarPintada();
-    }
-    atualizarBarra(); status();
-  });
+    if(!d.ok || !Array.isArray(d.loras) || !d.loras.length) throw new Error(d.erro||'sem lista');
+    const montar=(sel,atual,nenhuma)=>{
+      sel.innerHTML='';
+      if(nenhuma){ const o=document.createElement('option'); o.value='nenhuma'; o.textContent='Nenhuma'; sel.appendChild(o); }
+      d.loras.forEach(nome=>{ const o=document.createElement('option'); o.value=nome; o.textContent=nome; sel.appendChild(o); });
+      sel.value=[...sel.options].some(o=>o.value===atual) ? atual : (nenhuma ? 'nenhuma' : d.loras[0]);
+    };
+    montar(sel1,atual1,false); montar(sel2,atual2,true);
+  }catch(e){
+    $('krea2-lora-aviso').textContent='Não consegui listar as LoRAs do ComfyUI; ficam os padrões. A LoRA precisa ser de Krea 2; outra arquitetura não carrega.';
+  }
+}
+carregarLorasKrea2();
+document.querySelectorAll('.krea-btn[data-krea2-formato]').forEach(btn=>{
+  btn.addEventListener('click', ()=>definirKrea2Formato(btn.dataset.krea2Formato));
 });
-function mostrarInpaint(inpaint){
-  if(!inpaint || !inpaint.status){ inpaintRodando=false; return; }
-  if(inpaint.id && inpaint.id!==inpaintIgnoradoId) inpaintAtualId=inpaint.id;
-  inpaintRodando=['enviando','gerando','baixando'].includes(inpaint.status);
-  if(inpaintRodando){
-    if(inpaint.progresso){
-      progressoAtual=inpaint.progresso;
-      progressoRecebidoEm=Date.now();
+definirKrea2Formato('pago');
+
+$('krea2-gerar').addEventListener('click', async ()=>{
+  if(krea2Rodando || fotoRodando || flowRodando || jobRodando || checkRodando) return;
+  const prompts = [1,2,3,4].map(n=>$('krea2-prompt'+n).value);
+  if(!prompts.some(t=>t.trim())){
+    $('krea2-msg').innerHTML='<div class="erro">Escreva pelo menos um prompt (Cena 1 a 4) para gerar as fotos.</div>';
+    return;
+  }
+  const fd=new FormData();
+  prompts.forEach((t,i)=>fd.append('prompt'+(i+1), t));
+  fd.append('formato', krea2Formato);
+  fd.append('lora_personagem', $('krea2-lora-personagem').value);
+  fd.append('forca_personagem', $('krea2-forca-personagem').value);
+  fd.append('lora_segunda', $('krea2-lora-segunda').value);
+  fd.append('forca_segunda', $('krea2-forca-segunda').value);
+  fd.append('seed', seedValor('krea2-seed-fixa'));
+  $('krea2-msg').innerHTML='';
+  krea2IgnoradoId = null;
+  krea2Imagens = []; krea2RenderAssinatura = '';
+  $('krea2-resultados').innerHTML='';
+  $('krea2-resultado-bloco').classList.add('oculto');
+  try{
+    const r=await fetch('/api/krea2',{method:'POST',body:fd});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){
+      $('krea2-msg').innerHTML=`<div class="erro">${escapar(d.erro||'Erro ao iniciar as fotos.')}</div>`;
+    } else {
+      krea2AtualId = d.krea2_id;
+      krea2Rodando = true;
+      lembrarSeed('krea2-seed-fixa', d.seed);
+    }
+  }catch(e){
+    $('krea2-msg').innerHTML='<div class="erro">Não consegui falar com o servidor do @arisfodeles para gerar as fotos.</div>';
+  }
+  atualizarBarra(); status();
+});
+
+function renderKrea2Resultados(){
+  const assinatura = krea2Imagens.map(im=>im.cena+':'+im.caminho).join('|');
+  if(assinatura === krea2RenderAssinatura) return;
+  krea2RenderAssinatura = assinatura;
+  $('krea2-resultado-bloco').classList.toggle('oculto', !krea2Imagens.length);
+  $('krea2-resultados').innerHTML = krea2Imagens.map(im=>
+    `<div class="krea-resultado">
+       <h3>Cena ${escapar(im.cena)}</h3>
+       <img src="/${escapar(im.caminho)}" alt="Foto da modelo na cena ${escapar(im.cena)}">
+       <div class="krea-acoes">
+         <button type="button" class="krea-usar-foto" data-krea2-usar="${escapar(im.caminho)}">Usar em Trocar na Foto</button>
+         <a class="dl" href="/${escapar(im.caminho)}" download>⬇ Baixar</a>
+       </div>
+     </div>`).join('');
+}
+
+function mostrarKrea2(krea2){
+  if(!krea2 || !krea2.status){ krea2Rodando=false; return; }
+  if(krea2.id && krea2.id!==krea2IgnoradoId) krea2AtualId = krea2.id;
+  krea2Rodando = ['enviando','gerando','baixando'].includes(krea2.status);
+  if(krea2Rodando){
+    if(krea2.imagens && krea2.imagens.length){
+      krea2Imagens = krea2.imagens;
+      renderKrea2Resultados();
+    }
+    if(krea2.progresso){
+      progressoAtual = krea2.progresso;
+      progressoRecebidoEm = Date.now();
       $('progresso').classList.remove('oculto');
       $('prog-fill').classList.remove('erro');
       tickProgresso();
@@ -2339,78 +2023,71 @@ function mostrarInpaint(inpaint){
     atualizarBarra();
     return;
   }
-  if(inpaint.id && inpaint.id===inpaintIgnoradoId) return;
-  if(inpaint.status==='pronto' && inpaint.imagens && inpaint.imagens.length){
-    if(!inpaintImagemAtual || !inpaint.imagens.includes(inpaintImagemAtual))
-      inpaintImagemAtual=inpaint.imagens[0];
-    $('inpaint-resultados').innerHTML=inpaint.imagens.map((caminho,i)=>
-      `<div class="inpaint-resultado${caminho===inpaintImagemAtual?' selecionada':''}" data-inpaint-opcao="${escapar(caminho)}">
-         <h3>Opção ${i+1}</h3>
-         <img src="/${escapar(caminho)}" alt="Opção ${i+1} do inpaint">
-         <div class="inpaint-acoes"><a class="dl" href="/${escapar(caminho)}" download>⬇ Baixar</a></div>
-       </div>`).join('');
-    $('inpaint-resultado-bloco').classList.remove('aguardando');
-    $('inpaint-resultado-bloco').classList.remove('pintada');
-    $('inpaint-pintada-wrap').classList.add('oculto');
-    let txt=inpaint.mensagem||'Inpaint pronto.';
-    if(inpaint.progresso && inpaint.progresso.elapsed_s)
-      txt+=`  (tempo total ${fmtTempo(inpaint.progresso.elapsed_s)})`;
-    lembrarSeed('inpaint-seed-fixa', inpaint.seed); if(inpaint.seed!=null) txt+=`\nSeed usada: ${inpaint.seed}`;
-    $('inpaint-msg').innerHTML=`<div class="ok">${escapar(txt)}</div>`;
-  } else if(inpaint.status==='erro' || inpaint.status==='cancelado'){
-    if(inpaintPinturaSalva) inpaintMostrarPintada();
-    let txt=inpaint.mensagem||'';
-    lembrarSeed('inpaint-seed-fixa', inpaint.seed); if(inpaint.seed!=null) txt+=`\nSeed usada: ${inpaint.seed}`;
-    $('inpaint-msg').innerHTML=`<div class="${inpaint.status==='erro'?'erro':'ok'}">${escapar(txt)}</div>`;
-    inpaintIgnoradoId=inpaint.id;
+  if(krea2.id && krea2.id===krea2IgnoradoId) return;
+  if(krea2.imagens && krea2.imagens.length){
+    krea2Imagens = krea2.imagens;
+    renderKrea2Resultados();
+  }
+  if(krea2.status==='pronto'){
+    let txt = krea2.mensagem || 'Fotos prontas. Escolha uma e clique em Usar em Trocar na Foto.';
+    if(krea2.progresso && krea2.progresso.elapsed_s)
+      txt += `  (tempo total ${fmtTempo(krea2.progresso.elapsed_s)})`;
+    lembrarSeed('krea2-seed-fixa', krea2.seed); if(krea2.seed!=null) txt += `\nSeed usada: ${krea2.seed}`;
+    $('krea2-msg').innerHTML=`<div class="ok">${escapar(txt)}</div>`;
+  } else if(krea2.status==='erro' || krea2.status==='cancelado'){
+    let txt = krea2.mensagem || '';
+    lembrarSeed('krea2-seed-fixa', krea2.seed); if(krea2.seed!=null) txt += `\nSeed usada: ${krea2.seed}`;
+    $('krea2-msg').innerHTML=`<div class="${krea2.status==='erro'?'erro':'ok'}">${escapar(txt)}</div>`;
+    krea2IgnoradoId = krea2.id;
   }
   atualizarBarra();
 }
-$('inpaint-resultados').addEventListener('click', e=>{
-  if(e.target.closest('a')) return;
-  const card=e.target.closest('[data-inpaint-opcao]');
-  if(!card) return;
-  inpaintImagemAtual=card.dataset.inpaintOpcao;
-  document.querySelectorAll('.inpaint-resultado').forEach(c=>
-    c.classList.toggle('selecionada', c.dataset.inpaintOpcao===inpaintImagemAtual));
-});
-async function inpaintUsarComo(destino){
-  if(!inpaintImagemAtual) return;
+
+
+async function krea2UsarNaFoto(caminho){
+  if(!caminho) return;
   try{
-    const blob=await (await fetch('/'+inpaintImagemAtual)).blob();
-    const nome=inpaintImagemAtual.split('/').pop()||'inpaint.png';
-    const arquivo=new File([blob], nome, {type:blob.type||'image/png'});
-    const inputId=destino==='cena' ? 'foto-cena' : 'referencia';
+    const blob = await (await fetch('/'+caminho)).blob();
+    const nome = caminho.split('/').pop() || 'foto-modelo.png';
+    const arquivo = new File([blob], nome, {type: blob.type || 'image/png'});
+    fotoModeloArquivo = arquivo;
     try{
-      const dt=new DataTransfer();
+      const dt = new DataTransfer();
       dt.items.add(arquivo);
-      $(inputId).files=dt.files;
+      $('foto-identidade').files = dt.files;
     }catch(_){  }
-    if(destino==='cena'){
-      const img=$('prev-foto-cena');
-      img.src='/'+inpaintImagemAtual; img.classList.remove('oculto');
-      $('dica-foto-cena').classList.add('oculto');
-      $('remover-foto-cena').classList.remove('oculto');
-      $('inpaint-msg').innerHTML='<div class="ok">Opção pronta como cena na aba Foto.</div>';
-      definirAba('foto');
-    } else {
-      refGerada=arquivo; temRef=true;
-      const img=$('prev-ref');
-      img.src='/'+inpaintImagemAtual; img.classList.remove('oculto');
-      $('dica-ref').classList.add('oculto'); $('icone-ref').classList.add('oculto');
-      $('remover-ref').classList.remove('oculto');
-      $('inpaint-msg').innerHTML='<div class="ok">Opção pronta como foto da modelo no Vídeo.</div>';
-      definirAba('video');
-    }
+    const img=$('prev-foto-identidade');
+    img.src='/'+caminho; img.classList.remove('oculto');
+    $('dica-foto-identidade').classList.add('oculto');
+    $('remover-foto-identidade').classList.remove('oculto');
+    $('krea2-msg').innerHTML='<div class="ok">Foto da modelo pronta em Trocar na Foto.</div>';
+    $('foto-msg').innerHTML='<div class="ok">Foto da modelo pronta. Agora coloque o frame do vídeo e gere.</div>';
+    definirAba('foto');
+    const alvo=$('drop-foto-identidade');
+    if(alvo.scrollIntoView) alvo.scrollIntoView({behavior:'smooth', block:'center'});
   }catch(e){
-    $('inpaint-msg').innerHTML='<div class="erro">Não consegui usar a opção. Baixe ela e escolha manualmente.</div>';
+    $('krea2-msg').innerHTML='<div class="erro">Não consegui usar a foto em Trocar na Foto. Baixe ela e escolha na foto da modelo.</div>';
   }
-  atualizarBarra();
 }
-$('inpaint-usar-cena').addEventListener('click', ()=>inpaintUsarComo('cena'));
-$('inpaint-usar-modelo').addEventListener('click', ()=>inpaintUsarComo('modelo'));
+$('krea2-resultados').addEventListener('click', e=>{
+  const btn=e.target.closest('[data-krea2-usar]');
+  if(!btn) return;
+  krea2UsarNaFoto(btn.dataset.krea2Usar);
+});
 
 
+function gerarNovasFotosKrea2(){
+  if(krea2Rodando || fotoRodando || flowRodando || jobRodando || checkRodando) return;
+  krea2IgnoradoId = krea2AtualId; krea2AtualId = null;
+  krea2Imagens = []; krea2RenderAssinatura = '';
+  [1,2,3,4].forEach(n=>{ $('krea2-prompt'+n).value=''; });
+  $('krea2-resultados').innerHTML='';
+  $('krea2-resultado-bloco').classList.add('oculto');
+  $('krea2-msg').innerHTML='';
+  atualizarBarra();
+  $('krea2-prompt1').focus();
+}
+$('krea2-nova-imagem').addEventListener('click', gerarNovasFotosKrea2);
 
 
 function apagarFotoResultado(){
@@ -2423,11 +2100,11 @@ function apagarFotoResultado(){
   atualizarBarra();
 }
 function gerarNovaImagemFoto(){
-  if(fotoRodando || jobRodando || checkRodando || flowRodando || inpaintRodando) return;
+  if(fotoRodando || jobRodando || checkRodando || flowRodando || krea2Rodando) return;
   apagarFotoResultado();
-  ['cena','identidade','corpo','novo-fundo'].forEach(removerFotoUpload);
+  ['cena','identidade'].forEach(removerFotoUpload);
   $('foto-prompt').value=''; limparSeed('foto-seed-fixa');
-  definirFotoModo(false); definirFotoResolucao(640);
+  definirFotoResolucao(640);
   atualizarBarra();
 }
 function apagarFlowResultado(){
@@ -2444,39 +2121,18 @@ function apagarFlowResultado(){
   atualizarBarra();
 }
 function gerarNovaImagemFlow(){
-  if(flowRodando || fotoRodando || jobRodando || checkRodando || inpaintRodando) return;
+  if(flowRodando || fotoRodando || jobRodando || checkRodando || krea2Rodando) return;
   apagarFlowResultado();
   removerFlowUpload();
   limparSeed('flow-seed-fixa');
   definirFlowExplicito(true);
   atualizarBarra();
 }
-function apagarInpaintResultado(){
-  if(inpaintRodando) return;
-  inpaintIgnoradoId = inpaintAtualId; inpaintAtualId = null; inpaintImagemAtual = null;
-  $('inpaint-resultados').innerHTML='';
-  $('inpaint-msg').innerHTML='';
-  if(inpaintPinturaSalva) inpaintMostrarPintada();
-  else inpaintMostrarAguardando($('inpaint-foto').files[0]
-    ? 'Clique na foto à esquerda para pintar a área que deve mudar.' : undefined);
-  atualizarBarra();
-}
-function gerarNovaImagemInpaint(){
-  if(inpaintRodando || flowRodando || fotoRodando || jobRodando || checkRodando) return;
-  inpaintIgnoradoId = inpaintAtualId; inpaintAtualId = null; inpaintImagemAtual = null;
-  removerInpaintUpload();
-  $('inpaint-resultados').innerHTML='';
-  $('inpaint-prompt').value=''; $('inpaint-negativo').value='';
-  limparSeed('inpaint-seed-fixa'); $('inpaint-msg').innerHTML='';
-  atualizarBarra();
-}
 $('foto-apagar-resultado').addEventListener('click', apagarFotoResultado);
 $('foto-nova-imagem').addEventListener('click', gerarNovaImagemFoto);
 $('flow-apagar-resultado').addEventListener('click', apagarFlowResultado);
 $('flow-nova-imagem').addEventListener('click', gerarNovaImagemFlow);
-$('inpaint-apagar-resultado').addEventListener('click', apagarInpaintResultado);
-$('inpaint-nova-imagem').addEventListener('click', gerarNovaImagemInpaint);
-
+  
 definirAba('foto');
 status();
 setInterval(status, 4000);

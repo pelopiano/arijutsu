@@ -103,15 +103,15 @@ USO NO DIA A DIA
    http://127.0.0.1:3010; no topo, "● ComfyUI" tem
    que estar com o pontinho verde. Se aparecer "ComfyUI offline"
    em vermelho, abra o ComfyUI e deixe ele rodando.
-3. No topo, abaixo do logo, o menu Foto | Inpaint | Foto Flow | Vídeo
+3. No topo, abaixo do logo, o menu Gerar Foto | Trocar na Foto | Preparar Flow | Gerar Vídeo
    (a aba aberta fica verde); abaixo dele, as quatro abas ficam
    dentro de um bloco único de conteúdo.
    A tela abre
-   na aba Foto (o começo do ciclo: gerar a foto da modelo na cena);
-   clique em Vídeo para o fluxo do vídeo. Trocar de aba não perde
+   em Trocar na Foto;
+   clique em Gerar Vídeo para o fluxo do vídeo. Trocar de aba não perde
    nada: uploads, prompts e seleções continuam onde estavam, e a
    barra de progresso e o Parar geração ficam no rodapé nas quatro.
-   Na aba Vídeo, no mesmo bloco, escolha o vídeo original
+   Em Gerar Vídeo, no mesmo bloco, escolha o vídeo original
    (qualquer duração) e a foto da personagem — clique ou arraste.
    Os cards de segmento aparecem na hora. Clique nos cards para
    escolher quais segmentos gerar (todos vêm selecionados; "Só o
@@ -124,7 +124,7 @@ USO NO DIA A DIA
    seed fica travada internamente (sem campo nenhum) a partir da
    primeira geração, até desmarcar.
 4. (Opcional, recomendado) Antes de gerar, aperte "Check Mask" (no
-   bloco da aba Vídeo, abaixo do prompt, ao lado direito do botão
+   bloco de Gerar Vídeo, abaixo do prompt, ao lado direito do botão
    "Gerar Vídeo"): ele roda só o rastreamento SAM3 do vídeo
    inteiro, sem gerar nada (leva bem menos que gerar). O resultado é
    o painel "Conferir a máscara", com dois vídeos lado a lado: à
@@ -158,7 +158,7 @@ USO NO DIA A DIA
    painel da máscara. "Voltar" fecha o painel e o "Gerar Vídeo"
    continua funcionando normalmente. O botão "Parar geração" também para um
    Check Mask em andamento, sem fechar o ComfyUI.
-5. Aperte o botão "Gerar Vídeo" dentro do bloco da aba Vídeo,
+5. Aperte o botão "Gerar Vídeo" dentro do bloco de Gerar Vídeo,
    abaixo do prompt (o resumo no rodapé discreto mostra quantos
    segmentos vão gerar e o tempo estimado) e espere. Durante a geração, o rodapé mostra a BARRA DE PROGRESSO: percentual, etapa
    (ex.: "gerando segmento 1 de 3"), tempo decorrido andando de
@@ -181,109 +181,57 @@ USO NO DIA A DIA
    no canto da prévia (vídeo ou foto): remove o arquivo, os cards de
    segmento somem (no caso do vídeo) e dá para subir outro na hora.
    Ao terminar uma geração, o botão "Check Mask" muda para
-   "Gerar Novo Vídeo": ele limpa a aba Vídeo (uploads, cards,
+   "Gerar Novo Vídeo": ele limpa Gerar Vídeo (uploads, cards,
    prompt/seed/modo/resolução e resultado) para começar outro ciclo
    do zero, e o botão volta a ser "Check Mask".
 
-TROCAR PESSOA NA FOTO (QWEN-IMAGE 2.1)
---------------------------------------
-Na aba Foto (a que abre primeiro) tem o bloco "Trocar pessoa na
-foto": ele gera a foto da modelo JA DENTRO da cena, para usar como
-referencia do video sem sair da interface (e a dica da referencia
-abaixo, resolvida num clique).
-1. Chave Pessoa/Fundo, igual ao seu workflow. Pessoa (desligada):
-   3 slots — cena (frame original), identidade da modelo (foto 01) e
-   corpo dela (foto 02, opcional); troca a mulher da cena inteira
-   pela modelo, mantendo pose, roupa, fundo e luz. Fundo (ligada):
-   so 2 slots — cena original + novo fundo (opcional); mantem a
-   mulher e troca so o fundo. Com imagem de novo fundo, ela e a
-   referencia do cenario; sem imagem, o prompt descreve o fundo.
-   Identidade/corpo nao aparecem nem sao enviados no modo Fundo
-   (e alternar a chave nao apaga os uploads de nenhum modo).
+GERAR A FOTO DA MODELO (GERAR FOTO)
+-----------------------------------
+Em Gerar Foto voce gera as fotos da modelo sem sair da interface:
+1. Cole um prompt em cada caixa Cena 1 a 4 (pode preencher so as
+   que quiser; caixa vazia nao gera). Dica do fluxo: gere a foto
+   parecida com o frame inicial do video que voce vai animar.
+2. Formato: Pago 9:16 ou Feed 4:5. Escolha a LoRA da personagem
+   e a segunda LoRA nas listas (arquivos .safetensors do ComfyUI)
+   e as forcas (padrao 0,60 e 0,70). Segunda LoRA em "Nenhuma"
+   para feed SFW. A LoRA precisa ser de Krea 2; outra arquitetura
+   nao carrega. Seed fixa e so o checkbox.
+3. "Gerar fotos" gera todas as cenas preenchidas de uma vez.
+   Em cada resultado, "Usar em Trocar na Foto" joga a foto direto no
+   slot Foto da modelo de Trocar na Foto.
+Pre-requisitos: modelos krea2_turbo_fp8_scaled.safetensors,
+qwen3vl_4b_fp8_scaled.safetensors, qwen_image_vae.safetensors e as
+LoRAs escolhidas (padrao asig2-krea2.safetensors e
+NSFW_Krea2_loRA_ep9_v2.safetensors) nas pastas de sempre. Se faltar algum, a tela nomeia o que falta.
 
-   Sem ControlNet: a pose e o corpo da cena sao preservados
-   pelo proprio Qwen ao trocar a identidade. Atencao: em close
-   bem fechado (so o rosto no quadro) ele pode manter a mulher
-   original em vez de trocar — hipotese em teste; frame com
-   ombros/corpo aparecendo troca melhor.
-2. O prompt funciona como no video: o campo abre vazio e o padrao
-   fica escondido — deixando vazio, entra o prompt padrao do modo
-   (Pessoa ou Fundo); preenchendo, vale o seu texto, e trocar a
-   chave nao apaga o que voce escreveu. Sem a foto de corpo, o
-   padrao se ajusta sozinho para nao citar a imagem 3.
-3. Abaixo dos uploads, a esquerda ficam empilhados Chave,
-   Resolucao e Prompt (os tres do mesmo tamanho); a direita
-   fica a explicacao da aba com o passo a passo. Resolucao da foto
-   (512 / 640 / 768, padrao 640): 512 valida rapido, 640 e o
-   equilibrio, 768 tem mais detalhe e demora mais.
-4. Checkbox "Seed fixa" acima do prompt: desmarcado = aleatoria;
-   marcado, a seed trava internamente sem campo nenhum.
-   "Gerar foto" manda para o ComfyUI (CFG 1) e a barra do rodape
-   acompanha o progresso; "Parar geracao" tambem para.
-5. Com a foto pronta, "Usar como foto da modelo" joga ela direto no
-   campo Personagem do video e ja troca para a aba Vídeo, com a foto
-   no lugar. Ai e so escolher o video e gerar.
+COLOCAR A MODELO NO CENARIO DO FRAME (TROCAR NA FOTO)
+-----------------------------------------------
+Em Trocar na Foto (a que abre primeiro) a modelo entra no cenario real
+do frame, para usar como referencia do video:
+1. Slot 1, Frame do video: o frame original, com o cenario.
+2. Slot 2, Foto da modelo: a foto gerada dela (rosto e corpo
+   visiveis), por exemplo vinda de Gerar Foto.
+3. Resolucao 512 / 640 / 768 (padrao 640). Prompt vazio usa o
+   padrao escondido de troca inteira; preenchendo, vale o seu.
+   Seed fixa e so o checkbox.
+4. "Gerar foto" manda para o ComfyUI e a barra do rodape acompanha.
+5. Com a foto pronta, "Usar como referencia no Video" joga ela no
+   campo Personagem, ja seleciona o modo Animation e troca para a
+   Gerar Video. Ai e so escolher o video e gerar.
+Atencao: em close bem fechado (so o rosto no quadro) a troca pode
+manter a mulher original; frame com ombros/corpo troca melhor.
 Pre-requisitos da foto: nos UnetLoaderGGUF, QwenImage21Cache e
 TextEncodeQwenImage21 instalados e os modelos
 qwen-image-2.1-Q4_K_M.gguf, qwen3vl_8b_w4a8.safetensors e
-qwen_image_2.1_vae_bf16.safetensors nas pastas de sempre. Nao
-precisa de nenhum modelo de ControlNet. Se faltar algum, a tela
-nomeia exatamente o que falta em vez de erro generico.
-O workflow da foto tambem vem embutido (@arisfodeles-workflow-qwen.json, do seu
-QWEN-IMAGE-21-PESSOA-OU-FUNDO.json); nao precisa abrir no ComfyUI.
-Uma coisa por vez: foto, Inpaint, Foto Flow, Check mask e video nao rodam juntos.
+qwen_image_2.1_vae_bf16.safetensors nas pastas de sempre. Se
+faltar algum, a tela nomeia exatamente o que falta.
+Uma coisa por vez: Gerar Foto, Trocar na Foto, Preparar Flow,
+Check mask e Gerar Video nao rodam juntos.
 
-INPAINT (PINTAR A AREA QUE MUDA)
---------------------------------
-Na aba "Inpaint" esta o workflow de inpainting (v7 corrigido): voce
-pinta a area que deve ser refeita e o resto da foto fica como esta.
-1. Suba a foto base (clique ou arraste) no bloco da esquerda.
-   Depois clique na foto (ou no botao "Pintar area", sobreposto
-   na parte de baixo da caixa): abre um popup grande com a foto
-   para pintar.
-2. No popup, pinte SO a area que deve mudar, passando um pouco
-   alem dela sobre a pele ao redor. Ferramentas: Pincel, Borracha,
-   tamanho do pincel, Desfazer e Limpar pintura. O cursor e um
-   circulo do tamanho exato do pincel/borracha, para ver a area
-   que sera afetada. A pintura verde e
-   a mascara: pintado = muda, resto = fica. Clique em "Salvar":
-   o popup fecha e a foto pintada aparece no bloco da direita.
-   "Cancelar" (ou Esc, ou clicar fora) fecha sem mudar nada.
-   Para repintar, clique de novo na foto da esquerda. Sem pintura
-   salva, o "Gerar inpaint" avisa para pintar primeiro.
-3. Prompt e prompt negativo abrem vazios e usam os padroes do
-   workflow (escopo limitado a area pintada); preenchidos, valem os
-   seus textos, como escritos, lado a lado na mesma linha.
-   Checkbox "Seed fixa" acima do prompt positivo: desmarcado =
-   aleatoria; marcado, a seed trava internamente. A tela ja abre
-   em dois blocos: upload a esquerda e, a direita, o bloco vazio
-   aguardando (primeiro a foto pintada, depois o resultado).
-4. "Gerar inpaint" manda para o ComfyUI; a barra do rodape acompanha
-   e "Parar geracao" para, como nas outras abas. A foto pintada
-   fica a direita durante a geracao e o resultado troca ela pelas
-   4 opcoes, todas para baixar (tambem em saidas/inpaint-<data>/).
-5. Clique numa opcao para selecionar e use "Usar como cena na aba
-   Foto" ou "Usar como foto da modelo no Video" para seguir o ciclo
-   sem baixar e subir de novo. Trocar de aba nao perde a pintura.
-Pre-requisitos do Inpaint (so ele depende disto; as outras abas
-seguem livres se faltar algo): checkpoint
-lustifySDXLNSFW_apexINPAINTING.safetensors em models/checkpoints e
-os nos do workflow, incluindo ColorMatchV2 (KJNodes) e
-GrowMask/FeatherMask. Se faltar algum, a tela nomeia exatamente o
-que falta. O workflow vem embutido (@arisfodeles-workflow-inpaint.json, do
-lara-nsfw-v7-lustify-inpainting corrigido: FeatherMask 8, GrowMask
-16, CFG 4.5). Se a roupa voltar como fantasma, pinte um pouco mais
-alem dela; o ajuste fino continua sendo no workflow solto.
-Para adicionar roupa, escreva a peca no prompt positivo: o sistema
-usa modelo neutro e forca uma peca unica continua, opaca, cobrindo
-toda a area pintada incluindo o centro, sem abertura nem pele no
-meio. A pintura verde e so a marcacao da mascara na tela; ela nao
-vai como pixel verde para o modelo, pois a area pintada vai
-transparente no canal alpha da foto enviada.
 
-FOTO FLOW (MASCARA + GUIA + PROMPT PARA O FLOW)
+PREPARAR FLOW (MASCARA + GUIA + PROMPT PARA O FLOW)
 ----------------------------------------------
-Na aba "Foto Flow" esta o workflow v9 que veste a mulher
+Em "Preparar Flow" esta o workflow v9 que veste a mulher
 (cropped preto + short de lycra) e monta o pacote para o Google Flow,
 sem precisar abrir o workflow no ComfyUI.
 1. Suba o frame original (clique ou arraste).
@@ -295,7 +243,7 @@ sem precisar abrir o workflow no ComfyUI.
    trava internamente. A tela ja abre em dois blocos: frame a
    esquerda e, a direita, o bloco vazio "O resultado aparece
    aqui", onde o resultado entra.
-3. "Gerar Foto Flow" manda para o ComfyUI; a barra do rodape
+3. "Preparar Flow" manda para o ComfyUI; a barra do rodape
    acompanha e "Parar geracao" para, como nas outras abas.
 4. Resultados na tela, todos para baixar: imagem coberta (ou o
    frame usado, com Explícito desligado), mascara, guia composta e
@@ -308,11 +256,16 @@ sem precisar abrir o workflow no ComfyUI.
    Como usar no Flow: cena vestida = guia composta. Cena explicita
    coberta = mascara sozinha se a composta censurar. Junto vao a
    identidade (01), um corpo (02 ou 02b) e o texto do prompt-flow.txt.
-5. "Usar imagem coberta como cena na aba Foto" joga a imagem
-   coberta direto no slot Cena da aba Foto (Qwen), sem baixar e
+   O prompt e generico (serve para qualquer modelo, sem nome fixo):
+   a orientacao (retrato/paisagem/quadrada) vem das dimensoes reais
+   do frame enviado, e a roupa cropped + short so aparece com a
+   chave Explícito ligada; desligada, o prompt descreve a roupa
+   real da foto.
+5. "Usar imagem coberta como cena em Trocar na Foto" joga a
+   imagem coberta direto no slot Frame de Trocar na Foto, sem baixar e
    subir de novo. Trocar de aba nao perde nada: frame, chave,
    resultados e prompt continuam onde estavam.
-Pre-requisitos da Foto Flow (so ela depende disto; Foto e Video
+Pre-requisitos de Preparar Flow (so ele depende disto; as outras abas
 seguem livres se faltar algo): nos JoyCaption GGUF (JC_GGUF_adv),
 DWPose (DWPreprocessor) e YOLO/Impact (UltralyticsDetectorProvider,
 SegmDetectorCombined_v2); modelos JoyCaption GGUF + mmproj em
@@ -372,15 +325,12 @@ LIMITES DESTA VERSÃO
   curto (5s, só o SEG1 selecionado) primeiro, depois um de 18s, e só
   então um de 1 minuto.
 
-APAGAR RESULTADO / GERAR NOVA IMAGEM (Foto, Inpaint e Foto Flow)
+APAGAR RESULTADO / GERAR NOVA IMAGEM (Trocar na Foto e Preparar Flow)
 ----------------------------------------------------------------
 No resultado, "Apagar resultado" (lixeira) apaga so o resultado
-da aba e volta ao bloco vazio (no Inpaint, volta a foto pintada);
 uploads, pintura, prompts e seed ficam. Ao lado do botao Gerar,
 "Gerar nova imagem" limpa a aba inteira (uploads, pintura,
 resultado, prompts e Seed fixa desmarcada) para comecar do zero.
-A aba Inpaint esta desativada por enquanto: aparece cinza no menu
-e nao e clicavel; Foto, Foto Flow e Video funcionam normalmente.
 
 PADRAO DAS ABAS
 ---------------
