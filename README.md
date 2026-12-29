@@ -42,3 +42,36 @@ checkbox "Seed fixa" e popup de pintura no Inpaint.
 3. **ffmpeg** no PATH, para juntar os segmentos e colar o áudio.
 
 Detalhes de uso e da lista de modelos: ver `COMO-USAR.txt`.
+
+## Como abrir
+
+Os abridores sobem o ComfyUI (porta 8188) e a interface (porta 3010)
+juntos e abrem o navegador já no ponto de usar.
+
+**Windows:** dois cliques em `ABRIR-INTERFACE.bat` dentro da pasta
+`arisfodeles`, ou no terminal (PowerShell ou cmd):
+
+```bat
+cd arisfodeles
+.\ABRIR-INTERFACE.bat
+```
+
+**Linux:** no terminal:
+
+```bash
+chmod +x ~/arisfodeles/abrir-arisfodeles.sh   # só na primeira vez
+~/arisfodeles/abrir-arisfodeles.sh
+```
+
+## Primeira vez: aba Requisitos
+
+Baixou o @arisfodeles e não tem ComfyUI, nós ou modelos instalados?
+Abra a interface, vá na aba **Requisitos** e clique em
+**Baixar e instalar requisitos**. Ele instala tudo automaticamente —
+ComfyUI, nós customizados e modelos, cada um na pasta certa — com
+barra de progresso, funcionando em Windows e Linux. Rodar de novo pula
+o que já está completo e não apaga nada.
+
+As LoRAs do Civitai são o único item manual, porque exigem login: a
+própria aba lista cada uma com o link para baixar e colocar em
+`models/loras`.
