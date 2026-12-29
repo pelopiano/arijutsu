@@ -520,6 +520,51 @@ video.mascara{margin-top:0}
   .abas-in{flex-wrap:wrap;justify-content:center}
   .aba-btn{min-width:0;padding-left:18px;padding-right:18px}
 }
+
+
+.req-topo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media(max-width:900px){.req-topo{grid-template-columns:minmax(0,1fr)}}
+.req-card{border:1px solid var(--borda);border-radius:18px;padding:14px;min-width:0;box-sizing:border-box}
+.req-card h2{margin-bottom:12px}
+.req-linha-info{display:flex;justify-content:space-between;gap:16px;height:20px;line-height:20px;font-size:13.5px;color:var(--mut);margin-bottom:6px}
+.req-linha-info b{color:var(--txt);font-weight:650;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.req-caminho{width:100%;background:#0f0f16;border:1px solid var(--borda);border-radius:10px;color:var(--txt);padding:10px 12px;font-family:Consolas,monospace;font-size:13px;box-sizing:border-box;height:40px}
+.req-caminho:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #2ECC4055}
+.req-rotulo{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px;height:18px;line-height:18px}
+.req-acoes{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px}
+#req-instalar{background:var(--acc);color:#111;border:0;border-radius:8px;padding:15px 32px;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-weight:800;cursor:pointer;height:46px;min-width:340px;padding-top:0;padding-bottom:0}
+#req-instalar:hover:not(:disabled){background:var(--acc2)}
+#req-instalar:disabled{opacity:.45;cursor:not-allowed}
+#req-parar{background:transparent;color:var(--err);border:1px solid var(--err);border-radius:8px;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-weight:800;cursor:pointer;height:46px;min-width:204px;padding:0 16px}
+#req-parar:hover{background:#33141c}
+.req-progresso{border:1px solid var(--borda);border-radius:18px;padding:14px;margin-top:16px}
+.req-prog-topo{display:flex;align-items:baseline;gap:12px;height:19px;line-height:19px;font-size:13px}
+.req-prog-topo #req-etapa{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.req-prog-topo #req-item{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.req-prog-topo #req-velocidade{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.req-prog-topo #req-pct{margin-left:auto;font-weight:800;font-size:14px;color:#a3a3a3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.req-trilho{height:6px;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:999px;overflow:hidden;margin:7px 0 6px}
+#req-fill{height:100%;width:0%;background:#2f7d3a;border-radius:999px;transition:width .4s ease}
+#req-fill.erro{background:var(--err)}
+.req-log{background:#0f0f16;border:1px solid var(--borda);border-radius:12px;padding:10px 12px;margin:10px 0 0;height:160px;overflow:auto;font-family:Consolas,monospace;font-size:12px;line-height:17px;color:var(--mut);white-space:pre-wrap;word-break:break-all}
+.req-grupo{margin-top:16px}
+.req-grupo h3{font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:13px;line-height:18px;height:18px;margin:0 0 10px;color:var(--acc)}
+.req-itens{border:1px solid var(--borda);border-radius:18px;overflow:hidden}
+.req-linha{display:grid;grid-template-columns:28px minmax(0,1fr) 120px 120px;gap:12px;align-items:center;padding:9px 14px;border-top:1px solid var(--borda);box-sizing:border-box}
+.req-linha:first-child{border-top:0}
+.req-icone,.req-estado{background:none;border:0;padding:0}
+.req-icone{width:28px;height:20px;line-height:20px;text-align:center;font-weight:800;font-size:14px}
+.req-icone.ok{color:var(--acc2)} .req-icone.falta{color:var(--err)}
+.req-icone.parcial,.req-icone.aviso{color:#facc15} .req-icone.manual{color:var(--mut)}
+.req-nome{font-size:13.5px;line-height:18px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.req-detalhe{font-size:12.5px;line-height:17px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.req-detalhe a{color:var(--acc2)}
+.req-tamanho,.req-estado{font-size:13px;line-height:18px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.req-tamanho{color:var(--mut)}
+.req-estado{font-weight:650}
+.req-estado.ok{color:var(--acc2)} .req-estado.falta{color:var(--err)}
+.req-estado.parcial,.req-estado.aviso{color:#facc15} .req-estado.manual{color:var(--mut)}
+@media(max-width:720px){.req-linha{grid-template-columns:28px minmax(0,1fr) 96px}.req-estado{display:none}#req-instalar{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -535,8 +580,8 @@ video.mascara{margin-top:0}
     </div>
   </header>
 
-  <nav class="abas" aria-label="Gerar Foto, Trocar na Foto, Preparar Flow ou Gerar Vídeo">
-    <div class="abas-in" role="tablist" aria-label="Gerar Foto, Trocar na Foto, Preparar Flow ou Gerar Vídeo">
+  <nav class="abas" aria-label="Gerar Foto, Trocar na Foto, Preparar Flow, Gerar Vídeo ou Requisitos">
+    <div class="abas-in" role="tablist" aria-label="Gerar Foto, Trocar na Foto, Preparar Flow, Gerar Vídeo ou Requisitos">
       <button type="button" class="aba-btn" id="aba-btn-krea2" data-aba="krea2"
               role="tab" aria-selected="false" aria-controls="aba-krea2">Gerar Foto</button>
       <button type="button" class="aba-btn ativo" id="aba-btn-foto" data-aba="foto"
@@ -545,6 +590,8 @@ video.mascara{margin-top:0}
               role="tab" aria-selected="false" aria-controls="aba-flow">Preparar Flow</button>
       <button type="button" class="aba-btn" id="aba-btn-video" data-aba="video"
               role="tab" aria-selected="false" aria-controls="aba-video">Gerar Vídeo</button>
+      <button type="button" class="aba-btn" id="aba-btn-requisitos" data-aba="requisitos"
+              role="tab" aria-selected="false" aria-controls="aba-requisitos">Requisitos</button>
     </div>
   </nav>
 
@@ -923,6 +970,50 @@ video.mascara{margin-top:0}
     <p id="downloads"></p>
   </section>
   </div>
+
+  <div id="aba-requisitos" class="oculto" role="tabpanel" aria-labelledby="aba-btn-requisitos">
+  <section class="painel" id="req-card" style="margin-top:0">
+    <div class="req-topo">
+      <div class="req-card">
+        <h2>Instalação automática</h2>
+        <div class="req-linha-info"><span>Sistema detectado</span><b id="req-sistema">conferindo…</b></div>
+        <div class="req-linha-info"><span>Modelos no total</span><b id="req-total">—</b></div>
+        <div class="req-linha-info"><span>Falta baixar</span><b id="req-faltando">—</b></div>
+        <div class="req-linha-info"><span>Espaço livre no disco</span><b id="req-disco">—</b></div>
+        <label class="req-rotulo" for="req-caminho">Pasta do ComfyUI (deixe como está se não souber)</label>
+        <input type="text" class="req-caminho" id="req-caminho" spellcheck="false" autocomplete="off">
+        <div class="req-acoes">
+          <button type="button" id="req-instalar">Baixar e instalar requisitos</button>
+          <button type="button" class="nova-imagem" id="req-atualizar">Conferir de novo</button>
+          <button type="button" id="req-parar" class="oculto">Parar instalação</button>
+        </div>
+      </div>
+      <aside class="explicacao-padrao">
+        <h2>Como funciona</h2>
+        <p>Para quem baixou o @arisfodeles e ainda não tem o ComfyUI pronto: um clique instala tudo nos lugares certos, no Windows ou no Linux.</p>
+        <ol>
+          <li><b>Confira a lista</b> abaixo: o que já tem e o que falta.</li>
+          <li><b>Clique no botão verde</b> e deixe baixar (são dezenas de GB).</li>
+          <li><b>Pode parar e continuar</b>: o que já baixou é aproveitado.</li>
+          <li><b>LoRAs do Civitai</b> são manuais, com link na lista.</li>
+        </ol>
+      </aside>
+    </div>
+    <div class="req-progresso" id="req-progresso">
+      <div class="req-prog-topo">
+        <span id="req-etapa">Pronto para conferir</span>
+        <span id="req-item"></span>
+        <span id="req-velocidade"></span>
+        <span id="req-pct">0%</span>
+      </div>
+      <div class="req-trilho"><div id="req-fill"></div></div>
+      <pre class="req-log" id="req-log">A lista abaixo mostra o que já está instalado e o que falta.</pre>
+    </div>
+    <div id="req-msg"></div>
+    <div id="req-lista"></div>
+  </section>
+  </div>
+
   </div>
 </div>
 
@@ -1009,11 +1100,13 @@ let abaAtual = 'foto';
 
 
 function definirAba(aba){
-  abaAtual = ['krea2','foto','flow','video'].includes(aba) ? aba : 'foto';
+  abaAtual = ['krea2','foto','flow','video','requisitos'].includes(aba) ? aba : 'foto';
   $('aba-krea2').classList.toggle('oculto', abaAtual !== 'krea2');
   $('aba-foto').classList.toggle('oculto', abaAtual !== 'foto');
   $('aba-flow').classList.toggle('oculto', abaAtual !== 'flow');
   $('aba-video').classList.toggle('oculto', abaAtual !== 'video');
+  $('aba-requisitos').classList.toggle('oculto', abaAtual !== 'requisitos');
+  if(abaAtual === 'requisitos' && typeof reqCarregar === 'function') reqCarregar();
   document.querySelectorAll('.aba-btn').forEach(b=>{
     const ativo = b.dataset.aba === abaAtual;
     b.classList.toggle('ativo', ativo);
@@ -1162,6 +1255,8 @@ function atualizarBarra(){
       ? 'Coloque o frame e a foto da modelo e clique em Gerar foto. Depois mande para Gerar Vídeo em Animation.'
       : abaAtual === 'flow'
       ? 'Escolha o frame, confira Explícito ligado/desligado e clique em Preparar Flow.'
+      : abaAtual === 'requisitos'
+      ? 'Confira o que falta e clique em Baixar e instalar requisitos.'
       : 'Escolha o vídeo e a foto da personagem para começar.';
     btn.disabled = jobRodando || checkRodando || fotoRodando || flowRodando || krea2Rodando;
     btn.textContent = jobRodando ? 'Gerando vídeo…' : 'Gerar Vídeo';
@@ -2136,6 +2231,150 @@ $('flow-nova-imagem').addEventListener('click', gerarNovaImagemFlow);
 definirAba('foto');
 status();
 setInterval(status, 4000);
+
+
+let reqRodando = false;
+let reqPollTimer = null;
+let reqCarregado = false;
+const REQ_ESTADOS = {
+  ok: ['✓', 'instalado'], falta: ['✗', 'falta'],
+  parcial: ['◐', 'parcial'], aviso: ['!', 'atenção'],
+  manual: ['↓', 'manual'],
+};
+function reqRenderJob(job){
+  if(!job) return;
+  reqRodando = job.status === 'instalando';
+  $('req-instalar').disabled = reqRodando;
+  $('req-instalar').textContent = reqRodando
+    ? 'Instalando…' : 'Baixar e instalar requisitos';
+  $('req-parar').classList.toggle('oculto', !reqRodando);
+  $('req-etapa').textContent = job.etapa
+    || (job.status === 'concluido' ? 'Pronto' : 'Pronto para conferir');
+  $('req-item').textContent = job.item || '';
+  $('req-velocidade').textContent = job.velocidade || '';
+  const pct = Math.max(0, Math.min(100, job.percentual || 0));
+  $('req-pct').textContent = pct.toFixed(0) + '%';
+  $('req-fill').style.width = pct.toFixed(1) + '%';
+  $('req-fill').classList.toggle('erro',
+    job.status === 'erro' || job.status === 'parcial');
+  if(job.log && job.log.length){
+    const log = $('req-log');
+    const texto = job.log.join('\n');
+    if(log.textContent !== texto){
+      log.textContent = texto;
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+  if(job.mensagem && !reqRodando){
+    const classe = job.status === 'concluido' ? 'ok' : 'erro';
+    $('req-msg').innerHTML =
+      `<div class="${classe}">${escapar(job.mensagem)}</div>`;
+  } else if(reqRodando){
+    $('req-msg').innerHTML = '';
+  }
+}
+function reqRenderLista(dados){
+  $('req-sistema').textContent = dados.sistema_nome || '—';
+  $('req-total').textContent = dados.total_modelos_txt || '—';
+  $('req-faltando').textContent = dados.faltando_txt || '—';
+  $('req-disco').textContent = dados.disco_livre_txt || '—';
+  if(document.activeElement !== $('req-caminho'))
+    $('req-caminho').value = dados.comfy_dir || '';
+  const grupos = [];
+  (dados.itens || []).forEach(it => {
+    let g = grupos.find(x => x.nome === it.grupo);
+    if(!g){ g = {nome: it.grupo, itens: []}; grupos.push(g); }
+    g.itens.push(it);
+  });
+  $('req-lista').innerHTML = grupos.map(g => `
+    <div class="req-grupo">
+      <h3>${escapar(g.nome)}</h3>
+      <div class="req-itens">${g.itens.map(it => {
+        const [icone, rotulo] = REQ_ESTADOS[it.estado] || ['?', it.estado];
+        const detalhe = it.link && it.estado === 'manual'
+          ? `${escapar(it.detalhe)} · <a href="${escapar(it.link)}" target="_blank" rel="noopener">abrir no Civitai</a>`
+          : escapar(it.detalhe || '');
+        return `<div class="req-linha">
+          <span class="req-icone ${escapar(it.estado)}">${icone}</span>
+          <span><span class="req-nome" title="${escapar(it.nome)}">${escapar(it.nome)}</span><br>
+          <span class="req-detalhe" title="${escapar(it.detalhe || '')}">${detalhe}</span></span>
+          <span class="req-tamanho">${escapar(it.tamanho_txt || '—')}</span>
+          <span class="req-estado ${escapar(it.estado)}">${rotulo}</span>
+        </div>`;
+      }).join('')}</div>
+    </div>`).join('');
+  if(dados.avisos && dados.avisos.length && !reqRodando){
+    $('req-msg').innerHTML = dados.avisos.map(a =>
+      `<div class="erro">${escapar(a)}</div>`).join('');
+  }
+}
+async function reqCarregar(){
+  try{
+    const caminho = $('req-caminho').value.trim();
+    const qs = caminho ? '?caminho=' + encodeURIComponent(caminho) : '';
+    const r = await fetch('/api/requisitos' + qs);
+    const dados = await r.json();
+    reqCarregado = true;
+    reqRenderLista(dados);
+    reqRenderJob(dados.job);
+    return dados;
+  }catch(e){
+    $('req-msg').innerHTML =
+      '<div class="erro">Não consegui falar com o servidor do @arisfodeles.</div>';
+    return null;
+  }
+}
+function reqAgendarPoll(){
+  if(reqPollTimer) return;
+  reqPollTimer = setInterval(async () => {
+    if(abaAtual !== 'requisitos' && !reqRodando) return;
+    const dados = await reqCarregar();
+    if(dados && !reqRodando && dados.job
+       && dados.job.status !== 'instalando'){
+      clearInterval(reqPollTimer);
+      reqPollTimer = null;
+    }
+  }, 1500);
+}
+$('req-atualizar').addEventListener('click', reqCarregar);
+$('req-instalar').addEventListener('click', async () => {
+  const dados = await reqCarregar();
+  const faltando = dados ? dados.faltando_txt : 'dezenas de GB';
+  if(!confirm('Baixar e instalar os requisitos agora?\n\n'
+      + 'Falta cerca de ' + faltando + ' de download. '
+      + 'O que já está instalado é pulado e nada é apagado. '
+      + 'Pode parar e continuar depois.')) return;
+  $('req-msg').innerHTML = '';
+  $('req-etapa').textContent = 'Começando…';
+  $('req-fill').style.width = '0%';
+  $('req-pct').textContent = '0%';
+  try{
+    const r = await fetch('/api/requisitos/instalar', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({caminho: $('req-caminho').value.trim() || null}),
+    });
+    const d = await r.json();
+    if(!r.ok){
+      $('req-msg').innerHTML =
+        `<div class="erro">${escapar(d.erro || 'Não consegui começar.')}</div>`;
+      return;
+    }
+    reqRodando = true;
+    reqAgendarPoll();
+    reqCarregar();
+  }catch(e){
+    $('req-msg').innerHTML =
+      '<div class="erro">Não consegui começar a instalação.</div>';
+  }
+});
+$('req-parar').addEventListener('click', async () => {
+  if(!confirm('Parar a instalação? O que já baixou fica guardado '
+      + 'e continua de onde parou.')) return;
+  try{ await fetch('/api/requisitos/parar', {method: 'POST'}); }catch(e){}
+  reqCarregar();
+});
+
 </script>
 </body>
 </html>

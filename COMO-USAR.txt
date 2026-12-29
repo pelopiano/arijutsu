@@ -103,7 +103,7 @@ USO NO DIA A DIA
    http://127.0.0.1:3010; no topo, "● ComfyUI" tem
    que estar com o pontinho verde. Se aparecer "ComfyUI offline"
    em vermelho, abra o ComfyUI e deixe ele rodando.
-3. No topo, abaixo do logo, o menu Gerar Foto | Trocar na Foto | Preparar Flow | Gerar Vídeo
+3. No topo, abaixo do logo, o menu Gerar Foto | Trocar na Foto | Preparar Flow | Gerar Vídeo | Requisitos
    (a aba aberta fica verde); abaixo dele, as quatro abas ficam
    dentro de um bloco único de conteúdo.
    A tela abre

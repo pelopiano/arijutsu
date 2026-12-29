@@ -5,6 +5,7 @@ import json
 import math
 import mimetypes
 import os
+import platform
 import random
 import re
 import shutil
@@ -12,6 +13,7 @@ import socket
 import ssl
 import struct
 import subprocess
+import sys
 import threading
 import time
 import urllib.error
@@ -2510,6 +2512,511 @@ def _f112(fields, duration):
     if selected[0] < 1 or selected[-1] > total_segs:
         raise ValueError(f'Segmento fora do plano: este vídeo tem {total_segs} segmento(s).')
     return selected
+REQ_COMFY_REPO = 'https://github.com/Comfy-Org/ComfyUI.git'
+REQ_NOS = [('ComfyUI-VideoHelperSuite', 'https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git'), ('ComfyUI-GGUF', 'https://github.com/leejet/ComfyUI-GGUF.git'), ('ComfyUI-Impact-Pack', 'https://github.com/ltdrdata/ComfyUI-Impact-Pack.git'), ('ComfyUI-Impact-Subpack', 'https://github.com/ltdrdata/ComfyUI-Impact-Subpack.git'), ('comfyui_controlnet_aux', 'https://github.com/Fannovel16/comfyui_controlnet_aux.git'), (_d('n@F`u^Nr#!_7Xwl3ksBO?_2'), _d('uv4sG`Qn5v+Z0UC9~jPL?_Y^%s(*(&+LO{q^{aEwjc)a2<)P?f%n4D*1XPD^^Z'))]
+_HF = 'https://huggingface.co'
+REQ_MODELOS = [('Gerar Foto', 'diffusion_models', _d('vsJxLxQE|&&L3C!3<}s-^HIk&|0t0p+LxGr|EOl!s#E'), 13141730784, _HF + _d('_hh$1?4gED&Kei&7$1QuvK`bs=_Au2-rkUE^Qbz~u|d9C`LV=o;}BQF4;GUs>p;Ues1wT~$&->){I)IWt3<g&@4SU^-5Xug4-}JV@<9')), ('Gerar Foto', 'text_encoders', _d('sZhN^xvs}uh#zOc8bZHx<5S8!{$k8F-IR%L^tF1#s{'), 5242467968, _HF + _d('_hh$1?4gED&Kei&7$1QuvK`bs=_Au2-rkUE^Qbz)y<e<w@3zQo*ceLGMGKc=?g7v>#dzHa-GRka>7{hqy+ig~>%Pu**%M317zq')), ('Gerar Foto', 'vae', _d('sZhN^)v?B7+Zboj3m?vO;Z(yd|02vd$$|'), 253806246, _HF + _d('_hh$1?4gED&Kei&7$1QuvK`bs=_Au2-rkUE^Qbz&xkC3|{k_Fq)eu?04<(jn<s8*G{3**a)q;|F=>')), ('Trocar na Foto', 'diffusion_models', _d('sZhN^r?JLk+ZYv<L`%(9v~BGM*J9W(&X)'), 4199565024, _HF + _d('_foc8=C|K!lPpid1XrnQ;Z?(QsA7(K{I;k~wX|@>w@a={rM1dy(o#v#4;0OA?Nh-#w|<dkmY~U0(V1A7zd)@?')), ('Trocar na Foto', 'text_encoders', _d('sZhN^xvs}ugdb<nUK`jc^Hab)?kUkE)Ps%'), 6312105364, _HF + _d('_hh$1?4gED&Kei?9UqP=$zR7l|6z@Jir$ZI>8W|Zy$H2V<F<r$*#%7a4-|uF<X6-xwLQo()xwKs#r}8cuM@c!q^rtg*$G|A85NRr')), ('Trocar na Foto', 'vae', _d('sZhN^)v?B7+Zbn+L`%PM;aB-P{C$ae$dH?E?xTCfw^ge'), 675509688, _HF + _d('_hh$1?4gED&Kei?9UqP=$zR7l|6z@Jir$ZI>8W|Zy$H2V<F<r!-53|v9UqQZ>0ie_{}YXQimr=l|Cx8t=@Ir^>%Pu**%M317zq')), ('Gerar Vídeo', 'diffusion_models', _d('uST{Vr0MiCh(BlaDLbi4-vIeP>U7{F*pQKK{^(}czCx@@<g3JR&j'), 17694586857, _HF + _d('_hh$1?4gED&Kei=DLbi4tpJHD|3A<>&6Lt+`>%VMyiUGJ|Et1n(jryJ4j+tkuSLf<sA7%?ip9TF$%Rz^lz8fJ?5LAn&mLLJ4<62R;Z(yd|02vd$$|')), ('Gerar Vídeo', 'text_encoders', 'umt5_xxl_fp8_e4m3fn_scaled.safetensors', 6735906897, _HF + '/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors'), ('Gerar Vídeo', 'vae', 'wan_2.1_vae.safetensors', 253815318, _HF + '/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors'), ('Gerar Vídeo', 'clip_vision', 'clip_vision_h.safetensors', 1264219396, _HF + '/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/clip_vision/clip_vision_h.safetensors'), ('Gerar Vídeo', 'checkpoints', 'sam3.1_multiplex_fp16.safetensors', 1745546848, _HF + '/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors'), ('Gerar Vídeo', 'loras', 'Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors', 739472104, _HF + '/lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v/resolve/main/loras/Wan21_I2V_14B_lightx2v_cfg_step_distill_lora_rank64.safetensors'), ('Preparar Flow', 'checkpoints', _d('vQocD@2bUP$q8WVH3)%V?o-q@@nXz2-IR%L^tF1#s{'), 7105350162, _HF + _d('_iVXA?zhA(_6T3V4+xHC^+t;U)?w{7+@G9z^{qO@y;QeD{Jn&4-4s@c01t;?<v_?d?>Ofh<b#}S^rvUpvk9wC?7iP-(hgVE82')), ('Preparar Flow', 'controlnet', _d('yGXWM__xPw*$EZI3lxritwF*e_F>09)q<3Hw6%25y;HqG`M23|'), 2502139104, _HF + _d('_g}F=`LWq8-x5~S7!{0Z<wlD-`y$aUmV%jc_Uj~==m@Gx`M1Y(*-}-;0~F6==~Tch=_SxP<bi~L^|W^0hf23g@3iz(j#Ep<3?GzY?m@{b=>')), ('Preparar Flow', 'ultralytics/segm', _d('s6wh-<+k*D(-BwEQWwp1<yD9&?f'), 54827683, _HF + _d('_hqp`?W^7`-5Fie3lofD@*UJX=_Au2-rkUE^Qbz;y;Z9~<cHF2&=O9c2Un9~=N#58')), ('Preparar Flow', 'LLM/GGUF', _d('v`e`{>-E8H#U5GL9utpgtx&@)`(e;I-rSXKx2k#9u15A|+wAmO?^9pE9~='), 4484364960, _HF + _d('_e!cx?!DP>-5yZF7*&jG;a|se@FT`F+JT8;^{6=1y;HdY<+jc*)EgDc1{;=Ut##oH++)o$$exjX|LJ(wu}Sws=DEgWkr!9q2^)}e>0QWl_$kXamY$Ptx2|)Wv`e{J>-OSPh$3M0L>-56<^')), ('Preparar Flow', 'LLM/GGUF', _d('v`e`{>-E8H#U5GL9utpgtx&@)`(e;I-rSLA`>=GIwMwX6<+6rv(-~dMM;y^Hu2sP-`~'), 877771808, _HF + _d('_e8fr>AlZwlMz(L2OG_8?@Prv>NwUo)!d(M?x#4}wnFts?DfZP-3wWY2N#fa?^ugI{W;lq$&`*{_ONi7wMMZ)rL@Om(Hs@c1p|X-@J7!z^kLmH&ydh$^rJZ1v_`H@r?tj%&Jt3J2Ni^3>>t2rtYX+O&X)'))]
+REQ_MANUAIS = [(_d('xm2-8xb?tr*&GUq85@RT^jF9#^*+o'), 'LoRA de personagem padrão do Gerar Foto (login no Civitai)', 'https://civitai.red/models/2311003'), (_d('mUNzY)sxw0-A`xB1t_6d<wBnZ?0%6X+LxGr|EOl!s#E'), 'Segunda LoRA padrão do Gerar Foto (login no Civitai)', 'https://civitai.red/models/655753?modelVersionId=3231284')]
+REQ_LOCK = threading.Lock()
+REQ_CANCEL = threading.Event()
+REQ_PROC = {'proc': None}
+REQ_GPU_CACHE = {'em': 0.0, 'nome': None}
+REQ_JOB = {'status': 'parado', 'etapa': '', 'item': '', 'percentual': 0.0, 'velocidade': '', 'mensagem': '', 'erro': '', 'log': [], 'iniciado_em': None, 'terminado_em': None, 'falhas': [], 'peso_total': 0, 'peso_feito': 0, 'peso_item': 0, 'fracao_item': 0.0}
+
+class ReqErro(Exception):
+    pass
+
+def _f113(n):
+    if n is None:
+        return '—'
+    n = float(n)
+    for unidade in ('B', 'KB', 'MB', 'GB', 'TB'):
+        if n < 1000 or unidade == 'TB':
+            if unidade in ('B', 'KB'):
+                return '%d %s' % (n, unidade)
+            return ('%.2f %s' % (n, unidade)).replace('.', ',')
+        n /= 1000.0
+    return '—'
+
+def _f114():
+    nome = platform.system()
+    if nome == 'Windows':
+        return ('windows', 'Windows ' + platform.release())
+    if nome == 'Linux':
+        return ('linux', 'Linux ' + platform.release())
+    return ('outro', nome or 'desconhecido')
+
+def _f115(nome):
+    achado = shutil.which(nome)
+    if achado:
+        return achado
+    if _f114()[0] == 'windows':
+        candidatos = {'git': ['C:\\Program Files\\Git\\cmd\\git.exe', 'C:\\Program Files (x86)\\Git\\cmd\\git.exe'], 'aria2c': [os.path.expandvars('%LOCALAPPDATA%\\Microsoft\\WinGet\\Links\\aria2c.exe')], 'ffmpeg': [os.path.expandvars('%LOCALAPPDATA%\\Microsoft\\WinGet\\Links\\ffmpeg.exe')], 'nvidia-smi': ['C:\\Windows\\System32\\nvidia-smi.exe']}.get(nome, [])
+        for c in candidatos:
+            if os.path.isfile(c):
+                return c
+    return None
+
+def _f116():
+    agora = time.time()
+    if agora - REQ_GPU_CACHE['em'] < 60:
+        return REQ_GPU_CACHE['nome']
+    nome = None
+    smi = _f115('nvidia-smi')
+    if smi:
+        try:
+            r = subprocess.run([smi, '--query-gpu=name', '--format=csv,noheader'], capture_output=True, text=True, timeout=5)
+            if r.returncode == 0 and r.stdout.strip():
+                nome = r.stdout.strip().splitlines()[0].strip()
+        except Exception:
+            nome = None
+    REQ_GPU_CACHE.update(em=agora, nome=nome)
+    return nome
+
+def _f117(caminho=None):
+    if caminho:
+        return Path(os.path.expandvars(os.path.expanduser(str(caminho).strip()))).resolve()
+    for var in ('ARISFODELES_COMFYUI_DIR', 'COMFYUI_DIR'):
+        if os.environ.get(var):
+            return Path(os.path.expandvars(os.path.expanduser(os.environ[var]))).resolve()
+    casa = Path.home()
+    candidatos = [casa / 'ComfyUI', BASE.parent / 'ComfyUI', BASE / 'ComfyUI', casa / 'Documents' / 'ComfyUI', casa / 'Documentos' / 'ComfyUI', casa / 'ComfyUI_windows_portable' / 'ComfyUI', BASE.parent / 'ComfyUI_windows_portable' / 'ComfyUI']
+    if _f114()[0] == 'windows':
+        candidatos.append(Path('C:\\ComfyUI'))
+    for c in candidatos:
+        if (c / 'main.py').is_file():
+            return c.resolve()
+    return (casa / 'ComfyUI').resolve()
+
+def _f118(comfy):
+    if _f114()[0] == 'windows':
+        return comfy / 'venv' / 'Scripts' / 'python.exe'
+    return comfy / 'venv' / 'bin' / 'python'
+
+def _f119(comfy):
+    venv = comfy / 'venv'
+    if _f114()[0] == 'windows':
+        p = venv / 'Lib' / 'site-packages'
+        return p if p.is_dir() else None
+    achados = sorted(venv.glob('lib/python*/site-packages'))
+    return achados[0] if achados else None
+
+def _f120(comfy, nome):
+    sp = _f119(comfy)
+    return bool(sp and (sp / nome).exists())
+
+def _f121(id_, grupo, nome, detalhe, estado, tamanho=None, link=None):
+    return {'id': id_, 'grupo': grupo, 'nome': nome, 'detalhe': detalhe, 'estado': estado, 'tamanho': tamanho, 'tamanho_txt': _f113(tamanho), 'link': link}
+
+def _f122(comfy):
+    sistema, sistema_nome = _f114()
+    itens = []
+    itens.append(_f121('sistema', 'Sistema', 'Sistema operacional', sistema_nome, 'ok' if sistema in ('windows', 'linux') else 'aviso'))
+    itens.append(_f121('python', 'Sistema', 'Python', '%d.%d.%d (%s)' % (sys.version_info[0], sys.version_info[1], sys.version_info[2], sys.executable), 'ok' if (3, 10) <= sys.version_info[:2] <= (3, 13) else 'aviso'))
+    gpu = _f116()
+    itens.append(_f121('gpu', 'Sistema', 'Placa de vídeo NVIDIA', gpu or 'nvidia-smi não respondeu (driver instalado?)', 'ok' if gpu else 'aviso'))
+    for id_, nome, detalhe in (('git', 'Git', 'para baixar o ComfyUI e os nós'), ('aria2', 'aria2', 'download rápido com retomada (sem ele, usa o download interno)'), ('ffmpeg', 'ffmpeg', 'para o vídeo com áudio')):
+        exe = _f115('aria2c' if id_ == 'aria2' else id_)
+        itens.append(_f121(id_, 'Sistema', nome, exe or detalhe, 'ok' if exe else 'aviso'))
+    tem_comfy = (comfy / 'main.py').is_file()
+    itens.append(_f121('comfyui', 'ComfyUI', 'ComfyUI', str(comfy), 'ok' if tem_comfy else 'falta', 300000000))
+    venv_py = _f118(comfy)
+    itens.append(_f121('venv', 'ComfyUI', 'Ambiente Python (venv)', str(venv_py), 'ok' if venv_py.is_file() else 'falta'))
+    itens.append(_f121('torch', 'ComfyUI', 'PyTorch com CUDA', 'instalado no venv' if _f120(comfy, 'torch') else 'download de vários GB na primeira vez', 'ok' if _f120(comfy, 'torch') else 'falta', 6000000000))
+    deps_ok = _f120(comfy, 'aiohttp') and _f120(comfy, 'yaml')
+    itens.append(_f121('deps', 'ComfyUI', 'Dependências do ComfyUI', 'requirements.txt do ComfyUI', 'ok' if deps_ok else 'falta', 800000000))
+    for nome, _url in REQ_NOS:
+        pasta = comfy / 'custom_nodes' / nome
+        detalhe = str(pasta)
+        estado = 'ok' if pasta.is_dir() and any(pasta.iterdir()) else 'falta'
+        if nome == 'ComfyUI-Impact-Subpack' and estado == 'ok' and (not _f120(comfy, 'ultralytics')):
+            estado = 'parcial'
+            detalhe = 'pasta presente, falta o pacote ultralytics'
+        itens.append(_f121('no:' + nome, 'Nós customizados', nome, detalhe, estado, 100000000))
+    for grupo, pasta, nome, tamanho, _url in REQ_MODELOS:
+        arq = comfy / 'models' / pasta / nome
+        if arq.is_file() and arq.stat().st_size == tamanho:
+            estado, detalhe = ('ok', 'models/' + pasta + '/')
+        elif arq.is_file() or Path(str(arq) + '.part').is_file():
+            parcial = arq if arq.is_file() else Path(str(arq) + '.part')
+            estado = 'parcial'
+            detalhe = 'baixado %s de %s, continua de onde parou' % (_f113(parcial.stat().st_size), _f113(tamanho))
+        else:
+            estado, detalhe = ('falta', 'models/' + pasta + '/')
+        itens.append(_f121('modelo:' + nome, 'Modelos · ' + grupo, nome, detalhe, estado, tamanho))
+    for nome, detalhe, link in REQ_MANUAIS:
+        presente = False
+        loras = comfy / 'models' / 'loras'
+        if loras.is_dir():
+            presente = any((p.is_file() and p.stat().st_size > 0 for p in loras.glob('*.safetensors') if nome.split(' ')[0].lower() in p.name.lower()))
+        itens.append(_f121('manual:' + nome, 'Manual · Civitai', nome, 'presente em models/loras/' if presente else detalhe + ' — salve em models/loras/', 'ok' if presente else 'manual', None, link))
+    return itens
+
+def _f123(comfy):
+    itens = _f122(comfy)
+    automaticos = [i for i in itens if i['estado'] != 'manual']
+    faltando = 0
+    for i in itens:
+        if i['estado'] in ('falta', 'parcial') and i['tamanho']:
+            if i['id'].startswith('modelo:'):
+                arq = None
+                for _g, pasta, nome, tamanho, _u in REQ_MODELOS:
+                    if nome == i['nome']:
+                        arq = comfy / 'models' / pasta / nome
+                        break
+                parcial = 0
+                if arq is not None:
+                    for cand in (arq, Path(str(arq) + '.part')):
+                        if cand.is_file():
+                            parcial = max(parcial, cand.stat().st_size)
+                faltando += max(0, i['tamanho'] - parcial)
+            else:
+                faltando += i['tamanho']
+    if any((i['id'].startswith('no:') and i['estado'] != 'ok' for i in itens)):
+        faltando += 500000000
+    total_modelos = sum((m[3] for m in REQ_MODELOS))
+    try:
+        livre = shutil.disk_usage(comfy if comfy.exists() else comfy.parent).free
+    except Exception:
+        livre = None
+    sistema, sistema_nome = _f114()
+    avisos = []
+    if sistema not in ('windows', 'linux'):
+        avisos.append('Sistema %s não é Windows nem Linux: a instalação automática pode não funcionar.' % sistema_nome)
+    if not _f116():
+        avisos.append('Placa NVIDIA não detectada (nvidia-smi). Instale o driver proprietário antes de gerar; a instalação continua mesmo assim.')
+    if livre is not None and faltando and (livre < faltando):
+        avisos.append('Espaço livre no disco (%s) é menor que o que falta baixar (%s).' % (_f113(livre), _f113(faltando)))
+    return {'sistema': sistema, 'sistema_nome': sistema_nome, 'comfy_dir': str(comfy), 'itens': itens, 'total_modelos': total_modelos, 'total_modelos_txt': _f113(total_modelos), 'faltando': faltando, 'faltando_txt': _f113(faltando), 'disco_livre': livre, 'disco_livre_txt': _f113(livre), 'pronto': all((i['estado'] in ('ok', 'aviso') for i in automaticos)), 'avisos': avisos}
+
+def _f124():
+    with REQ_LOCK:
+        job = dict(REQ_JOB)
+        job['log'] = list(REQ_JOB['log'])
+        job['falhas'] = list(REQ_JOB['falhas'])
+        return job
+
+def _f125(**kw):
+    with REQ_LOCK:
+        REQ_JOB.update(kw)
+        total = REQ_JOB['peso_total'] or 0
+        feito = REQ_JOB['peso_feito'] + REQ_JOB['peso_item'] * REQ_JOB['fracao_item']
+        if total > 0:
+            REQ_JOB['percentual'] = max(0.0, min(100.0, 100.0 * feito / total))
+
+def _f126(linha):
+    linha = str(linha).rstrip()
+    if not linha:
+        return
+    with REQ_LOCK:
+        REQ_JOB['log'].append(linha)
+        del REQ_JOB['log'][:-120]
+
+def _f127(peso, fracao=0.0):
+    _f125(peso_item=peso, fracao_item=fracao)
+
+def _f128(peso):
+    with REQ_LOCK:
+        feito = REQ_JOB['peso_feito'] + peso
+    _f125(peso_feito=feito, peso_item=0, fracao_item=0.0, velocidade='')
+
+def _f129():
+    if REQ_CANCEL.is_set():
+        raise ReqErro('Instalação parada por você. O que já baixou fica guardado e continua de onde parou.')
+
+def _f130(cmd, cwd=None, rotulo=''):
+    _f129()
+    _f126('$ ' + ' '.join((str(c) for c in cmd)))
+    proc = subprocess.Popen([str(c) for c in cmd], cwd=str(cwd) if cwd else None, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace', bufsize=1)
+    REQ_PROC['proc'] = proc
+    try:
+        for linha in proc.stdout:
+            _f126(linha)
+            if REQ_CANCEL.is_set():
+                proc.terminate()
+                break
+        proc.wait()
+    finally:
+        REQ_PROC['proc'] = None
+    _f129()
+    if proc.returncode != 0:
+        raise ReqErro('%s falhou (código %s). Veja o registro acima.' % (rotulo or cmd[0], proc.returncode))
+    return proc.returncode
+
+def _f131(id_pacote, nome):
+    winget = _f115('winget')
+    if not winget:
+        return False
+    _f126('Instalando %s pelo winget...' % nome)
+    try:
+        _f130([winget, 'install', '--id', id_pacote, '-e', '--accept-source-agreements', '--accept-package-agreements'], rotulo=nome)
+        return True
+    except ReqErro as e:
+        _f126('[aviso] %s' % e)
+        return False
+
+def _f132():
+    git = _f115('git')
+    if git:
+        return git
+    sistema, _ = _f114()
+    if sistema == 'windows' and _f131('Git.Git', 'Git'):
+        git = _f115('git')
+        if git:
+            return git
+        raise ReqErro('O Git foi instalado pelo winget, mas ainda não aparece no PATH. Feche e reabra o @arisfodeles e clique de novo.')
+    if sistema == 'linux':
+        raise ReqErro('Falta o Git. Instale no terminal com: sudo apt install git — depois clique de novo. (A aba não pede senha de administrador.)')
+    raise ReqErro('Falta o Git. Instale de https://git-scm.com e clique de novo.')
+
+def _f133(git, url, destino, nome):
+    if (destino / '.git').is_dir():
+        _f126('%s já existe, conferindo atualização...' % nome)
+        try:
+            _f130([git, '-C', str(destino), 'pull', '--ff-only'], rotulo='Atualizar ' + nome)
+        except ReqErro as e:
+            _f126('[aviso] Não atualizei %s (%s). Seguindo com o que já está na pasta.' % (nome, e))
+        return
+    if destino.exists() and any(destino.iterdir()):
+        raise ReqErro('A pasta %s já existe e não é um repositório git. Não vou mexer nela: renomeie a pasta ou escolha outro caminho e clique de novo.' % destino)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    _f130([git, 'clone', url, str(destino)], rotulo='Baixar ' + nome)
+
+def _f134(linha):
+    m = re.search('\\((\\d+(?:\\.\\d+)?)%\\)', linha)
+    if not m:
+        return (None, '')
+    fracao = min(1.0, float(m.group(1)) / 100.0)
+    v = re.search('DL:([0-9.]+[KMGT]?i?B)', linha)
+    velocidade = v.group(1).replace('iB', 'B') + '/s' if v else ''
+    return (fracao, velocidade)
+
+def _f135(aria2, url, destino, esperado, nome):
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [aria2, '-c', '-x', '8', '-s', '8', '-k', '1M', '--file-allocation=none', '--auto-file-renaming=false', '--summary-interval=1', '--console-log-level=notice', '-d', str(destino.parent), '-o', destino.name, url]
+    _f126('$ aria2c ... ' + nome)
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace', bufsize=1)
+    REQ_PROC['proc'] = proc
+    try:
+        for linha in proc.stdout:
+            fracao, velocidade = _f134(linha)
+            if fracao is not None:
+                _f125(fracao_item=fracao, velocidade=velocidade)
+            elif linha.strip() and '[#' not in linha:
+                _f126(linha)
+            if REQ_CANCEL.is_set():
+                proc.terminate()
+                break
+        proc.wait()
+    finally:
+        REQ_PROC['proc'] = None
+    _f129()
+    if proc.returncode != 0:
+        raise ReqErro('aria2 falhou em %s (código %s).' % (nome, proc.returncode))
+
+def _f136(url, destino, esperado, nome):
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    ja = destino.stat().st_size if destino.is_file() else 0
+    if ja > esperado:
+        raise ReqErro('%s está maior que o esperado (%s > %s). Não apaguei nada: confira o arquivo em %s.' % (nome, _f113(ja), _f113(esperado), destino))
+    _f126('Baixando %s (download interno, retomando de %s)...' % (nome, _f113(ja)))
+    _f129()
+    pedido = urllib.request.Request(url, headers={'User-Agent': 'arisfodeles-requisitos'})
+    if ja:
+        pedido.add_header('Range', 'bytes=%d-' % ja)
+    with urllib.request.urlopen(pedido, timeout=60) as resp:
+        retomou = ja and resp.status == 206
+        modo = 'ab' if retomou else 'wb'
+        feito = ja if retomou else 0
+        inicio = time.time()
+        ultimo = inicio
+        with open(destino, modo) as arq:
+            while True:
+                _f129()
+                bloco = resp.read(1024 * 1024)
+                if not bloco:
+                    break
+                arq.write(bloco)
+                feito += len(bloco)
+                agora = time.time()
+                if agora - ultimo >= 0.5:
+                    ultimo = agora
+                    decorrido = max(0.1, agora - inicio)
+                    vel = (feito - (ja if retomou else 0)) / decorrido
+                    _f125(fracao_item=min(1.0, feito / esperado), velocidade=_f113(vel) + '/s')
+
+def _f137(comfy, grupo, pasta, nome, esperado, url):
+    destino = comfy / 'models' / pasta / nome
+    if destino.is_file() and destino.stat().st_size == esperado:
+        _f126('[já completo] ' + nome)
+        return
+    if destino.is_file() and destino.stat().st_size > esperado:
+        raise ReqErro('%s está maior que o esperado. Não apaguei nada: confira o arquivo em %s.' % (nome, destino))
+    _f125(etapa='Baixando modelos · ' + grupo, item=nome)
+    parcial = Path(str(destino) + '.part')
+    ja_baixado = max(destino.stat().st_size if destino.is_file() else 0, parcial.stat().st_size if parcial.is_file() else 0)
+    _f127(max(0, esperado - ja_baixado))
+    alvo = destino if destino.is_file() else parcial
+    aria2 = _f115('aria2c')
+    if aria2:
+        try:
+            _f135(aria2, url, alvo, esperado, nome)
+        except ReqErro:
+            if REQ_CANCEL.is_set():
+                raise
+            _f126('[aviso] aria2 falhou em %s, tentando o download interno.' % nome)
+            _f136(url, alvo, esperado, nome)
+    else:
+        _f136(url, alvo, esperado, nome)
+    tamanho = alvo.stat().st_size if alvo.is_file() else 0
+    if tamanho != esperado:
+        raise ReqErro('%s ficou com %s, esperado %s. Clique de novo para continuar o download.' % (nome, _f113(tamanho), _f113(esperado)))
+    if alvo != destino:
+        os.replace(alvo, destino)
+        controle = Path(str(alvo) + '.aria2')
+        if controle.is_file():
+            controle.unlink()
+    _f126('[OK] ' + nome)
+    _f128(REQ_JOB['peso_item'])
+
+def _f138(comfy):
+    sistema, _ = _f114()
+    venv_py = _f118(comfy)
+    if sistema == 'windows':
+        arq = BASE / 'abrir-tudo-arisfodeles.bat'
+        conteudo = '@echo off\r\ntitle Arisfodeles - Character switch\r\nset AIOHTTP_NOSENDFILE=1\r\nstart "ComfyUI" /d "%s" "%s" main.py --listen 127.0.0.1 --port 8188\r\ntimeout /t 5 >nul\r\ncd /d "%%~dp0"\r\nstart "" http://127.0.0.1:3010\r\n"%s" servidor.py\r\npause\r\n' % (comfy, venv_py, sys.executable)
+    else:
+        arq = BASE / 'abrir-tudo-arisfodeles.sh'
+        conteudo = '#!/usr/bin/env bash\n# Sobe o ComfyUI (8188) e o @arisfodeles (3010).\nexport AIOHTTP_NOSENDFILE=1\ncd "%s" && "%s" main.py --listen 127.0.0.1 --port 8188 &\nCOMFY_PID=$!\ntrap \'kill $COMFY_PID 2>/dev/null\' EXIT INT TERM\nfor i in $(seq 1 120); do\n  curl -s -o /dev/null http://127.0.0.1:8188/ && break\n  sleep 2\ndone\n( sleep 2; xdg-open http://127.0.0.1:3010 >/dev/null 2>&1 || true ) &\ncd "%s" && python3 servidor.py\n' % (comfy, venv_py, BASE)
+    arq.write_text(conteudo, encoding='utf-8')
+    if sistema != 'windows':
+        arq.chmod(493)
+    return arq
+
+def _f139(caminho=None):
+    comfy = _f117(caminho)
+    sistema, sistema_nome = _f114()
+    falhas = []
+    try:
+        resumo = _f123(comfy)
+        _f125(status='instalando', etapa='Conferindo o sistema', item=sistema_nome, mensagem='', erro='', iniciado_em=time.time(), terminado_em=None, falhas=[], peso_total=max(1, resumo['faltando']), peso_feito=0, peso_item=0, fracao_item=0.0, velocidade='')
+        _f126('Sistema: %s | ComfyUI em: %s' % (sistema_nome, comfy))
+        _f126('Falta baixar cerca de %s (modelos: %s no total).' % (resumo['faltando_txt'], resumo['total_modelos_txt']))
+        for aviso in resumo['avisos']:
+            _f126('[aviso] ' + aviso)
+        if resumo['disco_livre'] is not None and resumo['faltando'] > resumo['disco_livre']:
+            raise ReqErro('Espaço livre insuficiente: faltam %s e o disco tem %s livres.' % (resumo['faltando_txt'], resumo['disco_livre_txt']))
+        git = _f132()
+        if sistema == 'windows':
+            if not _f115('aria2c'):
+                _f131('aria2.aria2', 'aria2')
+            if not _f115('ffmpeg'):
+                _f131('Gyan.FFmpeg', 'ffmpeg')
+        elif not _f115('ffmpeg'):
+            _f126('[aviso] ffmpeg não encontrado. Se o vídeo com áudio falhar, instale com: sudo apt install ffmpeg')
+        _f125(etapa='ComfyUI', item='ComfyUI')
+        if (comfy / 'main.py').is_file():
+            _f133(git, REQ_COMFY_REPO, comfy, 'ComfyUI')
+        else:
+            _f127(300000000)
+            _f133(git, REQ_COMFY_REPO, comfy, 'ComfyUI')
+            _f128(300000000)
+        venv_py = _f118(comfy)
+        _f125(etapa='Ambiente Python', item='venv')
+        if not venv_py.is_file():
+            _f126('Criando o ambiente Python (venv)...')
+            try:
+                _f130([sys.executable, '-m', 'venv', str(comfy / 'venv')], rotulo='Criar venv')
+            except ReqErro:
+                if sistema == 'linux':
+                    raise ReqErro('Não consegui criar o venv. Instale no terminal: sudo apt install python3-venv python3-pip — depois clique de novo.')
+                raise ReqErro("Não consegui criar o venv. Instale o Python 3.12 de https://www.python.org/downloads/ marcando 'Add python.exe to PATH' (o Python embutido do ComfyUI portátil não cria venv) e abra o @arisfodeles com ele.")
+        _f125(etapa='PyTorch e dependências', item='pip')
+        _f130([venv_py, '-m', 'pip', 'install', '--upgrade', 'pip', 'wheel', 'setuptools'], rotulo='pip')
+        if not _f120(comfy, 'torch'):
+            _f125(item='PyTorch com CUDA (vários GB)')
+            _f127(6000000000)
+            _f130([venv_py, '-m', 'pip', 'install', 'torch', 'torchvision', 'torchaudio', '--index-url', 'https://download.pytorch.org/whl/cu128'], rotulo='PyTorch CUDA')
+            _f128(6000000000)
+        else:
+            _f126('[já completo] PyTorch')
+        if not (_f120(comfy, 'aiohttp') and _f120(comfy, 'yaml')):
+            _f125(item='Dependências do ComfyUI')
+            _f127(800000000)
+            _f130([venv_py, '-m', 'pip', 'install', '-r', str(comfy / 'requirements.txt')], rotulo='Dependências do ComfyUI')
+            _f128(800000000)
+        else:
+            _f126('[já completo] Dependências do ComfyUI')
+        try:
+            _f130([venv_py, '-c', "import torch; print('[OK] PyTorch', torch.__version__, '| CUDA:', torch.cuda.is_available())"], rotulo='Conferir PyTorch')
+        except ReqErro as e:
+            falhas.append(str(e))
+        _f125(etapa='Nós customizados')
+        algum_no_novo = False
+        for nome, url in REQ_NOS:
+            _f125(item=nome)
+            destino = comfy / 'custom_nodes' / nome
+            if destino.is_dir() and any(destino.iterdir()):
+                _f133(git, url, destino, nome)
+            else:
+                algum_no_novo = True
+                _f127(100000000)
+                _f133(git, url, destino, nome)
+                _f128(100000000)
+        _f125(etapa='Dependências dos nós')
+        if algum_no_novo or not _f120(comfy, 'ultralytics'):
+            _f127(500000000)
+            for nome, _url in REQ_NOS:
+                _f125(item=nome)
+                req_txt = comfy / 'custom_nodes' / nome / 'requirements.txt'
+                if req_txt.is_file():
+                    try:
+                        _f130([venv_py, '-m', 'pip', 'install', '-r', str(req_txt)], rotulo='Dependências de ' + nome)
+                    except ReqErro as e:
+                        falhas.append(str(e))
+            gguf_req = comfy / 'custom_nodes' / _d('n@F`u^Nr#!_7Xwl3ksBO?_2') / 'requirements_gguf.txt'
+            if gguf_req.is_file():
+                _f125(item=_d('n@F`u^Nr#!_7Xwl3ksBO?_7p)-3#gwk^'))
+                try:
+                    _f130([venv_py, '-m', 'pip', 'install', '-r', str(gguf_req)], rotulo=_d('oI<Ed<h*F8(jHO98Cs`6)pUkE^=$Px!m^xu?yq{-'))
+                except ReqErro as e:
+                    falhas.append(str(e) + ' O Preparar Flow pode não abrir sem isso.')
+            impact_install = comfy / 'custom_nodes' / 'ComfyUI-Impact-Pack' / 'install.py'
+            if impact_install.is_file():
+                _f125(item='ComfyUI-Impact-Pack')
+                try:
+                    _f130([venv_py, 'install.py'], cwd=impact_install.parent, rotulo='Instalador do Impact Pack')
+                except ReqErro as e:
+                    falhas.append(str(e))
+            if not _f120(comfy, 'ultralytics'):
+                _f125(item='ultralytics')
+                try:
+                    _f130([venv_py, '-m', 'pip', 'install', 'ultralytics'], rotulo='ultralytics')
+                except ReqErro as e:
+                    falhas.append(str(e))
+            _f128(500000000)
+        for grupo, pasta, nome, tamanho, url in REQ_MODELOS:
+            try:
+                _f137(comfy, grupo, pasta, nome, tamanho, url)
+            except ReqErro as e:
+                if REQ_CANCEL.is_set():
+                    raise
+                falhas.append(str(e))
+                _f126('[erro] ' + str(e))
+        abridor = _f138(comfy)
+        _f126('Abridor criado: ' + str(abridor))
+        final = _f123(comfy)
+        _f125(peso_feito=REQ_JOB['peso_total'], peso_item=0, fracao_item=0.0, velocidade='', terminado_em=time.time(), falhas=falhas)
+        if final['pronto'] and (not falhas):
+            _f125(status='concluido', etapa='Pronto', item='', mensagem='Tudo instalado. Feche e reabra pelo abridor %s (sobe o ComfyUI e o @arisfodeles juntos). Se o ComfyUI já estava aberto, reinicie ele para carregar os nós novos. Faltam só as LoRAs manuais do Civitai, se for usar o Gerar Foto.' % abridor.name)
+        else:
+            _f125(status='parcial', etapa='Terminando com avisos', item='', mensagem='A instalação terminou com itens pendentes (veja o registro). Clique de novo para continuar de onde parou: o que já está completo é pulado.')
+    except ReqErro as e:
+        _f125(status='cancelado' if REQ_CANCEL.is_set() else 'erro', erro=str(e), mensagem=str(e), velocidade='', terminado_em=time.time(), falhas=falhas)
+        _f126('[erro] ' + str(e))
+    except Exception as e:
+        _f125(status='erro', erro='Erro inesperado: %r' % e, mensagem='Erro inesperado: %r' % e, velocidade='', terminado_em=time.time(), falhas=falhas)
+        _f126('[erro] Erro inesperado: %r' % e)
 
 class Handler(BaseHTTPRequestHandler):
 
@@ -2559,6 +3066,13 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({'ok': False, 'loras': [], 'padrao_personagem': KREA2_LORA_PERSONAGEM_PADRAO, 'padrao_segunda': KREA2_LORA_SEGUNDA_PADRAO, 'erro': 'Não consegui listar as LoRAs do ComfyUI; ficam os padrões.'}, 503)
         elif path == '/api/job':
             self._json({'job': _f24(_f91().get('job'))})
+        elif path == '/api/requisitos':
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            caminho = (qs.get('caminho') or [None])[0]
+            comfy = _f117(caminho)
+            dados = _f123(comfy)
+            dados['job'] = _f124()
+            self._json(dados)
         elif path.startswith('/saidas/'):
             self._serve_file(SAIDAS / urllib.parse.unquote(path[len('/saidas/'):]))
         else:
@@ -2626,6 +3140,30 @@ class Handler(BaseHTTPRequestHandler):
             _f93(status='cancelado', mensagem='Geração parada por você. O ComfyUI continua aberto e pronto para outra geração.', slots=slots, terminado_em=time.time())
             erros = _f85(job.get('prompt_id'))
             return self._json({'ok': True, 'avisos': erros})
+        if path == '/api/requisitos/instalar':
+            corpo = self._body()
+            caminho = None
+            try:
+                caminho = json.loads(corpo or b'{}').get('caminho')
+            except Exception:
+                caminho = None
+            if _f124()['status'] == 'instalando':
+                return self._json({'erro': 'A instalação já está rodando.'}, 409)
+            REQ_CANCEL.clear()
+            with REQ_LOCK:
+                REQ_JOB['log'] = []
+            threading.Thread(target=_f139, daemon=True, args=(caminho,)).start()
+            return self._json({'ok': True})
+        if path == '/api/requisitos/parar':
+            self._body()
+            REQ_CANCEL.set()
+            proc = REQ_PROC.get('proc')
+            if proc is not None:
+                try:
+                    proc.terminate()
+                except Exception:
+                    pass
+            return self._json({'ok': True})
         if path == '/api/check-mask':
             fields, files = _f111(self._body(), self.headers.get('Content-Type', ''))
             estado = _f91()
